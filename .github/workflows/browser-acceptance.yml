@@ -40,3 +40,12 @@ jobs:
             done
           fi
           node tests/curriculum-browser.cjs
+      - name: CF Literature acceptance on the PR checkout
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/cf-literature-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl --fail --silent --output /dev/null http://127.0.0.1:8765/literature/; then break; fi
+            sleep 1
+          done
+          node tests/literature-browser.cjs

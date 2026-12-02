@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0-dev — CF Literature Phase 1 (2026-12-02)
+
+- Add an offline-capable PDF reader with selectable text, embedded outline, search, zoom, rotation, annotations and figure region previews.
+- Store the library, notes, bibliography fields, reading position and concept links locally. Add references and Markdown exports and a complete local backup format.
+- Connect user-confirmed, page-anchored literature links to existing CF knowledge nodes and back.
+
 ## v0.5.0-dev — graph-linked intuition validation and literature search (2026-11-18)
 
 - Evaluate each submitted question from its own text and optional conditions. Show detected terms, clause-level checks, graph concepts and the conditions on relevant relations. Examples only populate the form.
