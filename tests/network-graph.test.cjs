@@ -49,7 +49,7 @@ test('labels keep complete text, and calculated rectangles never collide when zo
 test('screenshot style and direct touch gestures are present, without a pan-mode toggle',()=>{
  const app=read('src/app.js'),html=read('index.html'),css=read('assets/css/style.css');
  assert.match(html,/src="src\/network-graph\.js\?v=20261118-20"/);
- assert.match(html,/src="src\/app\.js\?v=20261118-intuition"/);
+ assert.match(html,/src="src\/app\.js\?v=20261118-literature"/);
  assert.ok(app.includes("host.classList.add('unified-graph','connected-graph','radial-graph')"));
  assert.ok(app.includes("const groupSVG=''"));
  assert.ok(!app.includes('network-pan-toggle'));

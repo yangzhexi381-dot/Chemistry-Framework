@@ -19,4 +19,4 @@ jobs:
         run: node --test tests/*.test.cjs
       - name: Check JavaScript syntax
         run: |
-          for f in src/*.js src/models/*.js; do node --check "$f"; done
+          for f in src/*.js src/models/*.js literature/*.mjs literature/sw.js; do node --check "$f" || exit 1; done

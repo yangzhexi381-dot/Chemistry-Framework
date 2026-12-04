@@ -319,3 +319,7 @@ button, a, textarea, input { touch-action: manipulation; } .graph-wrap svg{max-w
 .connected-graph.radial-graph .network-viewport.is-detail-zoom .network-node .network-secondary{
  display:block!important;
 }
+
+.literature-entry{margin-inline:auto 14px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;color:var(--green);font-size:12px;text-decoration:none;white-space:nowrap}
+.literature-entry:hover,.literature-entry:focus-visible{border-color:var(--green)}
+@media(max-width:480px){.literature-entry{margin-inline:8px 0;font-size:11px}.top:has(.literature-entry) .version{display:none}}
