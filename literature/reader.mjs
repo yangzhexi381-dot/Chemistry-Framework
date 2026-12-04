@@ -1,4 +1,4 @@
-import { matchConcepts, normalizeText, notesMarkdown, pdfMetadata, referenceExports, searchPages } from './core.mjs';
+import { matchConcepts, normalizeText, notesMarkdown, pdfImportMetadata, referenceExports, searchPages } from './core.mjs';
 import { loadPdf, makePage, pageText, quadRect, readOutline, rectQuad } from './pdf.mjs';
 import { addDocuments, fileId, listDocuments, readDocument, readFile, removeDocument, updateDocument } from './store.mjs';
 import { createBackup, restoreBackup } from './backup.mjs';
@@ -122,9 +122,8 @@ async function importFiles(files) {
       }
       task = loadPdf(bytes);
       const pdf = await task.promise;
-      const metadata = await pdf.getMetadata().catch(() => ({}));
       const firstPage = await pageText(pdf, 1).catch(() => '');
-      const fields = pdfMetadata(metadata.info, metadata.metadata?.getAll(), firstPage, file.name);
+      const fields = await pdfImportMetadata(pdf, firstPage, file.name);
       const doc = { ...fields, id, name: file.name, pages: pdf.numPages, page: 1, rotation: 0,
         scrollTop: 0, scrollLeft: 0, openedAt: 0, starred: false, status: 'unread', notes: '', folder: '', tags: '', annotations: [], links: [] };
       if (await addDocuments([{ document: doc, file }])) added++;

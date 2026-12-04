@@ -45,3 +45,21 @@ test('matches curated aliases to exact IDs from the knowledge graph', () => {
   assert.deepEqual(hits.map((hit) => hit.id), ['stat.canonical', 'stat.partition', 'matter.n2o4']);
   assert.equal(core.matchConcepts('unknown fabricated phrase', knowledge).length, 0);
 });
+
+test('PDF import reads iterable XMP and selectively falls back when metadata cannot be read', async () => {
+  const pdf = { getMetadata: async () => ({
+    info: { Author: 'Example Author' },
+    metadata: new Map([['dc:title', 'XMP title'], ['prism:publicationDate', '2024-06-15']]),
+  }) };
+  assert.deepEqual(await core.pdfImportMetadata(pdf, '', 'example.pdf'), {
+    title: 'XMP title', authors: 'Example Author', journal: '', year: '2024', doi: '',
+  });
+
+  pdf.getMetadata = async () => ({ info: { Title: 'Embedded title' }, metadata: {} });
+  assert.equal((await core.pdfImportMetadata(pdf, '', 'example.pdf')).title, 'Embedded title');
+
+  pdf.getMetadata = async () => { throw new Error('Malformed packet'); };
+  assert.deepEqual(await core.pdfImportMetadata(pdf, 'doi: 10.1234/example', 'fallback.pdf'), {
+    title: 'fallback', authors: '', journal: '', year: '', doi: '10.1234/example',
+  });
+});

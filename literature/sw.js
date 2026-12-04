@@ -1,5 +1,5 @@
 const cachePrefix = 'cf-literature-';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const shell = 'index.html';
 const assets = ['index.html', 'reader.css', 'text-layer.css', 'boot.mjs', 'reader.mjs', 'core.mjs',
   'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs', 'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
