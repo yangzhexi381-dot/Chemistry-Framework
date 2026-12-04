@@ -51,13 +51,21 @@ async function main() {
     const base = process.env.CF_TEST_URL || 'http://127.0.0.1:8765/';
     const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     try {
+      await mobile.addInitScript(() => { delete URL.parse; delete ReadableStream.prototype[Symbol.asyncIterator]; });
       const mobilePage = await mobile.newPage();
       await mobilePage.goto(base + 'literature/');
       const [mobileChooser] = await Promise.all([
         mobilePage.waitForEvent('filechooser'), mobilePage.locator('#empty-import-button').tap(),
       ]);
+      assert.deepEqual(await mobilePage.evaluate(() => [
+        URL.parse('paper.pdf', 'https://example.com/docs/').href,
+        URL.parse('not a valid absolute URL'),
+      ]), ['https://example.com/docs/paper.pdf', null]);
       await mobileChooser.setFiles(fixture());
       await mobilePage.locator('.textLayer').getByText('The canonical ensemble is discussed.', { exact: true }).waitFor();
+      const worker = mobilePage.workers().find(worker => worker.url().endsWith('/pdf-worker.mjs'));
+      assert.ok(worker, 'PDF.js rendered the document with the compatibility worker');
+      assert.equal(await worker.evaluate(() => URL.parse('bad URL')), null);
     } finally { await mobile.close(); }
     const context = await browser.newContext({ viewport: { width: 1440, height: 980 }, serviceWorkers: 'allow' });
     const page = await context.newPage();

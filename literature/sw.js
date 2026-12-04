@@ -1,8 +1,8 @@
 const cachePrefix = 'cf-literature-';
-const cacheName = cachePrefix + 'v2';
+const cacheName = cachePrefix + 'v3';
 const shell = 'index.html';
 const assets = ['index.html', 'reader.css', 'text-layer.css', 'boot.mjs', 'reader.mjs', 'core.mjs',
-  'pdf.mjs', 'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
+  'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs', 'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
