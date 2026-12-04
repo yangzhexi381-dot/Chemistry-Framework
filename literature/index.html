@@ -8,7 +8,7 @@
   <title>CF Literature · 科研文献工作台</title>
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="text-layer.css">
-  <script type="module" src="reader.mjs"></script>
+  <script type="module" src="boot.mjs"></script>
 </head>
 <body>
 <header class="masthead">
@@ -33,12 +33,13 @@
 </header>
 <main class="workspace">
   <div class="toolbar">
-    <label class="file-button primary">导入 PDF<input id="import" type="file" accept="application/pdf,.pdf" disabled multiple /></label>
+    <button id="import-button" class="primary" type="button" disabled>导入 PDF</button>
     <button id="toggle-library" type="button" aria-controls="library" aria-expanded="true">文献库</button>
     <button id="toggle-tools" type="button" aria-controls="tools" aria-expanded="true">笔记与知识</button>
     <button id="immersive" type="button" aria-pressed="false">沉浸</button>
     <button id="fullscreen" type="button">全屏</button>
-    <span id="message" role="status" aria-live="polite"></span>
+    <input id="import" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <span id="message" role="status" aria-live="polite">正在初始化阅读器…</span>
   </div>
   <div class="layout">
     <aside class="sidebar" id="library" aria-label="文献库">
@@ -74,7 +75,7 @@
       </form>
       <section id="search-panel" aria-label="全文搜索结果" hidden><span id="search-count" role="status"></span><ol id="results" class="item-list"></ol></section>
       <div id="viewport" class="viewport" tabindex="0" aria-label="PDF 页面与拖拽导入区">
-        <div id="empty" class="empty-state"><span class="empty-icon" aria-hidden="true">⌑</span><h2>打开一篇论文</h2><p>拖入 PDF，或从文献库继续阅读。</p><label class="file-button primary">选择 PDF<input id="empty-import" type="file" accept="application/pdf,.pdf" disabled multiple></label></div>
+        <div id="empty" class="empty-state"><span class="empty-icon" aria-hidden="true">⌑</span><h2>打开一篇论文</h2><p>拖入 PDF，或从文献库继续阅读。</p><button id="empty-import-button" class="primary" type="button" disabled>选择 PDF</button></div>
         <div id="page-view"></div>
       </div>
     </section>
@@ -134,5 +135,6 @@
   <div id="figure-image"></div>
   <button id="save-figure" type="button">保存图表选区</button>
 </dialog>
+<noscript><p>请启用 JavaScript 后重新打开文献工作台。</p></noscript>
 </body>
 </html>

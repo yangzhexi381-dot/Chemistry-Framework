@@ -48,10 +48,20 @@ async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CF_CHROMIUM || chromium.executablePath(),
     headless: true, args: ['--no-sandbox'] });
   try {
+    const base = process.env.CF_TEST_URL || 'http://127.0.0.1:8765/';
+    const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      const mobilePage = await mobile.newPage();
+      await mobilePage.goto(base + 'literature/');
+      const [mobileChooser] = await Promise.all([
+        mobilePage.waitForEvent('filechooser'), mobilePage.locator('#empty-import-button').tap(),
+      ]);
+      await mobileChooser.setFiles(fixture());
+      await mobilePage.locator('.textLayer').getByText('The canonical ensemble is discussed.', { exact: true }).waitFor();
+    } finally { await mobile.close(); }
     const context = await browser.newContext({ viewport: { width: 1440, height: 980 }, serviceWorkers: 'allow' });
     const page = await context.newPage();
     const errors = [], external = [], writes = [];
-    const base = process.env.CF_TEST_URL || 'http://127.0.0.1:8765/';
     page.on('pageerror', error => errors.push(error.message));
     context.on('request', request => {
       if (new URL(request.url()).origin !== new URL(base).origin) external.push(request.url());
@@ -59,8 +69,10 @@ async function main() {
     });
     await page.goto(base);
     await page.getByRole('link', { name: 'CF Literature' }).click();
-    await page.waitForFunction(() => !document.querySelector('#import').disabled);
-    await page.locator('#import').setInputFiles(fixture());
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser'), page.locator('#import-button').click(),
+    ]);
+    await chooser.setFiles(fixture());
     await page.locator('.textLayer').getByText('The canonical ensemble is discussed.', { exact: true }).waitFor();
     assert.equal(await page.locator('#title').textContent(), 'Reading an Electrochemistry Paper');
     assert.equal(await page.locator('#page-total').textContent(), '/ 3');
