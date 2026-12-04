@@ -1,7 +1,7 @@
 const cachePrefix = 'cf-literature-';
-const cacheName = cachePrefix + 'v1';
+const cacheName = cachePrefix + 'v2';
 const shell = 'index.html';
-const assets = ['index.html', 'reader.css', 'text-layer.css', 'reader.mjs', 'core.mjs',
+const assets = ['index.html', 'reader.css', 'text-layer.css', 'boot.mjs', 'reader.mjs', 'core.mjs',
   'pdf.mjs', 'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
 
 self.addEventListener('install', event => {
@@ -14,6 +14,7 @@ self.addEventListener('install', event => {
     for (let i = 0; i < files.length; i += 20) {
       await cache.addAll(files.slice(i, i + 20).map(path => new Request(path, { cache: 'reload' })));
     }
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {

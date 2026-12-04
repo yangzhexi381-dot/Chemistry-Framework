@@ -525,11 +525,30 @@ function toggleImmersion() {
   } else responsive();
 }
 
-for (const id of ['import', 'empty-import']) $(id).addEventListener('change', event => {
-  const files = Array.from(event.target.files);
-  event.target.value = '';
-  if (files.length) importFiles(files).catch(report);
+const fileInput = $('import');
+const importButtons = [$('import-button'), $('empty-import-button')];
+let importing = false;
+async function importSelection(files) {
+  if (!files.length || importing) return;
+  importing = true;
+  for (const button of importButtons) button.disabled = true;
+  try {
+    await importFiles(files);
+  } finally {
+    importing = false;
+    for (const button of importButtons) button.disabled = false;
+  }
+}
+for (const button of importButtons) button.addEventListener('click', () => {
+  announce('请选择 PDF 文件。若内置浏览器无法打开文件选择器，可用系统 Chrome 或 Safari 打开本页。');
+  fileInput.click();
 });
+fileInput.addEventListener('change', () => {
+  const files = Array.from(fileInput.files);
+  fileInput.value = '';
+  importSelection(files).catch(report);
+});
+fileInput.addEventListener('cancel', () => announce('未选择文件。'));
 const workspace = document.querySelector('.workspace');
 workspace.addEventListener('dragover', event => {
   if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -538,7 +557,7 @@ workspace.addEventListener('drop', event => {
   const files = Array.from(event.dataTransfer.files);
   if (!files.length) return;
   event.preventDefault();
-  importFiles(files).catch(report);
+  if (!importButtons[0].disabled) importSelection(files).catch(report);
 });
 $('filter').addEventListener('input', renderLibrary);
 $('filter-status').addEventListener('change', renderLibrary);
@@ -655,13 +674,14 @@ viewportResize.observe($('viewport'));
 
 async function start() {
   await refreshLibrary();
-  for (const id of ['import', 'empty-import']) $(id).disabled = false;
+  for (const button of importButtons) button.disabled = false;
+  announce('');
   const url = new URL(location.href);
   const requested = url.searchParams.get('doc');
   const recent = state.documents.filter(doc => doc.openedAt).sort((a, b) => b.openedAt - a.openedAt)[0];
   if (requested || recent) await openDocument(requested || recent.id, Number(url.searchParams.get('page')));
 }
-start().catch(report);
+export { start };
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
     $('offline-status').textContent = '离线阅读资源已就绪，可在此浏览器中离线打开文献工作台。';

@@ -17,7 +17,7 @@
 | `literature/backlinks.mjs`、`src/app.js` | 从原文页进入节点，节点详情显示确认过的本地文献链接，可返回对应原页 |
 | `literature/backup.mjs` | `.cflib` 备份包含 PDF 和文献记录。恢复校验每个 PDF 的 SHA-256，在同一个事务提交，已有同文件时保留当前记录 |
 | `literature/sw.js`、`offline-assets.json` | 仅为文献目录部署 Service Worker，缓存静态工作台、知识数据与 PDF.js 资源 |
-| `literature/vendor/pdfjs/` | PDF.js `5.7.284` npm 分发版本，以及字体、CMap、ICC、WASM 和原始许可证 |
+| `literature/vendor/pdfjs/` | PDF.js `5.7.284` npm 分发的 legacy 构建，以及字体、CMap、ICC、WASM 和原始许可证 |
 | `tests/literature-core.test.cjs`、`tests/literature-browser.cjs` | 数据层回归和浏览器端验收，使用合成 PDF 测试件 |
 
 元数据以嵌入 PDF 信息和 XMP 为主。缺失标题时显示文件名，首面 DOI 与版权年份按可识别文本提取。可人工修正识别结果。全文搜索按页提取，以 Unicode 兼容归一化辅助匹配，显示引用片段保留原始文字。页面渲染保留原论文版式，复制和搜索取决于原 PDF 的字符映射与阅读顺序。
