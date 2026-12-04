@@ -3,9 +3,9 @@ const { chromium } = require('playwright');
 
 function fixture(title = 'Reading an Electrochemistry Paper') {
   const page = '/Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 6 0 R >> >>';
-  const stream = body => '<< /Length ' + Buffer.byteLength(body) + ' >>\nstream\n' + body + '\nendstream';
+  const stream = (body, entries = '') => '<< ' + entries + '/Length ' + Buffer.byteLength(body) + ' >>\nstream\n' + body + '\nendstream';
   const objects = [
-    '<< /Type /Catalog /Pages 2 0 R /Outlines 9 0 R >>',
+    '<< /Type /Catalog /Pages 2 0 R /Outlines 9 0 R /Metadata 13 0 R >>',
     '<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>',
     '<< ' + page + ' /Contents 7 0 R >>',
     '<< ' + page + ' /Contents 8 0 R >>',
@@ -30,6 +30,14 @@ function fixture(title = 'Reading an Electrochemistry Paper') {
     '<< /Title (Discussion) /Parent 9 0 R /Dest [4 0 R /Fit] >>',
     '<< /Title (' + title + ') /Author (Example Author; Test Author) /Subject (doi: 10.0000/cf-fixture) >>',
     stream('0.85 g 50 500 450 240 re f'),
+    stream([
+      '<x:xmpmeta xmlns:x="adobe:ns:meta/">',
+      '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">',
+      '<rdf:Description rdf:about="" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">',
+      '<prism:publicationName>Fixture Chemistry Journal</prism:publicationName>',
+      '<prism:publicationDate>2024-06-15</prism:publicationDate>',
+      '</rdf:Description></rdf:RDF></x:xmpmeta>',
+    ].join('\n'), '/Type /Metadata /Subtype /XML '),
   ];
   let pdf = '%PDF-1.4\n';
   const offsets = objects.map((object, i) => {
@@ -84,6 +92,7 @@ async function main() {
     await page.locator('.textLayer').getByText('The canonical ensemble is discussed.', { exact: true }).waitFor();
     assert.equal(await page.locator('#title').textContent(), 'Reading an Electrochemistry Paper');
     assert.equal(await page.locator('#page-total').textContent(), '/ 3');
+    assert.match(await page.locator('#byline').textContent(), /Fixture Chemistry Journal · 2024/);
     await page.locator('#import').setInputFiles(fixture());
     await page.waitForFunction(() => document.querySelector('#message').textContent.includes('跳过 1'));
     assert.equal(await page.locator('#documents li').count(), 1);

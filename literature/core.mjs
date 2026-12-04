@@ -59,11 +59,22 @@ export function pdfMetadata(info = {}, xmp = {}, firstPageText = '', filename = 
   const title = firstUseful(infoTitle, xmpTitle, String(filename).replace(/\.pdf$/i, ''));
   const author = firstUseful(infoAuthors, xmpAuthors);
   const authors = author.split(/\s*;\s*/).map(clean).filter(Boolean).join('; ');
-  const journal = firstUseful(valuesFrom(xmp, ['prism:publicationName', 'journal', 'Journal']), valuesFrom(info, ['Journal', 'journal']));
-  const year = yearFrom(valuesFrom(xmp, ['prism:publicationDate', 'dcterms:issued']),
+  const journal = firstUseful(valuesFrom(xmp, ['prism:publicationname', 'prism:publicationName', 'journal', 'Journal']), valuesFrom(info, ['Journal', 'journal']));
+  const year = yearFrom(valuesFrom(xmp, ['prism:publicationdate', 'prism:publicationDate', 'dcterms:issued']),
     valuesFrom(info, ['Year', 'year']), String(firstPageText).match(/(?:©|copyright)\s*(?:\(c\)\s*)?((?:19|20)\d{2})/i)?.[1]);
   const doi = doiFrom(valuesFrom(info, ['DOI', 'doi', 'Subject', 'Keywords']), valuesFrom(xmp, ['prism:doi', 'doi', 'DOI']), firstPageText);
   return { title, authors, journal, year, doi };
+}
+
+export async function pdfImportMetadata(pdf, firstPageText, filename) {
+  const { info, metadata } = await pdf.getMetadata().catch(() => ({}));
+  let xmp;
+  try {
+    if (metadata) xmp = Object.fromEntries(metadata);
+  } catch {
+    // A missing or unreadable XMP packet must not block PDF reading.
+  }
+  return pdfMetadata(info, xmp, firstPageText, filename);
 }
 
 const esc = (s) => clean(s).replace(/[{}]/g, (c) => c === '{' ? '\\{' : '\\}');
