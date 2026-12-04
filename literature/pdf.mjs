@@ -1,7 +1,8 @@
+import './pdf-compat.mjs';
 import { getDocument, GlobalWorkerOptions, TextLayer } from './vendor/pdfjs/pdf.min.mjs';
 
 const assets = new URL('./vendor/pdfjs/', import.meta.url);
-GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.mjs', assets).href;
+GlobalWorkerOptions.workerSrc = new URL('./pdf-worker.mjs', import.meta.url).href;
 
 export function loadPdf(data) {
   return getDocument({
