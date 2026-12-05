@@ -39,10 +39,28 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.waitForFunction(()=>document.querySelector('#curriculum-current h2')?.textContent.includes('温度对反应速率的影响'));
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#curriculum-current h2')?.textContent.includes('化学动力学的任务和目的'));
   await page.goForward();await page.waitForFunction(()=>document.querySelector('#curriculum-current h2')?.textContent.includes('温度对反应速率的影响'));
-  await page.getByRole('navigation', { name: '教材入口' }).getByRole('link').click();
+  await page.goto(base+'#explore');
+  await page.getByRole('navigation', { name: '课程入口' }).getByRole('link', { name: '结构化学' }).click();
+  const structure = page.locator('#theory.active #sc-theory-index');
+  await structure.waitFor({ state: 'visible' });
+  assert.equal(new URL(page.url()).hash, '#structure');
+  assert.equal(await structure.locator('[data-structure-chapter]').count(), 6);
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'structure path overflow at ' + width);
+  }
+  await structure.getByRole('link', { name: '操作一维势阱' }).click();
+  await page.locator('#workbench.active #structure-studio [data-structure-mode="well"].active').waitFor();
+  await page.locator('#structure-studio').getByRole('link', { name: '返回结构化学' }).click();
+  await structure.waitFor({ state: 'visible' });
+  await structure.getByRole('link', { name: '阅读第 4 章' }).click();
   const lesson = page.locator('#curriculum-current h2');
   await page.waitForFunction(() => document.querySelector('#curriculum-current h2')?.textContent.includes('对称操作'));
   assert.equal(await page.locator('#curriculum-book').inputValue(), 'structure');
+  await page.locator('#curriculum-current').getByRole('link', { name: '返回结构化学' }).click();
+  await page.waitForURL(base + '#structure');
+  await structure.getByRole('link', { name: '阅读第 4 章' }).click();
+  await page.waitForURL(base + '#learn/sc.4.1');
   assert.equal(await page.locator('#curriculum-chapter option').count(), 6);
   await page.locator('#curriculum-chapter').selectOption('sc-05');
   await page.waitForFunction(() => document.querySelector('#curriculum-current h2')?.textContent.includes('二面角'));
@@ -277,7 +295,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.ok(await page.locator('#workbench').evaluate(e=>e.classList.contains('active')));
   assert.equal(await page.locator('#workbench #electrochem').count(),1);
   assert.deepEqual(await page.locator('#workbench .module-jump-links a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
-    ['#workbench', '#electrochem', '#learn/sc.4.1']);
+    ['#workbench', '#electrochem', '#structure']);
   await page.locator('#workbench .module-jump-links a[href="#electrochem"]').click();
   assert.ok(await page.locator('#workbench').evaluate(e=>e.classList.contains('active')));
   await page.locator('#electrochem .mode-btn[data-mode="charge"]').click();

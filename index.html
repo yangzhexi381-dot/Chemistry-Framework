@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261118-22"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css"><link rel="stylesheet" href="assets/css/structure-studio.css"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261118-22"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-learning"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
 <body><header class="top"><a class="brand" href="#explore"><span class="mark">C·F</span><span><b>Chemistry Framework</b><small>化学世界模型 · 浏览器版</small></span></a><a class="literature-entry" href="literature/read.html">CF Literature</a><div class="version">MVP <i></i> v0.5.0-dev</div></header>
 <main><section class="hero"><div><div class="eyebrow">CHEMISTRY FIRST · KNOWLEDGE IN MOTION</div><h1>让化学问题成为<br><em>知识网络的入口。</em></h1><p>从物质、反应与测量出发，沿证据和理论逐层展开。未知保留为未知，猜想可以被检验。</p></div><div class="hero-orbit"><span>结构</span><span>反应</span><span>证据</span><div>化学<br>问题</div></div></section>
 <nav class="tabs" aria-label="主要页面"><button class="tab active" data-page="explore">01　探索化学</button><button class="tab" data-page="inquire">02　验证我的直觉</button><button class="tab" data-page="theory">03　理论工具</button><button class="tab" data-page="workbench">04　体系与模型</button></nav>
-<nav class="module-jump-links" aria-label="教材入口"><a href="#learn/sc.4.1">结构化学基础 · 第 4–6 章</a></nav>
+<nav class="module-jump-links" aria-label="课程入口"><a href="#structure">结构化学</a></nav>
 <section id="explore" class="page active"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>化学知识网络</h2><p>保留完整节点网络：先从六个领域查看总体架构，再放大查看节点、关联与理论推导。</p></div><div class="scope-chip"><span class="dot"></span><span id="node-count">加载知识中</span></div></div><div class="domain-nav" id="domains"></div><div class="map-layout unified-map-layout"><div class="map-card"><div class="map-toolbar"><span><b>知识关系图</b><small>节点 · 关系 · 适用范围</small></span><div class="legend"><span><i class="chem"></i>化学</span><span><i class="theory"></i>理论</span></div></div><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅完整的 49 条关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
 <section id="inquire" class="page">
 <div class="section-head"><div><h2>验证我的直觉</h2><p>从原问题找出关键词，沿知识网络核对条件，再查找能支持或反驳推断的文献。</p></div></div>
@@ -24,10 +24,10 @@
 
 
 <section id="workbench" class="page"><div class="section-head"><div><div class="eyebrow">MODEL FIRST · CHEMISTRY IN REAL SYSTEMS</div><h2>真实模型工作台</h2><p>从具体物质和反应出发，显式展示状态、相互作用、可观测量与模型边界。</p></div><span class="status-pill">结构 · 热力学 · 动力学</span></div>
-<nav class="module-jump-links" aria-label="体系与模型导航"><a href="#workbench">分子与反应模型</a><a href="#electrochem">电化学体系</a><a href="#learn/sc.4.1">结构化学教材</a></nav>
+<nav class="module-jump-links" aria-label="体系与模型导航"><a href="#workbench">分子与反应模型</a><a href="#electrochem">电化学体系</a><a href="#structure">结构化学</a></nav>
 <div class="knowledge-bridge" data-knowledge-module="workbench"></div>
 <section id="structure-studio" aria-labelledby="structure-studio-heading">
-<div class="sc-studio-heading"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="structure-studio-heading">结构与光谱 · 交互模型</h3><p>从状态和约束出发，改变模型参数，观察波函数、能谱、对称性与跃迁响应。数学表达与图形均注明模型边界。</p></div><span class="model-tag">7 个可操作模型</span></div>
+<div class="sc-studio-heading"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="structure-studio-heading">结构与光谱 · 交互模型</h3><p>从状态和约束出发，改变模型参数，观察波函数、能谱、对称性与跃迁响应。数学表达与图形均注明模型边界。</p></div><a class="sc-return" href="#structure">返回结构化学</a></div>
 <div class="sc-mode-tabs" role="tablist" aria-label="结构化学模型">
 <button type="button" role="tab" data-structure-mode="well" aria-selected="true" tabindex="0" class="active">量子态</button><button type="button" role="tab" data-structure-mode="orbitals" aria-selected="false" tabindex="-1" class="">原子轨道</button><button type="button" role="tab" data-structure-mode="terms" aria-selected="false" tabindex="-1" class="">多电子态</button><button type="button" role="tab" data-structure-mode="coupling" aria-selected="false" tabindex="-1" class="">轨道耦合</button><button type="button" role="tab" data-structure-mode="spectra" aria-selected="false" tabindex="-1" class="">振动光谱</button><button type="button" role="tab" data-structure-mode="symmetry" aria-selected="false" tabindex="-1" class="">群论选律</button><button type="button" role="tab" data-structure-mode="huckel" aria-selected="false" tabindex="-1" class="">π 电子</button>
 </div>
@@ -63,14 +63,54 @@
 </section>
 </section>
 <section id="theory" class="page"><div class="section-head"><div><div class="eyebrow">STATE · CONSTRAINT · RESPONSE</div><h2>理论工具</h2><p>从定义、假设和数学表达推进到物理意义、推导与适用边界。</p></div></div><div class="knowledge-bridge" data-knowledge-module="theory"></div>
-<div class="unified-theory-board" id="unified-theory-board"><div class="theory-grid" id="theory-cards"></div>
+<div class="unified-theory-board" id="unified-theory-board">
 <section class="sc-theory-index" id="sc-theory-index" aria-labelledby="sc-theory-heading">
-<div class="section-head compact"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="sc-theory-heading">结构、对称性与光谱</h3><p>从本征问题到原子轨道、耦合与跃迁；每个概念都可进一步进入可操作的科学模型。</p></div></div><nav class="module-jump-links" aria-label="结构化学教材章节">
-  <a href="#learn/sc.1.2">第 1–3 章 · 前置概念</a>
-  <a href="#learn/sc.4.1">第 4 章 · 分子对称性</a>
-  <a href="#learn/sc.5.1">第 5 章 · 多原子分子</a>
-  <a href="#learn/sc.6.1">第 6 章 · 配位化合物</a>
-</nav><div class="sc-theory-grid" id="sc-theory-grid"></div></section>
+  <div class="section-head compact">
+    <div>
+      <h3 id="sc-theory-heading" tabindex="-1">结构化学 · 从量子到分子</h3>
+      <p>先用模型理解量子态、轨道和成键，再用这些基础解释分子对称性、多中心成键和配位场。</p>
+    </div>
+  </div>
+  <section class="sc-chapter-group" aria-labelledby="sc-foundations">
+    <h4 id="sc-foundations">第 1–3 章 · 交互与前置选读</h4>
+    <div class="sc-chapter-grid">
+      <article class="sc-chapter" data-structure-chapter="1">
+        <h5>第 1 章 · 量子力学</h5>
+        <ul><li><a href="#learn/sc.1.2">量子态与本征方程</a></li><li><a href="#model.structure.well">操作一维势阱</a></li></ul>
+      </article>
+      <article class="sc-chapter" data-structure-chapter="2">
+        <h5>第 2 章 · 原子结构</h5>
+        <ul><li><a href="#learn/sc.2.1">单电子原子轨道</a></li><li><a href="#model.structure.orbitals">观察原子轨道</a></li><li><a href="#model.structure.terms">比较原子光谱项</a></li></ul>
+      </article>
+      <article class="sc-chapter" data-structure-chapter="3">
+        <h5>第 3 章 · 成键与光谱</h5>
+        <ul><li><a href="#learn/sc.3.2">H₂⁺ 与线性组合</a></li><li><a href="#model.structure.coupling">比较两态轨道耦合</a></li><li><a href="#model.structure.spectra">比较振动光谱</a></li></ul>
+      </article>
+    </div>
+  </section>
+  <section class="sc-chapter-group" aria-labelledby="sc-next">
+    <h4 id="sc-next">第 4–6 章 · 教材与应用</h4>
+    <div class="sc-chapter-grid">
+      <article class="sc-chapter" data-structure-chapter="4">
+        <h5>第 4 章 · 分子对称性</h5>
+        <ul><li><a href="#learn/sc.4.1">阅读第 4 章</a></li><li><a href="#learn/sc.4.3">点群判别</a></li><li><a href="#model.structure.symmetry">检验 C₂ᵥ 选律</a></li></ul>
+      </article>
+      <article class="sc-chapter" data-structure-chapter="5">
+        <h5>第 5 章 · 多原子分子</h5>
+        <ul><li><a href="#learn/sc.5.1">阅读第 5 章</a></li><li><a href="#learn/sc.5.2">杂化轨道</a></li><li><a href="#model.structure.huckel">操作 Hückel 模型</a></li></ul>
+      </article>
+      <article class="sc-chapter" data-structure-chapter="6">
+        <h5>第 6 章 · 配位化合物</h5>
+        <ul><li><a href="#learn/sc.6.1">阅读第 6 章</a></li><li><a href="#learn/sc.6.2">配位场与自旋态</a></li><li><a href="#learn/sc.6.6">磁性、EPR 与 NMR</a></li></ul>
+      </article>
+    </div>
+  </section>
+  <details class="sc-reference">
+    <summary>模型公式与适用条件</summary>
+    <div class="sc-theory-grid" id="sc-theory-grid"></div>
+  </details>
+</section>
+<div class="theory-grid" id="theory-cards"></div>
 <section class="theory-electrochem" aria-label="电化学理论"><div class="section-head compact textbook-head"><div><div class="eyebrow">SYSTEM CONNECTED THEORY</div><h2>按物理规律拆解过程</h2><p>从电极状态、热力学条件、反应动力学和传质约束逐层理解。</p></div></div>
 <div class="textbook-chapters">
 <details open><summary><span>第八章</span> 电解质溶液 <small>描述电池内部的离子与电解液</small></summary><div class="chapter-body"><article><h4>8.1 电化学基本概念与电解定律</h4><p>区分原电池与电解池，建立电量、电子计量与物质量之间的关系。</p><code>Q = ∫I dt；n = Q/(zF)</code></article><article><h4>8.2 离子的电迁移率和迁移数</h4><p>电场驱动离子迁移；迁移数表示某类离子承担的电流份额。总和为 1。</p><code>tᵢ = Iᵢ/I；Σtᵢ = 1</code></article><article><h4>8.3 电解质溶液的电导</h4><p>从电导、电导率、摩尔电导率出发，讨论浓度效应、离子独立移动定律及电导测量的应用。</p><code>G = 1/R；κ = G·l/A；Λₘ = κ/c</code></article><article><h4>8.4 平均活度与离子强度</h4><p>单个离子的活度不能独立热力学测定；电解质溶液通常使用平均离子活度因子。离子强度衡量离子组成对非理想性的影响。</p><code>I = 1/2 Σ mᵢzᵢ²</code></article><article><h4>8.5 强电解质溶液理论简介</h4><p>Debye–Hückel 离子互吸理论解释稀溶液中活度偏离；Debye–Hückel–Onsager 理论进一步讨论电导。它们有明确的稀溶液适用边界。</p><code>log₁₀γᵢ ≈ −A zᵢ²√I（极限稀溶液）</code></article></div></details>
@@ -101,6 +141,6 @@
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>
-<script src="src/curriculum.js?v=20261205-structure"></script>
+<script src="src/curriculum.js?v=20261205-learning"></script>
 <script src="src/structure-studio.js?v=20261118-structure"></script>
 </body></html>
