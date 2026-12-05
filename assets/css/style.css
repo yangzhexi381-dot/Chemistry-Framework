@@ -55,6 +55,8 @@ button, a, textarea, input { touch-action: manipulation; } .graph-wrap svg{max-w
 .atlas-jump{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:0;border-radius:8px;background:transparent;color:#486853;font-size:12px;padding:6px 9px;cursor:pointer}
 .atlas-jump span{color:#719f85;font:11px 'DM Mono',monospace}
 .atlas-jump:hover,.atlas-jump:focus-visible,.atlas-jump.active{background:#fff;box-shadow:0 1px 6px #2d624014;outline:none}
+.atlas-course{margin-top:6px;padding:0 12px;border-left:2px solid #a8cbb0}
+.atlas-course a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600;text-underline-offset:3px}
 .atlas-path-arrow{font-size:17px;color:#a6baa7}
 .map-layout.unified-map-layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,.75fr);align-items:start}
 .unified-map-layout .map-card{overflow:visible;min-width:0}
