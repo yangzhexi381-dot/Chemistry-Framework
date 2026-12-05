@@ -10,6 +10,14 @@ const groups=Object.freeze([
  Object.freeze({id:'electrochem',highlights:["battery.lead_acid","battery.emf","battery.polarization","battery.faraday","battery.activity","battery.measurement"],title:'电化学与界面',subtitle:'电极反应 → 电势 → 极化',label:'界面',number:'05',note:'电极过程受电子转移、物质传递及极化约束。'}),
  Object.freeze({id:'analysis',highlights:["analysis.xrd_phase_assignment","analysis.xrd_inverse_problem"],title:'分析与表征',subtitle:'信号 → 反问题 → 证据',label:'验证',number:'06',note:'实验测量与机理归属需要可检验的证据链。'})
 ]);
+// Disciplines are navigation parents; the six graph partitions and their IDs remain stable.
+const disciplines=Object.freeze([
+ Object.freeze({id:'matter',title:'物质与组成',domains:Object.freeze(['matter'])}),
+ Object.freeze({id:'structure',title:'结构化学',domains:Object.freeze(['structure'])}),
+ Object.freeze({id:'physical',title:'物理化学',domains:Object.freeze(['thermo','kinetics','electrochem'])}),
+ Object.freeze({id:'analysis',title:'分析与表征',domains:Object.freeze(['analysis'])})
+]);
+const disciplineFor=id=>disciplines.find(d=>d.domains.includes(id))||null;
 const idFor=node=>{
  const id=node?.id||'';
  if(id.startsWith('element.')||id.startsWith('matter.'))return'matter';
@@ -36,7 +44,7 @@ function build(nodes,relations){
  return {groups:grouped,bridges,nodeCount:nodes.length,relationCount:relations.length,
   assignedCount:grouped.reduce((n,g)=>n+g.nodes.length,0)};
 }
-const api=Object.freeze({groups,idFor,build});
+const api=Object.freeze({groups,disciplines,disciplineFor,idFor,build});
 root.CFUnifiedMap=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

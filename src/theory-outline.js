@@ -4,7 +4,7 @@
   const doc = global.document;
   const domainNav = doc.getElementById('theory-domains');
   const outline = doc.getElementById('theory-outline');
-  const groups = global.CFUnifiedMap.groups;
+  const { groups, disciplines, disciplineFor } = global.CFUnifiedMap;
   const domainHash = id => id === 'structure' ? '#structure' : '#theory/' + id;
   let selectedDomain = groups[0].id;
   let focusPending = false;
@@ -84,6 +84,9 @@
       if (item.dataset.theoryDomainLink === selectedDomain) item.setAttribute('aria-current', 'location');
       else item.removeAttribute('aria-current');
     }
+    for (const group of domainNav.querySelectorAll('[data-discipline]')) {
+      group.classList.toggle('is-current', disciplineFor(selectedDomain)?.id === group.dataset.discipline);
+    }
     for (const section of outline.querySelectorAll('[data-theory-domain]')) {
       section.hidden = section.dataset.theoryDomain !== selectedDomain;
     }
@@ -99,20 +102,36 @@
 
   function render(topicsByDomain, nodes, targetHash) {
     const nodesById = new Map(nodes.map(node => [node.id, node]));
-    domainNav.replaceChildren(...groups.map(group => {
-      const node = link(group.title, domainHash(group.id));
-      node.dataset.theoryDomainLink = group.id;
+    const domainLink = id => {
+      const group = groups.find(item => item.id === id);
+      const node = link(id === 'structure' ? '结构化学' : group.title, domainHash(id));
+      node.dataset.theoryDomainLink = id;
       return node;
+    };
+    domainNav.replaceChildren(...disciplines.map(discipline => {
+      if (discipline.domains.length === 1) return domainLink(discipline.domains[0]);
+      const group = element('div', null, 'theory-discipline');
+      group.dataset.discipline = discipline.id;
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', discipline.title);
+      group.append(element('span', discipline.title, 'discipline-title'));
+      const children = element('div', null, 'discipline-children');
+      children.append(...discipline.domains.map(domainLink));
+      group.append(children);
+      return group;
     }), link('教材检索', '#learn'));
     outline.replaceChildren(...groups.map(group => {
       const section = element('section', null, 'theory-domain');
       section.dataset.theoryDomain = group.id;
+      const discipline = disciplineFor(group.id);
+      if (discipline) section.dataset.discipline = discipline.id;
       section.id = group.id === 'structure' ? 'structure' : 'theory-' + group.id;
       const title = group.id === 'structure' ? '结构化学 · 从量子到分子' : group.title;
       const heading = element('h3', title);
       heading.tabIndex = -1;
       heading.id = group.id === 'structure' ? 'sc-theory-heading' : section.id + '-heading';
       section.setAttribute('aria-labelledby', heading.id);
+      if (discipline?.domains.length > 1) section.append(element('p', discipline.title + ' / ' + group.title, 'discipline-breadcrumb'));
       section.append(heading, element('p', group.subtitle, 'theory-domain-path'));
       const topics = element('div', null, 'theory-topic-list');
       for (const topic of topicsByDomain[group.id] || []) topics.append(renderTopic(topic, nodesById, targetHash));

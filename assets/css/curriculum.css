@@ -154,3 +154,12 @@
 .theory-conditions dt { margin-top: .4rem; color: #375e49; font-weight: 650; }
 .theory-conditions dd { margin-left: 0; }
 #theory-connections { margin-top: .8rem; }
+
+/* Shared discipline hierarchy: parent labels are distinct from actionable subdomains. */
+.theory-discipline,.atlas-discipline{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;min-width:0;max-width:100%;padding:.35rem .55rem;border:1px solid #cbded0;border-radius:.75rem;background:#edf5ee}
+.theory-discipline .discipline-title,.atlas-discipline .discipline-title{color:#315743;font-size:.8rem;font-weight:650;white-space:nowrap}
+.discipline-children{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;min-width:0}
+.theory-discipline.is-current{border-color:var(--green)}
+#theory-domains .theory-discipline a{min-height:38px}
+.discipline-breadcrumb{font-size:.78rem;color:#526e5d;margin:0 0 .45rem}
+@media(max-width:600px){.theory-discipline,.atlas-discipline{flex-basis:100%}.discipline-children{flex-basis:100%}.theory-discipline .discipline-title,.atlas-discipline .discipline-title{width:100%}}

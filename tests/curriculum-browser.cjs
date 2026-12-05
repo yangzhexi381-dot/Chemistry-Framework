@@ -21,6 +21,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const theoryNav = page.getByRole('navigation', { name: '理论知识领域' });
   await theoryNav.getByRole('link', { name: '统计与热力学' }).waitFor();
   assert.equal(await theoryNav.locator('[data-theory-domain-link]').count(), 6);
+  const physical = theoryNav.getByRole('group', { name: '物理化学', exact: true });
+  assert.deepEqual(await physical.locator('[data-theory-domain-link]').evaluateAll(links=>links.map(link=>link.dataset.theoryDomainLink)), ['thermo','kinetics','electrochem']);
+  assert.equal(await theoryNav.locator('[data-theory-domain-link="structure"]').innerText(),'结构化学');
   assert.equal(await page.locator('.theory-domain:visible').count(), 1);
   assert.ok(await page.locator('#learn').isHidden());
   assert.equal(await page.locator('#theory-outline [data-concept]').count(), 67);
@@ -28,6 +31,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.waitForURL(base + '#theory/thermo');
   const thermo = page.locator('#theory-thermo:visible');
   await thermo.waitFor();
+  assert.match(await thermo.locator('.discipline-breadcrumb').innerText(), /物理化学/);
+  assert.ok(await physical.evaluate(el=>el.classList.contains('is-current')));
   assert.deepEqual(await thermo.locator('.theory-topic h4').allTextContents(), [
     '热库、温度与统计系综', '能级布居与配分函数', '内能、熵与 Helmholtz 自由能', 'Gibbs 能、化学平衡与非体积功'
   ]);
@@ -179,6 +184,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await page.locator('#network-svg').getAttribute('viewBox'),initialView);
   assert.equal((await page.locator('#node-count').innerText()),'67 个节点 · 54 条关系');
   assert.equal(await page.locator('#domains .atlas-jump').count(),6);
+  assert.deepEqual(await page.locator('#domains [data-discipline="physical"] .atlas-jump').evaluateAll(buttons=>buttons.map(button=>button.dataset.group)), ['thermo','kinetics','electrochem']);
   assert.equal(await page.locator('#domains .domain-btn').count(),0);
   assert.equal(await page.locator('#graph .atlas-node').count(),67);
   assert.equal(await page.locator('#graph .atlas-bridge').count(),11);
