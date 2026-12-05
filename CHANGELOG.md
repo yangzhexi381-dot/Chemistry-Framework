@@ -1,5 +1,10 @@
 # Changelog
 
+## CF Literature · English-to-Chinese reading translation (2026-12-05)
+
+- Translate the current PDF page or selected text after consent, with optional automatic translation on page changes for the current document.
+- Show the PDF beside the translation on wide screens and switch between them on mobile. Reuse translated segments in the current tab.
+
 ## v0.5.0-dev — CF Literature Phase 1 (2026-12-02)
 
 - Add an offline-capable PDF reader with selectable text, embedded outline, search, zoom, rotation, annotations and figure region previews.

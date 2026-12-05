@@ -61,6 +61,18 @@ async function main() {
     try {
       await mobile.addInitScript(() => { delete URL.parse; delete ReadableStream.prototype[Symbol.asyncIterator]; });
       const mobilePage = await mobile.newPage();
+      const sent = [];
+      let quota = false;
+      await mobile.route('https://api.mymemory.translated.net/get?*', route => {
+        const url = new URL(route.request().url());
+        assert.equal(url.searchParams.get('langpair'), 'en|zh-CN');
+        assert.equal(route.request().headers().referer, undefined);
+        assert.ok(Buffer.byteLength(url.searchParams.get('q')) <= 480);
+        sent.push(url.searchParams.get('q'));
+        return route.fulfill({ json: quota ? { responseStatus: 429 } : {
+          responseStatus: 200, responseData: { translatedText: '电极电位 &amp; 溶液' },
+        }, headers: { 'Access-Control-Allow-Origin': '*' } });
+      });
       await mobilePage.goto(base + 'literature/index.html#bookmark');
       await mobilePage.waitForURL('**/literature/read.html#bookmark');
       const [mobileChooser] = await Promise.all([
@@ -75,6 +87,53 @@ async function main() {
       const worker = mobilePage.workers().find(worker => worker.url().endsWith('/pdf-worker.mjs'));
       assert.ok(worker, 'PDF.js rendered the document with the compatibility worker');
       assert.equal(await worker.evaluate(() => URL.parse('bad URL')), null);
+      assert.equal(sent.length, 0, 'reading a document makes no translation requests');
+      await mobilePage.locator('#translation-toggle').tap();
+      await mobilePage.locator('#translate-page').tap();
+      await mobilePage.locator('#translation-consent button[value=cancel]').tap();
+      assert.equal(sent.length, 0, 'cancel prevents sending page text');
+      await mobilePage.locator('#translate-page').tap();
+      await mobilePage.locator('#translation-consent button[value=translate]').tap();
+      await mobilePage.getByText('电极电位 & 溶液').first().waitFor();
+      await mobilePage.waitForFunction(() => document.querySelector('#translation-status').textContent.startsWith('完成'));
+      const pageOneCount = sent.length;
+      await mobilePage.locator('#next').tap();
+      await mobilePage.waitForFunction(() => document.querySelector('#page').value === '2');
+      assert.equal(sent.length, pageOneCount, 'single-page consent does not enable automatic translation');
+      await mobilePage.locator('#translation-auto').tap();
+      await mobilePage.keyboard.press('Escape');
+      assert.equal(sent.length, pageOneCount, 'Escape is cancellation even after an earlier approval');
+      assert.equal(await mobilePage.locator('#translation-auto').isChecked(), false);
+      quota = true;
+      await mobilePage.locator('#translation-auto').tap();
+      await mobilePage.locator('#translation-consent button[value=translate]').tap();
+      await mobilePage.getByText(/已达在线服务配额/).waitFor();
+      quota = false;
+      await mobilePage.locator('#translation-retry').tap();
+      await mobilePage.waitForFunction(() => document.querySelector('#translation-status').textContent.startsWith('完成'));
+      assert.match(sent.at(-1), /canonical ensemble appears again/);
+      const pageTwoCount = sent.length;
+      await mobilePage.locator('#next').tap();
+      await mobilePage.getByText(/本页没有可提取的文字/).waitFor();
+      assert.equal(sent.length, pageTwoCount, 'a scanned page makes no translation requests');
+      await mobilePage.locator('#prev').tap();
+      await mobilePage.waitForFunction(() => document.querySelector('#translation-status').textContent.startsWith('完成'));
+      assert.equal(sent.length, pageTwoCount, 'revisited page uses the session cache');
+      await mobilePage.locator('#translation-view-original').tap();
+      const selectedText = await mobilePage.evaluate(() => {
+        const source = [...document.querySelectorAll('.textLayer span')]
+          .find(node => node.textContent.includes('canonical ensemble appears again'));
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selected = window.getSelection();
+        selected.removeAllRanges();
+        selected.addRange(range);
+        return selected.toString();
+      });
+      await mobilePage.locator('#translate-selection').tap();
+      await mobilePage.getByText(/第 2 页 · 选区译文/).waitFor();
+      assert.equal(sent.at(-1), selectedText.trim());
+      assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     } finally { await mobile.close(); }
     const context = await browser.newContext({ viewport: { width: 1440, height: 980 }, serviceWorkers: 'allow' });
     const page = await context.newPage();

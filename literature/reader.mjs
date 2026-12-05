@@ -2,8 +2,10 @@ import { matchConcepts, normalizeText, notesMarkdown, pdfImportMetadata, referen
 import { loadPdf, makePage, pageText, quadRect, readOutline, rectQuad } from './pdf.mjs';
 import { addDocuments, fileId, listDocuments, readDocument, readFile, removeDocument, updateDocument } from './store.mjs';
 import { createBackup, restoreBackup } from './backup.mjs';
+import { makeTranslationPanel } from './translation-panel.mjs';
 
 const $ = id => document.getElementById(id);
+const translation = makeTranslationPanel();
 history.scrollRestoration = 'manual';
 const statusNames = { unread: '未读', reading: '阅读中', read: '已读' };
 const kinds = { highlight: '高亮', underline: '下划线', figure: '图表' };
@@ -65,6 +67,8 @@ async function refreshLibrary() {
 }
 function renderDocument(resetForms = false) {
   const doc = state.doc;
+  const { pdf, text } = state;
+  translation.setPage(doc && pdf ? { id: doc.id, number: doc.page, read: () => getText(pdf, doc.page, text) } : null);
   $('title').textContent = doc?.title || 'PDF 阅读器';
   $('byline').textContent = doc ? [doc.authors, doc.journal, doc.year].filter(Boolean).join(' · ') : '';
   $('empty').hidden = !!doc;
@@ -143,6 +147,7 @@ async function importFiles(files) {
 
 function setSelection(selection = null) {
   state.selection = selection;
+  translation.setSelection(selection?.text || '');
   $('selection-summary').textContent = selection?.text || '选中 PDF 文本后可添加标记。';
   for (const id of ['highlight', 'underline', 'scan-selection']) $(id).disabled = !selection;
 }
@@ -228,7 +233,7 @@ async function drawPage(resetScroll = true, position = null) {
   const source = await pdf.getPage(page);
   if (version !== state.renderVersion) return;
   const native = source.getViewport({ scale: 1, rotation: (source.rotate + rotation) % 360 });
-  const maxWidth = Math.max(120, $('viewport').clientWidth - 28);
+  const maxWidth = Math.max(120, (frame.clientWidth || $('reading-surface').clientWidth) - 28);
   const scale = state.zoom ?? Math.min(1.65, maxWidth / native.width);
   const view = makePage(source, scale, rotation);
   state.view = { ...view, page, scale };
@@ -667,7 +672,7 @@ const viewportResize = new ResizeObserver(([entry]) => {
   if (observedWidth === entry.contentRect.width) return;
   observedWidth = entry.contentRect.width;
   clearTimeout(resizeTimer);
-  if (state.view?.positionReady && state.zoom === null) resizeTimer = setTimeout(run(() => drawPage(false)), 110);
+  if (observedWidth && state.view?.positionReady && state.zoom === null) resizeTimer = setTimeout(run(() => drawPage(false)), 110);
 });
 viewportResize.observe($('viewport'));
 
