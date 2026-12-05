@@ -170,7 +170,12 @@
   function renderMain() {
     if (query) { renderSearch(); return; }
     const host = $('curriculum-main'); host.replaceChildren();
-    if (routeWarning) host.append(element('p', routeWarning, 'curriculum-route-warning'));
+    if (routeWarning) {
+      const message = element('p', routeWarning, 'curriculum-route-warning');
+      message.setAttribute('role', 'status');
+      host.append(message);
+      return;
+    }
     if (!catalog) { host.append(element('div', loading ? '正在加载知识索引……' : '知识索引暂不可用，请使用上方重试。', 'curriculum-placeholder')); return; }
     const entry = catalog.chapters.find(chapter => chapter.id === selectedChapter) || catalog.chapters[0];
     if (!entry) { host.append(element('p', '目录尚未收录章节。')); return; }
@@ -187,15 +192,20 @@
     if (section) host.append(renderSection(chapter, section, book));
   }
   function render() {
+    const focusedTitle = $('curriculum-current')?.querySelector('h2') === doc.activeElement;
     const chapter = chapters.get(selectedChapter);
     if (chapter && !chapter.sections.some(section => section.id === selectedSection)) selectedSection = chapter.sections[0]?.id;
     renderStatus(); renderNavigation(); renderMain();
     if (pendingSectionScroll && !query && !routeWarning && $('curriculum-current')) {
       pendingSectionScroll = false;
+      const hash = global.location.hash;
       global.requestAnimationFrame(() => {
+        if (global.location.hash !== hash) return;
         const heading = $('curriculum-current')?.querySelector('h2');
         heading?.scrollIntoView({ block: 'start' }); heading?.focus({ preventScroll: true });
       });
+    } else if (focusedTitle && $('theory').classList.contains('active')) {
+      $('curriculum-current')?.querySelector('h2')?.focus({ preventScroll: true });
     }
   }
   function pickChapter(id) {
@@ -209,7 +219,7 @@
     let id; try { id = decodeURIComponent(match[1]); } catch (_) { routeWarning = '该小节链接格式不完整，请从目录重新选择。'; return; }
     const record = records.find(item => item.section.id === id);
     if (record) { selectedChapter = record.chapter.id; selectedSection = id; routeWarning = ''; }
-    else routeWarning = loading ? '正在查找链接中的小节：' + id : failures.size ? '暂时找不到小节 ' + id + '；部分章节尚未加载，请重试或从目录选择。' : '目录中没有小节 ' + id + '。可从左侧目录选择，或使用全文搜索。';
+    else routeWarning = loading ? '正在加载所选小节 ' + id + '…' : failures.size ? '暂时找不到小节 ' + id + '；部分章节尚未加载，请重试或从目录选择。' : '目录中没有小节 ' + id + '。可从目录选择，或使用全文搜索。';
   }
   async function readJSON(path) {
     const response = await global.fetch(path, { cache: 'no-cache' });
@@ -219,7 +229,7 @@
   function localChapterPath(path) { return typeof path === 'string' && /^data\/curriculum\/[a-z0-9-]+\.json$/i.test(path); }
   async function load() {
     if (loading) return;
-    loading = true; started = true; renderStatus();
+    loading = true; started = true; selectRouteSection(); render();
     try {
       if (!catalog) {
         const data = await readJSON('data/curriculum/index.json');
@@ -254,21 +264,31 @@
     const hash = global.location.hash.slice(1), isLearning = hash === 'learn' || hash.startsWith('learn/');
     pendingSectionScroll = isLearning && hash.startsWith('learn/');
     if (isLearning) {
-      activatePage('theory'); clearQuery(); routeWarning = ''; selectRouteSection(); render();
+      activatePage('theory'); clearQuery(); routeWarning = '';
       if (!started) load();
-      if (hash === 'learn') global.requestAnimationFrame(() => $('learn')?.scrollIntoView({ block: 'start' }));
+      else { selectRouteSection(); render(); }
+      if (hash === 'learn' || pendingSectionScroll) {
+        global.requestAnimationFrame(() => {
+          if (global.location.hash === '#' + hash && (hash === 'learn' || pendingSectionScroll)) {
+            $('learn').scrollIntoView({ block: 'start' });
+          }
+        });
+      }
     } else if (hash.startsWith('concept/')) {
       activatePage('explore'); global.CFKnowledge?.focusNode(hash.slice('concept/'.length));
     } else if (hash === 'structure') {
       activatePage('theory');
       global.requestAnimationFrame(() => {
         if (global.location.hash !== '#structure') return;
-        $('sc-theory-index')?.scrollIntoView({ block: 'start' });
+        $('structure')?.scrollIntoView({ block: 'start' });
         $('sc-theory-heading')?.focus({ preventScroll: true });
       });
     } else if (hash === 'theory') {
       activatePage('theory');
       if (!started) load();
+      global.requestAnimationFrame(() => {
+        if (global.location.hash === '#theory') $('theory').scrollIntoView({ block: 'start' });
+      });
     } else if (Object.hasOwn(modelRoutes, hash)) {
       const [pageId, anchor] = modelRoutes[hash]; activatePage(pageId);
       global.requestAnimationFrame(() => $(anchor)?.scrollIntoView({ block: 'start' }));

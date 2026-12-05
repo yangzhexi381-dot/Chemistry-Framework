@@ -70,7 +70,7 @@
 @media(max-width:600px){#structure-studio{padding:13px;margin:22px 0}#structure-studio .sc-studio-heading{display:block}#structure-studio .sc-mode-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}#structure-studio .sc-mode-tabs button{flex-shrink:0}#structure-studio .side-col,#structure-studio .note{grid-template-columns:1fr}#structure-studio .bigviz{height:290px}#structure-studio .smallviz{height:165px}#structure-studio .viz-card{padding:10px}#structure-studio .info-card{padding:13px}.sc-theory-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#structure-studio *{scroll-behavior:auto!important}}
 
-#sc-theory-index {
+#structure, #structure-studio {
   scroll-margin-top: 1rem;
 }
 .sc-chapter-group {

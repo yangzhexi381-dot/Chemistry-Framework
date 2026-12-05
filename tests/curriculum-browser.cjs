@@ -67,8 +67,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.goto(base + '#model.daniell');
   await daniell.locator('#daniell-emf').filter({ hasText: '1.1000 V' }).waitFor();
   await page.goto(base+'#explore');
-  await page.getByRole('navigation', { name: '课程入口' }).getByRole('link', { name: '结构化学' }).click();
-  const structure = page.locator('#theory.active #sc-theory-index');
+  assert.equal(await page.getByRole('navigation', { name: '课程入口' }).count(), 0);
+  const structureGroup = page.getByRole('button', { name: /结构与成键/ });
+  const structureCourse = page.locator('#domains').getByRole('link', { name: /打开结构化学课程/ });
+  assert.equal(await structureCourse.count(), 0);
+  await structureGroup.click();
+  assert.equal(await structureGroup.getAttribute('aria-expanded'), 'true');
+  await structureCourse.click();
+  const structure = page.locator('#theory.active #structure');
   await structure.waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).hash, '#structure');
   assert.equal(await structure.locator('[data-structure-chapter]').count(), 6);
@@ -210,6 +216,49 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    await mobilePage.goto(base+'#explore');
    await mobilePage.waitForFunction(()=>document.querySelectorAll('#network-svg .network-node').length===67);
    assert.equal(await mobilePage.locator('#network-viewport.is-overview').count(),1);
+   const courseLink = mobilePage.locator('#domains').getByRole('link', { name: /打开结构化学课程/ });
+   assert.equal(await courseLink.count(), 0);
+   await mobilePage.getByRole('button', { name: /结构与成键/ }).tap();
+   await mobilePage.waitForFunction(() => {
+     const link = document.querySelector('#atlas-structure-course a').getBoundingClientRect();
+     return link.top >= 0 && link.bottom <= window.innerHeight;
+   });
+   await courseLink.tap();
+   const mobileCourse = mobilePage.locator('#theory.active #structure');
+   await mobileCourse.waitFor();
+   await mobilePage.waitForFunction(() => {
+     const heading = document.querySelector('#sc-theory-heading').getBoundingClientRect();
+     return heading.top >= 0 && heading.bottom <= window.innerHeight;
+   });
+   let releaseChapter;
+   const chapterGate = new Promise(resolve => { releaseChapter = resolve; });
+   await mobilePage.route('**/data/curriculum/sc-05.json', async route => {
+     await chapterGate;
+     await route.continue();
+   });
+   try {
+     await mobileCourse.getByRole('link', { name: '杂化轨道', exact: true }).tap();
+     await mobilePage.waitForFunction(() => {
+       const heading = document.querySelector('#curriculum-heading').getBoundingClientRect();
+       return heading.top >= 0 && heading.bottom <= window.innerHeight;
+     });
+     await mobilePage.getByText('正在加载所选小节 sc.5.2…', { exact: true }).waitFor();
+     assert.equal(await mobilePage.locator('#curriculum-current').count(), 0);
+     releaseChapter();
+     await mobilePage.waitForFunction(() => {
+       const heading = document.querySelector('#curriculum-current h2');
+       if (!heading?.textContent.includes('杂化轨道')) return false;
+       const rect = heading.getBoundingClientRect();
+       return rect.top >= 0 && rect.bottom <= window.innerHeight && document.activeElement === heading;
+     });
+     await mobilePage.getByRole('link', { name: '返回结构化学' }).tap();
+     await mobileCourse.waitFor();
+   } finally {
+     releaseChapter();
+     await mobilePage.unroute('**/data/curriculum/sc-05.json');
+   }
+   await mobilePage.goto(base+'#explore');
+   await mobilePage.locator('#network-reset').click();
    assert.equal(await mobilePage.locator('#network-svg').getAttribute('viewBox'),'0 0 1840 1380');
    assert.equal(await mobilePage.locator('#network-svg .network-node').count(),67);
    assert.ok(await mobilePage.locator('#network-svg .network-node .network-label').evaluateAll(labels=>labels.filter(el=>getComputedStyle(el).display!=='none').length)>=20);
@@ -322,7 +371,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.ok(await page.locator('#workbench').evaluate(e=>e.classList.contains('active')));
   assert.equal(await page.locator('#workbench #electrochem').count(),1);
   assert.deepEqual(await page.locator('#workbench .module-jump-links a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
-    ['#workbench', '#electrochem', '#structure']);
+    ['#workbench', '#electrochem', '#model.structure.well']);
+  await page.getByRole('navigation', { name: '体系与模型导航' }).getByRole('link', { name: '结构与光谱模型' }).click();
+  await page.waitForURL(base + '#model.structure.well');
+  await page.locator('#workbench.active #structure-studio [data-structure-mode="well"].active').waitFor();
   await page.locator('#workbench .module-jump-links a[href="#electrochem"]').click();
   assert.ok(await page.locator('#workbench').evaluate(e=>e.classList.contains('active')));
   await page.locator('#electrochem .mode-btn[data-mode="charge"]').click();

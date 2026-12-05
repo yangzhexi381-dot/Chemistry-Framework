@@ -9,11 +9,25 @@ function domainOf(n){const d=n.domain||[];if(d.some(x=>x.includes('electro')))re
 function visibleNodes(){let ns=db.nodes;if(selectedDomain==='全部视角')return ns;if(selectedDomain==='物质与组成')return ns.filter(CFGraphViews.matterCompositionNode);if(selectedDomain==='结构与成键')return ns.filter(n=>n.id.startsWith('qm.')||n.domain.includes('structure_bonding')||/结构|成键|轨道|电子/.test(n.title));if(selectedDomain==='反应与机理')return ns.filter(CFGraphViews.reactionMechanismNode);if(selectedDomain==='热力学与动力学')return ns.filter(n=>n.domain.includes('quantum_statistical_mechanics')||n.domain.includes('chemical_kinetics')||n.domain.includes('thermodynamics')||/动力学|平衡|自由能/.test(n.title));if(selectedDomain==='电化学与界面')return ns.filter(n=>n.domain.includes('electrochemistry'));return ns.filter(n=>n.domain.includes('analytical_chemistry'))}
 function renderDomains(){
  const parts=CFUnifiedMap.groups;
- $('#domains').innerHTML='<div class="atlas-path-heading"><span>知识层级</span><small>同一张网络，按概念层次定位</small></div><div class="atlas-path">'+parts.map((g,i)=>'<button class="atlas-jump" type="button" data-group="'+esc(g.id)+'"><span>'+esc(g.number)+'</span>'+esc(g.label)+'</button>').join('<span class="atlas-path-arrow" aria-hidden="true">›</span>')+'</div>';
- $('#domains').querySelectorAll('.atlas-jump').forEach(button=>button.onclick=()=>{
-  networkFocusGroup(button.dataset.group);
-  document.getElementById('network-viewport')?.scrollIntoView({block:'nearest',behavior:'smooth'});
-  $('#domains').querySelectorAll('.atlas-jump').forEach(b=>b.classList.toggle('active',b===button));
+ const host=$('#domains');
+ host.innerHTML='<div class="atlas-path-heading"><span>知识层级</span><small>同一张网络，按概念层次定位</small></div><div class="atlas-path">'+parts.map(group=>{
+  const structure=group.id==='structure';
+  const controls=structure?' aria-controls="atlas-structure-course" aria-expanded="false"':'';
+  return '<button class="atlas-jump" type="button" data-group="'+esc(group.id)+'"'+controls+'><span>'+esc(group.number)+'</span>'+esc(structure?group.title:group.label)+'</button>';
+ }).join('<span class="atlas-path-arrow" aria-hidden="true">›</span>')+'</div>'+
+ '<div id="atlas-structure-course" class="atlas-course" hidden><a href="#structure">打开结构化学课程 →</a></div>';
+ const buttons=host.querySelectorAll('.atlas-jump');
+ const course=$('#atlas-structure-course');
+ const structureButton=host.querySelector('[data-group="structure"]');
+ buttons.forEach(button=>button.onclick=()=>{
+  const group=button.dataset.group;
+  networkFocusGroup(group);
+  const showCourse=group==='structure';
+  course.hidden=!showCourse;
+  structureButton.setAttribute('aria-expanded',String(showCourse));
+  buttons.forEach(b=>b.classList.toggle('active',b===button));
+  if(showCourse)course.scrollIntoView({block:'nearest'});
+  else $('#network-viewport')?.scrollIntoView({block:'nearest',behavior:'smooth'});
  });
 }
 
@@ -116,7 +130,11 @@ function renderAtlas(){
  networkApplyCamera();
  host.querySelector('#network-zoom-in').onclick=()=>networkZoom(1.32);
  host.querySelector('#network-zoom-out').onclick=()=>networkZoom(1/1.32);
- host.querySelector('#network-reset').onclick=()=>{networkCamera={x:0,y:0,w:graph.width,h:graph.height};networkApplyCamera();};
+ host.querySelector('#network-reset').onclick=()=>{
+  networkCamera={x:0,y:0,w:graph.width,h:graph.height};
+  networkApplyCamera();
+  renderDomains();
+ };
  host.querySelectorAll('details.atlas-more').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)atlasExpanded.add(d.dataset.group);else atlasExpanded.delete(d.dataset.group)}));
  const handleNode=id=>{
   selectedNode=id;showNode(id);
