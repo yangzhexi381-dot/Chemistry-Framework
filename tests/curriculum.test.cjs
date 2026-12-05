@@ -83,3 +83,18 @@ test('public curriculum contains authored text and no source scans or private pa
     assert.doesNotMatch(text(entry.path), /<\s*(script|iframe|img)\b|data:image|libfile_|\/workspace\//i);
   }
 });
+
+test('lesson navigation crosses chapter boundaries within each book without skipping missing chapters', () => {
+  const { adjacentSections } = require('../src/curriculum.js');
+  const loaded = new Map(catalog.chapters.map(entry => [entry.id, read(entry.path)]));
+  const ch4 = loaded.get('sc-04'), ch5 = loaded.get('sc-05');
+  assert.equal(adjacentSections(catalog.chapters, loaded, ch4, ch4.sections.at(-1)).next.id, 'sc.5.1');
+  assert.equal(adjacentSections(catalog.chapters, loaded, ch5, ch5.sections[0]).previous.id, 'sc.4.6');
+  const ch1 = loaded.get('sc-01'), ch6 = loaded.get('sc-06');
+  assert.equal(adjacentSections(catalog.chapters, loaded, ch1, ch1.sections[0]).previous, null);
+  assert.equal(adjacentSections(catalog.chapters, loaded, ch6, ch6.sections.at(-1)).next, null);
+  loaded.delete('sc-05');
+  assert.equal(adjacentSections(catalog.chapters, loaded, ch4, ch4.sections.at(-1)).next, null);
+  const pc = loaded.get('pc-09');
+  assert.equal(adjacentSections(catalog.chapters, loaded, pc, pc.sections[0]).previous.id,'pc.8.5');
+});
