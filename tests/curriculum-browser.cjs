@@ -26,7 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await page.locator('#theory-outline [data-concept]').count(), 67);
   await theoryNav.getByRole('link', { name: '统计与热力学' }).click();
   await page.waitForURL(base + '#theory/thermo');
-  const thermo = page.locator('.theory-domain:visible');
+  const thermo = page.locator('#theory-thermo:visible');
+  await thermo.waitFor();
   assert.deepEqual(await thermo.locator('.theory-topic h4').allTextContents(), [
     '热库、温度与统计系综', '能级布居与配分函数', '内能、熵与 Helmholtz 自由能', 'Gibbs 能、化学平衡与非体积功'
   ]);
@@ -34,7 +35,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await thermo.getByRole('heading', { name: '量子正则系综', exact: true }).waitFor();
   await theoryNav.getByRole('link', { name: '电化学与界面' }).click();
   await page.waitForURL(base + '#theory/electrochem');
-  await page.locator('.theory-domain:visible').getByRole('link', { name: '可逆电池热力学' }).click();
+  await page.locator('#theory-electrochem:visible').getByRole('link', { name: '可逆电池热力学' }).click();
   await page.getByRole('heading', { name: '可逆电池热力学', exact: true }).waitFor();
   assert.equal(await page.locator('#curriculum-book').inputValue(), 'electrochem');
   assert.equal(await page.locator('#curriculum-chapter option').count(), 3);
