@@ -54,6 +54,68 @@
     return article;
   }
 
+  // A visual introduction to the existing structural chemistry curriculum.
+  // This is a conceptual map, not a calculated spectrum or a second model runtime.
+  function renderQuantumJourney(targetHash) {
+    const hero = element('section', null, 'quantum-journey');
+    hero.setAttribute('aria-labelledby', 'quantum-journey-title');
+    const copy = element('div', null, 'quantum-journey-copy');
+    copy.append(element('span', 'THE UNIFYING QUESTION', 'quantum-kicker'));
+    const heading = element('h4', '一个哈密顿算符，', 'quantum-journey-title');
+    heading.id = 'quantum-journey-title';
+    heading.append(doc.createElement('br'), element('span', '能生成怎样的世界？'));
+    copy.append(heading, element('p', '调节量子数、改变耦合强度、选择轨道对称性，观察能级、波函数和光谱响应如何随模型条件改变。'));
+    const start = link('开始探索 →', targetHash('model.structure.well'));
+    start.className = 'quantum-start';
+    copy.append(start);
+    const legend = element('div', null, 'quantum-legend');
+    for (const [name, kind] of [['数学推导','teal'],['空间相位','pink'],['光谱响应','amber']]) {
+      const item = element('span', name);
+      item.dataset.kind = kind;
+      legend.append(item);
+    }
+    copy.append(legend);
+    const visual = element('div', null, 'quantum-visual');
+    const ns = 'http://www.w3.org/2000/svg';
+    const svgNode = (tag, attributes) => {
+      const node = doc.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+      return node;
+    };
+    const svg = svgNode('svg', {viewBox:'0 0 420 300', role:'group', 'aria-label':'哈密顿算符与量子化学专题的概念导航'});
+    const items = [
+      {symbol:'Ĥ', x:210,y:150,r:43,kind:'teal',label:'哈密顿算符与本征方程',target:'sc.1.2'},
+      {symbol:'ψ', x:77,y:76,r:29,kind:'pink',label:'波函数与原子轨道',target:'model.structure.orbitals'},
+      {symbol:'E', x:336,y:57,r:28,kind:'amber',label:'能级与轨道耦合',target:'model.structure.coupling'},
+      {symbol:'L,S,J', x:352,y:215,r:31,kind:'blue',label:'角动量与光谱项',target:'model.structure.terms'},
+      {symbol:'Γ', x:116,y:242,r:29,kind:'teal',label:'对称性与选律',target:'model.structure.symmetry'},
+      {symbol:'μ', x:210,y:37,r:23,kind:'blue',label:'振动光谱与跃迁',target:'model.structure.spectra'},
+      {symbol:'π', x:53,y:174,r:25,kind:'amber',label:'共轭体系与 Hückel 模型',target:'model.structure.huckel'}
+    ];
+    for (const [index,item] of items.slice(1).entries()) {
+      const attrs = {x1:210,y1:150,x2:item.x,y2:item.y};
+      svg.append(svgNode('line',{...attrs,class:'quantum-edge'}));
+      const pulse = svgNode('line',{...attrs,class:'quantum-pulse'});
+      pulse.style.animationDelay = (-index * .37) + 's';
+      svg.append(pulse);
+    }
+    for (const item of items) {
+      const anchor = svgNode('a',{href:targetHash(item.target),class:'quantum-node','data-kind':item.kind,'aria-label':item.label,tabindex:'0'});
+      const hint = svgNode('title',{});
+      hint.textContent = item.label;
+      const circle = svgNode('circle',{cx:item.x,cy:item.y,r:item.r});
+      const symbol = svgNode('text',{x:item.x,y:item.y,'dominant-baseline':'central','text-anchor':'middle','font-size':item.symbol==='L,S,J'?15:item.symbol==='Ĥ'?31:24,'aria-hidden':'true'});
+      symbol.textContent = item.symbol;
+      anchor.append(hint,circle,symbol);
+      svg.append(anchor);
+    }
+    visual.append(svg,element('p','点击符号进入对应理论或模型 · 连线为概念联系，并非数值求解。','quantum-visual-note'));
+    hero.append(copy,visual);
+    const takeaway = element('p','在保持物理体系、算符与态的等价表示时，可观测结果不依赖于任意选择的基底；矩阵元素与展开系数则可能随表示改变。','quantum-takeaway');
+    hero.append(takeaway);
+    return hero;
+  }
+
   function renderTopic(topic, nodes, targetHash) {
     const section = element('section', null, 'theory-topic');
     if (topic.chapter) section.dataset.structureChapter = topic.chapter;
@@ -133,6 +195,7 @@
       section.setAttribute('aria-labelledby', heading.id);
       if (discipline?.domains.length > 1) section.append(element('p', discipline.title + ' / ' + group.title, 'discipline-breadcrumb'));
       section.append(heading, element('p', group.subtitle, 'theory-domain-path'));
+      if (group.id === 'structure') section.append(renderQuantumJourney(targetHash));
       const topics = element('div', null, 'theory-topic-list');
       for (const topic of topicsByDomain[group.id] || []) topics.append(renderTopic(topic, nodesById, targetHash));
       section.append(topics);

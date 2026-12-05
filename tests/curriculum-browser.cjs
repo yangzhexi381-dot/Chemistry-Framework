@@ -109,6 +109,21 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await structure.waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).hash, '#structure');
   assert.equal(await structure.locator('[data-structure-chapter]').count(), 6);
+  const journey = structure.locator('.quantum-journey');
+  await journey.getByRole('heading', { name: /一个哈密顿算符/ }).waitFor();
+  assert.equal(await journey.locator('svg a.quantum-node').count(), 7);
+  assert.equal(await journey.locator('svg a[href="#learn/sc.1.2"]').count(), 1);
+  await journey.getByRole('link', { name: '开始探索 →' }).click();
+  await page.locator('#workbench.active #structure-studio [data-structure-mode="well"].active').waitFor();
+  await page.locator('#structure-studio').getByRole('link', { name: '返回结构化学' }).click();
+  await journey.waitFor();
+  await journey.locator('svg a[href="#model.structure.orbitals"]').click();
+  await page.locator('#workbench.active #structure-studio [data-structure-mode="orbitals"].active').waitFor();
+  await page.locator('#structure-studio').getByRole('link', { name: '返回结构化学' }).click();
+  await journey.waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await journey.locator('.quantum-pulse').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'structure path overflow at ' + width);
@@ -423,7 +438,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   // Seven structure-chemistry modes share the same native workbench and knowledge routes.
   await page.goto(base+'#structure');
   await page.waitForFunction(()=>document.querySelectorAll('#structure [data-structure-chapter]').length===6);
-  assert.equal(await page.locator('#structure a[href^="#model.structure."]').count(),7);
+  const expectedModelRoutes = ['well','orbitals','terms','coupling','spectra','symmetry','huckel'].map(mode=>'#model.structure.'+mode).sort();
+  for (const area of ['.theory-topic-list','.quantum-journey']) {
+    const routes = await page.locator('#structure '+area+' a[href^="#model.structure."]').evaluateAll(links=>links.map(link=>link.getAttribute('href')).sort());
+    assert.deepEqual(routes,expectedModelRoutes,area+' must link to exactly the seven existing model routes');
+  }
+  assert.equal(await page.locator('#structure-studio').count(),1,'one native model runtime');
   for(const mode of ['well','orbitals','terms','coupling','spectra','symmetry','huckel']){
     await page.goto(base+'#model.structure.'+mode);
     await page.waitForFunction(expected=>document.querySelector('#workbench')?.classList.contains('active')&&document.querySelector('#structure-studio .sc-mode-tabs button.active')?.dataset.structureMode===expected,mode);
