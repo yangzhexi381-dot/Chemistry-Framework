@@ -10,7 +10,7 @@
 
 | 文件或模块 | 职责 |
 | --- | --- |
-| `literature/index.html`、`reader.css`、`reader.mjs` | 独立工作台，文件选择或拖放、多篇切换、内嵌目录、页码导航、缩放旋转、搜索、文本选择、图表框选、深浅主题与侧栏 |
+| `literature/read.html`、`reader.css`、`reader.mjs` | 独立工作台，文件选择或拖放、多篇切换、内嵌目录、页码导航、缩放旋转、搜索、文本选择、图表框选、深浅主题与侧栏 |
 | `literature/pdf.mjs`、`text-layer.css` | PDF.js canvas 与可选文本层，采用 PDF 页坐标保存批注边界 |
 | `literature/store.mjs` | IndexedDB 分开保存文档记录与 PDF Blob。文件 SHA-256 去重。删除同时移除原件和关联记录 |
 | `literature/core.mjs` | 搜索匹配、PDF 题录识别、BibTeX/RIS/Markdown 导出、知识别名匹配 |

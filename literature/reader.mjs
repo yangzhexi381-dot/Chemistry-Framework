@@ -1,4 +1,4 @@
-import { matchConcepts, normalizeText, notesMarkdown, pdfImportMetadata, referenceExports, searchPages } from './core.mjs';
+import { matchConcepts, normalizeText, notesMarkdown, pdfImportMetadata, referenceExports, searchPages } from './core.mjs?v=5';
 import { loadPdf, makePage, pageText, quadRect, readOutline, rectQuad } from './pdf.mjs';
 import { addDocuments, fileId, listDocuments, readDocument, readFile, removeDocument, updateDocument } from './store.mjs';
 import { createBackup, restoreBackup } from './backup.mjs';

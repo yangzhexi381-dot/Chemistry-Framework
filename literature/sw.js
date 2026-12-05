@@ -1,8 +1,8 @@
 const cachePrefix = 'cf-literature-';
-const cacheName = cachePrefix + 'v4';
-const shell = 'index.html';
-const assets = ['index.html', 'reader.css', 'text-layer.css', 'boot.mjs', 'reader.mjs', 'core.mjs',
-  'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs', 'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
+const cacheName = cachePrefix + 'v5';
+const assets = ['index.html', 'read.html', 'open-reader.js', 'reader.css', 'text-layer.css',
+  'boot.mjs?v=5', 'reader.mjs?v=5', 'core.mjs?v=5', 'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs',
+  'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -30,10 +30,16 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const route = new URL(shell, self.registration.scope);
-    if (event.request.mode === 'navigate' &&
-      (url.pathname === route.pathname || url.pathname === new URL('./', route).pathname)) {
-      return await cache.match(route) || fetch(event.request);
+    const path = url.href.slice(self.registration.scope.length).split(/[?#]/, 1)[0];
+    if (event.request.mode === 'navigate' && url.href.startsWith(self.registration.scope) &&
+      ['', 'index.html', 'read.html'].includes(path)) {
+      try {
+        const response = await fetch(event.request, { cache: 'reload' });
+        if (response.ok) return response;
+      } catch {
+        // The installed version remains readable offline.
+      }
+      return (await cache.match(new URL(path || 'index.html', self.registration.scope))) || Response.error();
     }
     return await cache.match(event.request) || fetch(event.request);
   })());
