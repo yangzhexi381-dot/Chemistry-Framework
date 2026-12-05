@@ -12,7 +12,7 @@ export async function showLiteratureBacklinks(host, nodeId) {
   heading.textContent = '已关联的本地文献';
   const list = document.createElement('ul');
   for (const { doc, link } of links) {
-    const url = new URL('./index.html', import.meta.url);
+    const url = new URL('./read.html', import.meta.url);
     url.search = new URLSearchParams({ doc: doc.id, page: link.page });
     const anchor = document.createElement('a');
     anchor.href = url;

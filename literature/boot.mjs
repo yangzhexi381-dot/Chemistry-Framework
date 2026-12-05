@@ -1,4 +1,4 @@
-import('./reader.mjs')
+import('./reader.mjs?v=5')
   .then(({ start }) => start())
   .catch(error => {
     console.error('CF Literature initialization failed', error);

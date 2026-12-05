@@ -61,7 +61,8 @@ async function main() {
     try {
       await mobile.addInitScript(() => { delete URL.parse; delete ReadableStream.prototype[Symbol.asyncIterator]; });
       const mobilePage = await mobile.newPage();
-      await mobilePage.goto(base + 'literature/');
+      await mobilePage.goto(base + 'literature/index.html#bookmark');
+      await mobilePage.waitForURL('**/literature/read.html#bookmark');
       const [mobileChooser] = await Promise.all([
         mobilePage.waitForEvent('filechooser'), mobilePage.locator('#empty-import-button').tap(),
       ]);
