@@ -54,7 +54,25 @@
 <div class="chart-grid"><figure><canvas id="composition-chart" aria-label="N₂O₄与NO₂归一化组成随时间变化"></canvas><figcaption>归一化组分 aᵢ(τ)；纵轴是相对于标准浓度的无量纲活度近似值。</figcaption></figure><figure><canvas id="quotient-chart" aria-label="反应商相对平衡常数随时间变化"></canvas><figcaption>Q/K 随时间趋近 1；τ 为示范时间变量，不是秒。</figcaption></figure></div>
 <div class="model-foot"><a class="model-knowledge-link" href="#concept/kinetics.ch11.5">查看可逆反应网络 →</a><b>模型假设：</b>定温定容理想气体，以 aᵢ≈cᵢ/c° 表示无量纲活度；单步可逆质量作用速率式；初值 a(N₂O₄)=1.00、a(NO₂)=0.10；K 和 λ 是为了演示而选的归一化参数，不是特定温度下的文献数据或实验拟合。改变 K 会改变平衡组成；同时等比例改变正、逆速率尺度会改变趋近平衡的快慢，而不改变该模型的 K。<br><b>知识联系：</b>化学势和反应 Gibbs 能 → 化学平衡与反应商 → 速率方程和可逆反应 → 浓度–时间曲线。热力学判断方向/平衡，动力学描述演化速度，两者通过详细平衡条件相容。</div></div>
 <div class="model-card compact-model"><div class="model-heading"><div><div class="eyebrow">CROSS-DOMAIN MODEL MAP</div><h3>模型之间如何接起来</h3></div></div><div class="model-map-grid"><article><b>电子结构</b><p>电子态与核构型决定可用状态和相互作用。</p></article><article><b>热力学</b><p>状态函数与化学势约束平衡方向和组成。</p></article><article><b>动力学</b><p>反应路径与速率常数决定状态如何随时间变化。</p></article><article><b>电化学</b><p>电极界面将电子转移、离子输运和电势差耦合起来。</p></article></div><p class="model-boundary">这是依赖关系的导航，不表示上游信息能唯一决定下游；结构、热力学、动力学和界面过程各自需要不同模型与证据。</p></div>
-<section id="electrochem" class="combined-subsection"><div class="section-head"><div><div class="eyebrow">SYSTEM FIRST · KNOWLEDGE CONNECTIONS</div><h2>从一只铅酸蓄电池，贯通电化学</h2><p>通过真实电池连接电势、极化、离子输运、反应速率与物料守恒。</p></div><span class="status-pill">通用教学案例 · 不含个人课题</span></div><div class="knowledge-bridge" data-knowledge-module="electrochem"></div>
+<section id="electrochem" class="combined-subsection"><div class="section-head"><div><div class="eyebrow">SYSTEM FIRST · KNOWLEDGE CONNECTIONS</div><h2>电化学体系</h2><p>用丹尼尔电池计算可逆电动势，再用铅酸蓄电池理解带载时的极化、离子输运与物料守恒。</p></div><span class="status-pill">通用教学案例</span></div><div class="knowledge-bridge" data-knowledge-module="electrochem"></div>
+<section id="daniell-cell" class="model-card physical-model" aria-labelledby="daniell-heading">
+  <div class="model-heading"><div><h3 id="daniell-heading">丹尼尔电池</h3><p>改变温度和离子活度，用能斯特方程计算 Zn / Zn²⁺ ‖ Cu²⁺ / Cu 电池的可逆电动势。</p></div></div>
+  <div class="battery-intro"><span>负极氧化 · Zn(s) → Zn²⁺(aq) + 2e⁻</span><span>正极还原 · Cu²⁺(aq) + 2e⁻ → Cu(s)</span><p>电子经外电路从锌极流向铜极，盐桥中的离子迁移使两侧溶液保持近似电中性。</p></div>
+  <form id="daniell-form" class="physical-controls" novalidate>
+    <label>温度 T（K）<input name="temperatureK" type="number" min="273.15" max="373.15" step="any" value="298.15" required></label>
+    <label>Zn²⁺ 活度<input name="aZn2" type="number" min="0.01" max="10" step="any" value="1" required></label>
+    <label>Cu²⁺ 活度<input name="aCu2" type="number" min="0.01" max="10" step="any" value="1" required></label>
+    <div class="physical-actions"><button class="primary" type="submit">计算电动势</button><button type="reset">恢复默认参数</button></div>
+  </form>
+  <p class="physical-error" id="daniell-error" role="alert" hidden></p>
+  <div class="physical-metrics" aria-live="polite">
+    <div><small>可逆电动势 E</small><strong id="daniell-emf">—</strong></div>
+    <div><small>反应商 Q</small><strong id="daniell-quotient">—</strong></div>
+  </div>
+  <div class="model-foot"><p>E = E° − (RT/2F) ln Q，Q = a(Zn²⁺) / a(Cu²⁺)。活度为无量纲输入。教学近似固定 E° = 1.100 V，温度只影响 RT/2F 项。模型忽略极化、内阻和液接电势。</p></div>
+  <p class="model-cross-entry"><a href="#concept/battery.emf">可逆电池电动势 →</a> · <a href="#concept/battery.activity">活度与非理想电解质 →</a></p>
+</section>
+<h3>铅酸蓄电池</h3>
 <p class="model-cross-entry"><a href="#concept/battery.polarization">由极化与动力学解释电池端电压 →</a></p><div class="battery-intro"><b>系统边界</b><span>负极 Pb / PbSO₄</span><span>H₂SO₄ 水溶液与隔板</span><span>正极 PbO₂ / PbSO₄</span><p>示意为铅酸蓄电池单体。器件结构与实际工况会更复杂；本页用于串联基本原理，不是性能预测软件。</p></div>
 <div class="battery-controls"><b>切换工作状态</b><button class="mode-btn active" data-mode="discharge">放电</button><button class="mode-btn" data-mode="charge">充电</button><button class="mode-btn" data-mode="loaded">带载与极化</button></div>
 <div class="battery-diagram" id="battery-diagram"><div class="external-circuit"><span id="electron-flow">电子：负极 Pb → 外电路 → 正极 PbO₂</span><span id="energy-flow">化学能 → 电能 → 外部负载</span></div><div class="battery-halves"><div class="electrode negative"><small>负极</small><b id="negative-reaction">Pb + SO₄²⁻ → PbSO₄ + 2e⁻</b><span>氧化 · 电子进入外电路</span></div><div class="electrolyte"><b>电解液</b><span>H₂SO₄(aq)</span><small>离子传导 · 活度随状态改变</small><div class="ion-row">H⁺　HSO₄⁻　SO₄²⁻</div></div><div class="electrode positive"><small>正极</small><b id="positive-reaction">PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O</b><span>还原 · 电子由外电路到达</span></div></div><div class="overall-reaction" id="overall-reaction">总反应：Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</div><p id="mode-note">放电时，氧化还原反应推动电子经外电路由负极流向正极；电解液内由离子承担电荷传递。</p></div>
@@ -128,7 +146,7 @@
 <footer><span>结构校验 ≠ 科学事实核验 · 电化学模块为教学模拟</span><span>文献题录由 Crossref 提供</span><span>查询记录保存在当前设备浏览器</span></footer></main><script src="src/models/h2plus.js"></script>
 <script src="src/models/n2o4.js"></script>
 <script src="src/models/lead-acid.js"></script>
-<script src="src/models/electrochemical-cell.js"></script>
+<script src="src/models/electrochemical-cell.js?v=20261205-daniell"></script>
 <script src="src/models/n2o4-ideal-gas.js"></script>
 <script src="src/models/structure-chemistry.js?v=20261118-structure"></script>
 <script src="src/graph-views.js?v=20261118-18"></script>
@@ -137,10 +155,11 @@
 <script src="src/intuition-analysis.js?v=1"></script>
 <script src="src/intuition-literature.js?v=1"></script>
 <script src="src/intuition-workbench.js?v=1"></script>
-<script src="src/app.js?v=20261205-structure"></script>
+<script src="src/app.js?v=20261205-daniell"></script>
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>
-<script src="src/curriculum.js?v=20261205-learning"></script>
+<script src="src/curriculum.js?v=20261205-daniell"></script>
+<script src="src/daniell-workbench.js"></script>
 <script src="src/structure-studio.js?v=20261118-structure"></script>
 </body></html>
