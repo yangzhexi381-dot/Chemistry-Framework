@@ -438,7 +438,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   // Seven structure-chemistry modes share the same native workbench and knowledge routes.
   await page.goto(base+'#structure');
   await page.waitForFunction(()=>document.querySelectorAll('#structure [data-structure-chapter]').length===6);
-  assert.equal(await page.locator('#structure a[href^="#model.structure."]').count(),7);
+  const expectedModelRoutes = ['well','orbitals','terms','coupling','spectra','symmetry','huckel'].map(mode=>'#model.structure.'+mode).sort();
+  for (const area of ['.theory-topic-list','.quantum-journey']) {
+    const routes = await page.locator('#structure '+area+' a[href^="#model.structure."]').evaluateAll(links=>links.map(link=>link.getAttribute('href')).sort());
+    assert.deepEqual(routes,expectedModelRoutes,area+' must link to exactly the seven existing model routes');
+  }
+  assert.equal(await page.locator('#structure-studio').count(),1,'one native model runtime');
   for(const mode of ['well','orbitals','terms','coupling','spectra','symmetry','huckel']){
     await page.goto(base+'#model.structure.'+mode);
     await page.waitForFunction(expected=>document.querySelector('#workbench')?.classList.contains('active')&&document.querySelector('#structure-studio .sc-mode-tabs button.active')?.dataset.structureMode===expected,mode);
