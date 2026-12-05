@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-disciplines"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
 <body><header class="top"><a class="brand" href="#explore"><span class="mark">C·F</span><span><b>Chemistry Framework</b><small>化学世界模型 · 浏览器版</small></span></a><a class="literature-entry" href="literature/read.html">CF Literature</a><div class="version">MVP <i></i> v0.5.0-dev</div></header>
 <main><section class="hero"><div><div class="eyebrow">CHEMISTRY FIRST · KNOWLEDGE IN MOTION</div><h1>让化学问题成为<br><em>知识网络的入口。</em></h1><p>从物质、反应与测量出发，沿证据和理论逐层展开。未知保留为未知，猜想可以被检验。</p></div><div class="hero-orbit"><span>结构</span><span>反应</span><span>证据</span><div>化学<br>问题</div></div></section>
 <nav class="tabs" aria-label="主要页面"><button class="tab active" data-page="explore">01　探索化学</button><button class="tab" data-page="inquire">02　验证我的直觉</button><button class="tab" data-page="theory">03　理论工具</button><button class="tab" data-page="workbench">04　体系与模型</button></nav>
-<section id="explore" class="page active"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>化学知识网络</h2><p>保留完整节点网络：先从六个领域查看总体架构，再放大查看节点、关联与理论推导。</p></div><div class="scope-chip"><span class="dot"></span><span id="node-count">加载知识中</span></div></div><div class="domain-nav" id="domains"></div><div class="map-layout unified-map-layout"><div class="map-card"><div class="map-toolbar"><span><b>知识关系图</b><small>节点 · 关系 · 适用范围</small></span><div class="legend"><span><i class="chem"></i>化学</span><span><i class="theory"></i>理论</span></div></div><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅完整的 49 条关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
+<section id="explore" class="page active"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>化学知识网络</h2><p>按学科进入知识网络，放大查看概念、关联与理论推导。</p></div><div class="scope-chip"><span class="dot"></span><span id="node-count">加载知识中</span></div></div><div class="domain-nav" id="domains"></div><div class="map-layout unified-map-layout"><div class="map-card"><div class="map-toolbar"><span><b>知识关系图</b><small>节点 · 关系 · 适用范围</small></span><div class="legend"><span><i class="chem"></i>化学</span><span><i class="theory"></i>理论</span></div></div><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅全部关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
 <section id="inquire" class="page">
 <div class="section-head"><div><h2>验证我的直觉</h2><p>从原问题找出关键词，沿知识网络核对条件，再查找能支持或反驳推断的文献。</p></div></div>
 <div class="inquiry-layout">
@@ -99,14 +99,14 @@
 <script src="src/models/n2o4-ideal-gas.js"></script>
 <script src="src/models/structure-chemistry.js?v=20261118-structure"></script>
 <script src="src/graph-views.js?v=20261118-18"></script>
-<script src="src/unified-map.js?v=20261118-18"></script>
+<script src="src/unified-map.js?v=20261205-disciplines"></script>
 <script src="src/network-graph.js?v=20261118-20"></script>
 <script src="src/intuition-analysis.js?v=1"></script>
 <script src="src/intuition-literature.js?v=1"></script>
 <script src="src/intuition-workbench.js?v=1"></script>
-<script src="src/theory-outline.js?v=20261205-knowledge-structure"></script>
-<script src="src/curriculum.js?v=20261205-knowledge-structure"></script>
-<script src="src/app.js?v=20261205-knowledge-structure"></script>
+<script src="src/theory-outline.js?v=20261205-disciplines"></script>
+<script src="src/curriculum.js?v=20261205-disciplines"></script>
+<script src="src/app.js?v=20261205-disciplines"></script>
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>

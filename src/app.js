@@ -8,13 +8,19 @@ let networkStarted=false;
 function domainOf(n){const d=n.domain||[];if(d.some(x=>x.includes('electro')))return '电化学与界面';if(d.some(x=>x.includes('analytical')))return '分析与表征';if(n.id.startsWith('chem.'))return '反应与机理';return '理论工具'}
 function visibleNodes(){let ns=db.nodes;if(selectedDomain==='全部视角')return ns;if(selectedDomain==='物质与组成')return ns.filter(CFGraphViews.matterCompositionNode);if(selectedDomain==='结构与成键')return ns.filter(n=>n.id.startsWith('qm.')||n.domain.includes('structure_bonding')||/结构|成键|轨道|电子/.test(n.title));if(selectedDomain==='反应与机理')return ns.filter(CFGraphViews.reactionMechanismNode);if(selectedDomain==='热力学与动力学')return ns.filter(n=>n.domain.includes('quantum_statistical_mechanics')||n.domain.includes('chemical_kinetics')||n.domain.includes('thermodynamics')||/动力学|平衡|自由能/.test(n.title));if(selectedDomain==='电化学与界面')return ns.filter(n=>n.domain.includes('electrochemistry'));return ns.filter(n=>n.domain.includes('analytical_chemistry'))}
 function renderDomains(){
- const parts=CFUnifiedMap.groups;
+ const {groups:parts,disciplines}=CFUnifiedMap;
  const host=$('#domains');
- host.innerHTML='<div class="atlas-path-heading"><span>知识层级</span><small>同一张网络，按概念层次定位</small></div><div class="atlas-path">'+parts.map(group=>{
+ const buttonFor=id=>{
+  const group=parts.find(item=>item.id===id);
   const structure=group.id==='structure';
   const controls=structure?' aria-controls="atlas-structure-course" aria-expanded="false"':'';
-  return '<button class="atlas-jump" type="button" data-group="'+esc(group.id)+'"'+controls+'><span>'+esc(group.number)+'</span>'+esc(structure?group.title:group.label)+'</button>';
- }).join('<span class="atlas-path-arrow" aria-hidden="true">›</span>')+'</div>'+
+  const title=structure?'结构化学':group.id==='thermo'?'热力学':group.id==='kinetics'?'动力学':group.id==='electrochem'?'电化学':group.title;
+  return '<button class="atlas-jump" type="button" data-group="'+esc(group.id)+'"'+controls+'><span>'+esc(group.number)+'</span>'+esc(title)+'</button>';
+ };
+ host.innerHTML='<div class="atlas-path-heading"><span>知识层级</span><small>按学科进入同一张知识网络</small></div><div class="atlas-path">'+disciplines.map(discipline=>{
+  if(discipline.domains.length===1)return buttonFor(discipline.domains[0]);
+  return '<div class="atlas-discipline" role="group" aria-label="'+esc(discipline.title)+'" data-discipline="'+esc(discipline.id)+'"><span class="discipline-title">'+esc(discipline.title)+'</span><div class="discipline-children">'+discipline.domains.map(buttonFor).join('')+'</div></div>';
+ }).join('')+'</div>'+
  '<div id="atlas-structure-course" class="atlas-course" hidden><a href="#structure">打开结构化学课程 →</a></div>';
  const buttons=host.querySelectorAll('.atlas-jump');
  const course=$('#atlas-structure-course');

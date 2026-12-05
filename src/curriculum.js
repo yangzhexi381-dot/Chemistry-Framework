@@ -20,13 +20,26 @@
     const terms = String(query).trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     return terms.length ? records.filter(record => terms.every(term => record.haystack.includes(term))) : [];
   }
+  // Follow the catalog's chapter order within the same book, never skip unavailable chapters.
+  function adjacentSections(catalogEntries, loadedChapters, chapter, section) {
+    const index = chapter.sections.findIndex(item => item.id === section.id);
+    if (index < 0) return { previous: null, next: null };
+    const entries = catalogEntries.filter(item => item.bookId === chapter.bookId);
+    const position = entries.findIndex(item => item.id === chapter.id);
+    const neighbor = offset => position < 0 ? null : loadedChapters.get(entries[position + offset]?.id);
+    const previousChapter = neighbor(-1), nextChapter = neighbor(1);
+    return {
+      previous: chapter.sections[index - 1] || previousChapter?.sections.at(-1) || null,
+      next: chapter.sections[index + 1] || nextChapter?.sections[0] || null
+    };
+  }
   function targetHash(target) {
     if (target === 'learn' || target === 'structure' || Object.hasOwn(modelRoutes, target)) return '#' + target;
     if (/^concept\/[a-z0-9._-]+$/i.test(target)) return '#' + target;
     if (/^(sc|pc)\.[a-z0-9]+\.[a-z0-9.]+$/i.test(target)) return '#learn/' + encodeURIComponent(target);
     return null;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { searchRecords, search, targetHash };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { searchRecords, search, targetHash, adjacentSections };
   const doc = global.document;
   if (!doc || !doc.getElementById('learn')) return;
   const $ = id => doc.getElementById(id);
@@ -172,8 +185,8 @@
     const review = book.review || catalog.review;
     if (review) source.append(element('p', '内容审核状态：' + review.status + '。' + (review.note || '')));
     source.append(element('p', '内容依据列明来源与约束；未独立验证的结论需要进一步核对。')); article.append(source);
-    const index = chapter.sections.indexOf(section), nav = element('nav', undefined, 'curriculum-sequence'); nav.setAttribute('aria-label', '相邻小节');
-    const previous = chapter.sections[index - 1], next = chapter.sections[index + 1];
+    const nav = element('nav', undefined, 'curriculum-sequence'); nav.setAttribute('aria-label', '相邻小节');
+    const { previous, next } = adjacentSections(catalog.chapters, chapters, chapter, section);
     if (previous) nav.append(link('← ' + previous.title, targetHash(previous.id)));
     if (next) nav.append(link(next.title + ' →', targetHash(next.id)));
     article.append(nav); return article;
