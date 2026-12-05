@@ -1,0 +1,162 @@
+{
+  "id": "sc-03",
+  "bookId": "structure",
+  "number": 3,
+  "title": "第 3 章 · 成键与光谱前置概念",
+  "summary": "复习双原子体系中的变分、轨道组合和跃迁，把模型推广到多原子体系。",
+  "source": {
+    "printedPages": [
+      73,
+      121
+    ],
+    "pdfPages": [
+      86,
+      134
+    ]
+  },
+  "sections": [
+    {
+      "id": "sc.3.2",
+      "number": "3.2",
+      "title": "H₂⁺、LCAO 与共价键",
+      "source": {
+        "printedPages": [
+          77,
+          82
+        ],
+        "pdfPages": [
+          90,
+          95
+        ]
+      },
+      "level": "approximation",
+      "overview": "以双中心单电子体系练习如何从原子轨道基得到成键和反键能级。",
+      "subtopics": [
+        {
+          "title": "两中心的变分近似",
+          "explanation": "固定两个核的位置后，选取两个中心的 1s 原子轨道作基。改变线性组合的系数，使能量驻定。"
+        },
+        {
+          "title": "重叠与相位",
+          "explanation": "有限核间距下两个 1s 基函数一般有非零重叠。同相组合通常增加核间电子密度，反相组合产生核间节点。"
+        }
+      ],
+      "equations": [
+        {
+          "label": "广义本征方程",
+          "expression": "Hc = ESc；Sᵢⱼ = ⟨φᵢ|φⱼ⟩",
+          "meaning": "H 矩阵元素与 E 量纲为能量，S 和归一化系数无量纲。",
+          "conditions": "有限线性基、固定核近似；基不正交时保留 S。"
+        }
+      ],
+      "derivation": [
+        "选出两个核上的轨道并求重叠。",
+        "由哈密顿算符得到矩阵元。",
+        "求本征组合，将能级与可见的电子密度联系。"
+      ],
+      "assumptions": [
+        "冻结最小基给出教学近似；基组选择影响定量结果。"
+      ],
+      "pitfalls": [
+        "基的重叠矩阵和哈密顿算符的非对角元是不同的量。"
+      ],
+      "examples": [
+        {
+          "question": "把非正交 1s 基的 S 直接替换为单位矩阵，是否仍是同一个计算？",
+          "answer": "通常不是。可以显式正交化基，但此时 H 也应随基变换。"
+        }
+      ],
+      "links": [
+        {
+          "target": "model.h2plus",
+          "label": "打开 H₂⁺ 最小基定量模型"
+        },
+        {
+          "target": "concept/model.h2plus.frozen_1s_lcao",
+          "label": "查看 H₂⁺ 计算的知识图谱节点"
+        },
+        {
+          "target": "sc.5.3",
+          "label": "把两中心的轨道组合推广到多中心分子"
+        }
+      ],
+      "tags": [
+        "LCAO",
+        "H₂⁺",
+        "变分",
+        "重叠"
+      ]
+    },
+    {
+      "id": "sc.3.5",
+      "number": "3.5",
+      "title": "分子光谱与跃迁矩阵元",
+      "source": {
+        "printedPages": [
+          100,
+          111
+        ],
+        "pdfPages": [
+          113,
+          124
+        ]
+      },
+      "level": "approximation",
+      "overview": "从能级差和耦合算符建立吸收、Raman 光谱与结构之间的联系。",
+      "subtopics": [
+        {
+          "title": "峰位与能级差",
+          "explanation": "在指定的初态与末态之间，光子能量与能级差相符。峰位和峰强分别提供能量间隔与耦合信息。"
+        },
+        {
+          "title": "跃迁机制",
+          "explanation": "电偶极吸收取决于跃迁偶极矩，Raman 散射取决于极化率响应。两者可用不同的对称性判据分析。"
+        }
+      ],
+      "equations": [
+        {
+          "label": "跃迁频率",
+          "expression": "hν = E_f − E_i",
+          "meaning": "ν 以 Hz 表示，hν 与初末态能量差使用同一能量单位。",
+          "conditions": "吸收过程、能量守恒、给定初态和末态。"
+        }
+      ],
+      "derivation": [
+        "画出有关能级并计算能量差。",
+        "确定实验所耦合的算符。",
+        "检查该矩阵元是否可能非零，再考虑布居和实验条件。"
+      ],
+      "assumptions": [
+        "谱带模型必须注明转动、振动或电子运动的近似层级。"
+      ],
+      "pitfalls": [
+        "满足能量差这一条件并不能保证一定出现可检测的峰。"
+      ],
+      "examples": [
+        {
+          "question": "单个振动在 IR 和 Raman 中会不会有不同活性？",
+          "answer": "会。IR 判断偶极矩响应，Raman 判断极化率响应，判据不同。"
+        }
+      ],
+      "links": [
+        {
+          "target": "sc.4.4",
+          "label": "看对称如何约束偶极矩和极化率"
+        },
+        {
+          "target": "sc.4.6",
+          "label": "用表示直积检查跃迁的对称性"
+        },
+        {
+          "target": "model.structure.spectra",
+          "label": "对照振动光谱教学模型"
+        }
+      ],
+      "tags": [
+        "跃迁矩阵元",
+        "分子光谱",
+        "Raman"
+      ]
+    }
+  ]
+}

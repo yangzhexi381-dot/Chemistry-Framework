@@ -11,6 +11,20 @@
       ],
       "edition": "第6版",
       "sourceNote": "依据资料库《物理化学》（第六版）下册第十一章（印刷167–243页，PDF178–254页）整理的原创教学解释与自测；不包含扫描件。"
+    },
+    {
+      "id": "structure",
+      "title": "结构化学基础",
+      "authors": [
+        "周公度",
+        "段连运"
+      ],
+      "edition": "第5版 · 2017",
+      "sourceNote": "依据北京大学出版社《结构化学基础》（第5版，ISBN 978-7-301-28307-3）的目录和选定正文页原创编写。第 1–3 章是前置概念选读，第 4–6 章覆盖各一级小节。",
+      "review": {
+        "status": "in_review",
+        "note": "已核对章节目录、代表性正文和典型公式；尚未逐页独立复核。"
+      }
     }
   ],
   "chapters": [
@@ -21,6 +35,54 @@
       "title": "化学动力学基础（一）",
       "path": "data/curriculum/pc-11.json",
       "sectionCount": 10
+    },
+    {
+      "id": "sc-01",
+      "bookId": "structure",
+      "number": 1,
+      "title": "第 1 章 · 量子力学前置概念",
+      "path": "data/curriculum/sc-01.json",
+      "sectionCount": 2
+    },
+    {
+      "id": "sc-02",
+      "bookId": "structure",
+      "number": 2,
+      "title": "第 2 章 · 原子结构前置概念",
+      "path": "data/curriculum/sc-02.json",
+      "sectionCount": 2
+    },
+    {
+      "id": "sc-03",
+      "bookId": "structure",
+      "number": 3,
+      "title": "第 3 章 · 成键与光谱前置概念",
+      "path": "data/curriculum/sc-03.json",
+      "sectionCount": 2
+    },
+    {
+      "id": "sc-04",
+      "bookId": "structure",
+      "number": 4,
+      "title": "分子的对称性",
+      "path": "data/curriculum/sc-04.json",
+      "sectionCount": 6
+    },
+    {
+      "id": "sc-05",
+      "bookId": "structure",
+      "number": 5,
+      "title": "第 5 章 · 多原子分子的结构和性质",
+      "path": "data/curriculum/sc-05.json",
+      "sectionCount": 9
+    },
+    {
+      "id": "sc-06",
+      "bookId": "structure",
+      "number": 6,
+      "title": "配位化合物的结构和性质",
+      "path": "data/curriculum/sc-06.json",
+      "sectionCount": 6
     }
   ],
   "review": {

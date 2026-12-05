@@ -186,3 +186,10 @@ The 15 px difference is the vertical scrollbar. These are CSS viewport checks, n
 Codex primary agent plus one separate scientific-review agent (inherited model configuration). The runtime did not return a verifiable exact underlying model ID; no claim is made that Luna, Sol or another specific model was selected. The reviewer derived equations, independently computed quadrature references, implemented the H₂⁺ tests and reviewed final science.
 
 Tools: GitHub connector (repository/branch/commit/Actions reads and PR creation), Git CLI, Python standard library for file edits/JSON, Node native test runner and VM, public web search/open for primary lecture notes, browser/computer interface for interaction/viewport checks, and temporary local preview. No paid service, AI API, secret or private research data was added.
+
+## 结构化学基础第 4–6 章（2026-12-05）
+
+- 基线 main 为 `54d17a54d1881de6454698dd812b24770e2e39d4`。根据第 5 版目录核对 21 个一级小节，抽核章节正文和代表性公式。第 1–3 章仅选编六节作为前置概念。
+- `node --test tests/*.test.cjs` 通过 82 项，覆盖页码偏移、内容结构、链接闭合、模型回归和来源标注。JavaScript 语法与 `git diff --check` 通过。
+- Chromium 经 HTTP 验证教材直达、书目与章节选择、小节之间跨章跳转、图谱互链和对称性模型，原物化课程与图谱验收通过。`tests/browser-harness.html` 模拟的 390、768 和 1280 px 宽度无横向溢出。
+- 独立算例复核八面体 d⁶ 的电子成对能差、四中心均匀 π 开链总能量及等性 sp³ 夹角。模型适用条件记录在各节。文本的逐页独立科学审核和真机检查仍待补充。
