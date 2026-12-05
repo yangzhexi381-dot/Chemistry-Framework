@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://api.mymemory.translated.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>CF Literature · 科研文献工作台</title>
-  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="reader.css?v=6">
   <link rel="stylesheet" href="text-layer.css">
-  <script type="module" src="boot.mjs?v=5"></script>
+  <script type="module" src="boot.mjs?v=6"></script>
 </head>
 <body>
 <header class="masthead">
@@ -67,6 +67,7 @@
         <button id="fit" type="button" disabled>适合宽度</button>
         <button id="zoom-in" type="button" aria-label="放大" disabled>+</button>
         <button id="rotate" type="button" disabled>旋转</button>
+        <button id="translation-toggle" type="button" aria-controls="translation-panel" aria-expanded="false" disabled>翻译</button>
         <button id="figure" type="button" aria-pressed="false" disabled>框选图表</button>
       </div>
       <form id="search-form" class="search-form">
@@ -74,9 +75,28 @@
         <button id="search" type="submit" disabled>搜索</button>
       </form>
       <section id="search-panel" aria-label="全文搜索结果" hidden><span id="search-count" role="status"></span><ol id="results" class="item-list"></ol></section>
+      <div id="translation-switch" class="translation-switch" hidden>
+        <button id="translation-view-original" type="button" aria-pressed="true">PDF 原文</button>
+        <button id="translation-view-chinese" type="button" aria-pressed="false">中文译文</button>
+      </div>
+      <div id="reading-surface">
       <div id="viewport" class="viewport" tabindex="0" aria-label="PDF 页面与拖拽导入区">
         <div id="empty" class="empty-state"><span class="empty-icon" aria-hidden="true">⌑</span><h2>打开一篇论文</h2><p>拖入 PDF，或从文献库继续阅读。</p><button id="empty-import-button" class="primary" type="button" disabled>选择 PDF</button></div>
         <div id="page-view"></div>
+      </div>
+      <section id="translation-panel" aria-label="论文翻译" hidden>
+        <header class="translation-tools">
+          <h3 id="translation-heading">中文译文</h3>
+          <div class="button-row">
+            <button id="translate-page" type="button">译本页</button>
+            <button id="translate-selection" type="button" disabled>译选区</button>
+            <label class="translation-auto"><input id="translation-auto" type="checkbox"> 翻页自动译</label>
+          </div>
+          <p id="translation-status" class="hint" role="status"></p>
+          <button id="translation-retry" type="button" hidden>重试</button>
+        </header>
+        <ol id="translation-results" aria-label="中文译文段落"></ol>
+      </section>
       </div>
     </section>
     <aside id="tools" class="sidebar right" aria-label="笔记、批注与知识关联">
@@ -136,5 +156,16 @@
   <button id="save-figure" type="button">保存图表选区</button>
 </dialog>
 <noscript><p>请启用 JavaScript 后重新打开文献工作台。</p></noscript>
+<dialog id="translation-consent" aria-labelledby="translation-consent-title">
+  <form method="dialog">
+    <h2 id="translation-consent-title">允许发送文本进行在线翻译？</h2>
+    <p id="translation-consent-scope"></p>
+    <p>网站会把指定范围的提取文本发送给 MyMemory。PDF 文件、笔记和批注留在本机。在线服务有免费额度。译文仅供阅读参考。</p>
+    <div class="button-row">
+      <button value="cancel" autofocus>取消</button>
+      <button class="primary" value="translate">同意并翻译</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

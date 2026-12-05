@@ -1,7 +1,7 @@
 const cachePrefix = 'cf-literature-';
-const cacheName = cachePrefix + 'v5';
-const assets = ['index.html', 'read.html', 'open-reader.js', 'reader.css', 'text-layer.css',
-  'boot.mjs?v=5', 'reader.mjs?v=5', 'core.mjs?v=5', 'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs',
+const cacheName = cachePrefix + 'v6';
+const assets = ['index.html', 'read.html', 'open-reader.js', 'reader.css?v=6', 'text-layer.css',
+  'boot.mjs?v=6', 'reader.mjs?v=6', 'translation-panel.mjs', 'translation.mjs', 'core.mjs?v=5', 'pdf.mjs', 'pdf-worker.mjs', 'pdf-compat.mjs',
   'store.mjs', 'backup.mjs', '../data/knowledge.json', 'offline-assets.json'];
 
 self.addEventListener('install', event => {
