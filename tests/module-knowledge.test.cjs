@@ -16,8 +16,8 @@ test('all five modules share valid knowledge references',()=>{
  assert.ok(app.includes('module_paths:bundled.module_paths'));
  assert.ok(route.includes("hash.startsWith('concept/')"));
 });
-test('navigation uses knowledge graph and does not expose standalone textbook framing',()=>{
- assert.doesNotMatch(html,/>[^<>]*教材[^<>]*</);
+test('textbook links remain integrated with the theory and graph navigation',()=>{
+ assert.match(html,/href="#learn\/sc\.4\.1"/);
  assert.doesNotMatch(html,/data-page="learn"/);
  assert.match(html,/href="#concept\/battery\.polarization"/);
  assert.match(html,/href="#concept\/model\.h2plus\.frozen_1s_lcao"/);

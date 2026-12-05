@@ -2,6 +2,7 @@
 <body><header class="top"><a class="brand" href="#explore"><span class="mark">C·F</span><span><b>Chemistry Framework</b><small>化学世界模型 · 浏览器版</small></span></a><a class="literature-entry" href="literature/read.html">CF Literature</a><div class="version">MVP <i></i> v0.5.0-dev</div></header>
 <main><section class="hero"><div><div class="eyebrow">CHEMISTRY FIRST · KNOWLEDGE IN MOTION</div><h1>让化学问题成为<br><em>知识网络的入口。</em></h1><p>从物质、反应与测量出发，沿证据和理论逐层展开。未知保留为未知，猜想可以被检验。</p></div><div class="hero-orbit"><span>结构</span><span>反应</span><span>证据</span><div>化学<br>问题</div></div></section>
 <nav class="tabs" aria-label="主要页面"><button class="tab active" data-page="explore">01　探索化学</button><button class="tab" data-page="inquire">02　验证我的直觉</button><button class="tab" data-page="theory">03　理论工具</button><button class="tab" data-page="workbench">04　体系与模型</button></nav>
+<nav class="module-jump-links" aria-label="教材入口"><a href="#learn/sc.4.1">结构化学基础 · 第 4–6 章</a></nav>
 <section id="explore" class="page active"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>化学知识网络</h2><p>保留完整节点网络：先从六个领域查看总体架构，再放大查看节点、关联与理论推导。</p></div><div class="scope-chip"><span class="dot"></span><span id="node-count">加载知识中</span></div></div><div class="domain-nav" id="domains"></div><div class="map-layout unified-map-layout"><div class="map-card"><div class="map-toolbar"><span><b>知识关系图</b><small>节点 · 关系 · 适用范围</small></span><div class="legend"><span><i class="chem"></i>化学</span><span><i class="theory"></i>理论</span></div></div><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅完整的 49 条关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
 <section id="inquire" class="page">
 <div class="section-head"><div><h2>验证我的直觉</h2><p>从原问题找出关键词，沿知识网络核对条件，再查找能支持或反驳推断的文献。</p></div></div>
@@ -23,7 +24,7 @@
 
 
 <section id="workbench" class="page"><div class="section-head"><div><div class="eyebrow">MODEL FIRST · CHEMISTRY IN REAL SYSTEMS</div><h2>真实模型工作台</h2><p>从具体物质和反应出发，显式展示状态、相互作用、可观测量与模型边界。</p></div><span class="status-pill">结构 · 热力学 · 动力学</span></div>
-<nav class="module-jump-links" aria-label="体系与模型导航"><a href="#workbench">分子与反应模型</a><a href="#electrochem">电化学体系</a></nav>
+<nav class="module-jump-links" aria-label="体系与模型导航"><a href="#workbench">分子与反应模型</a><a href="#electrochem">电化学体系</a><a href="#learn/sc.4.1">结构化学教材</a></nav>
 <div class="knowledge-bridge" data-knowledge-module="workbench"></div>
 <section id="structure-studio" aria-labelledby="structure-studio-heading">
 <div class="sc-studio-heading"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="structure-studio-heading">结构与光谱 · 交互模型</h3><p>从状态和约束出发，改变模型参数，观察波函数、能谱、对称性与跃迁响应。数学表达与图形均注明模型边界。</p></div><span class="model-tag">7 个可操作模型</span></div>
@@ -64,7 +65,12 @@
 <section id="theory" class="page"><div class="section-head"><div><div class="eyebrow">STATE · CONSTRAINT · RESPONSE</div><h2>理论工具</h2><p>从定义、假设和数学表达推进到物理意义、推导与适用边界。</p></div></div><div class="knowledge-bridge" data-knowledge-module="theory"></div>
 <div class="unified-theory-board" id="unified-theory-board"><div class="theory-grid" id="theory-cards"></div>
 <section class="sc-theory-index" id="sc-theory-index" aria-labelledby="sc-theory-heading">
-<div class="section-head compact"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="sc-theory-heading">结构、对称性与光谱</h3><p>从本征问题到原子轨道、耦合与跃迁；每个概念都可进一步进入可操作的科学模型。</p></div></div><div class="sc-theory-grid" id="sc-theory-grid"></div></section>
+<div class="section-head compact"><div><div class="eyebrow">QUANTUM · STRUCTURE · SPECTRA</div><h3 id="sc-theory-heading">结构、对称性与光谱</h3><p>从本征问题到原子轨道、耦合与跃迁；每个概念都可进一步进入可操作的科学模型。</p></div></div><nav class="module-jump-links" aria-label="结构化学教材章节">
+  <a href="#learn/sc.1.2">第 1–3 章 · 前置概念</a>
+  <a href="#learn/sc.4.1">第 4 章 · 分子对称性</a>
+  <a href="#learn/sc.5.1">第 5 章 · 多原子分子</a>
+  <a href="#learn/sc.6.1">第 6 章 · 配位化合物</a>
+</nav><div class="sc-theory-grid" id="sc-theory-grid"></div></section>
 <section class="theory-electrochem" aria-label="电化学理论"><div class="section-head compact textbook-head"><div><div class="eyebrow">SYSTEM CONNECTED THEORY</div><h2>按物理规律拆解过程</h2><p>从电极状态、热力学条件、反应动力学和传质约束逐层理解。</p></div></div>
 <div class="textbook-chapters">
 <details open><summary><span>第八章</span> 电解质溶液 <small>描述电池内部的离子与电解液</small></summary><div class="chapter-body"><article><h4>8.1 电化学基本概念与电解定律</h4><p>区分原电池与电解池，建立电量、电子计量与物质量之间的关系。</p><code>Q = ∫I dt；n = Q/(zF)</code></article><article><h4>8.2 离子的电迁移率和迁移数</h4><p>电场驱动离子迁移；迁移数表示某类离子承担的电流份额。总和为 1。</p><code>tᵢ = Iᵢ/I；Σtᵢ = 1</code></article><article><h4>8.3 电解质溶液的电导</h4><p>从电导、电导率、摩尔电导率出发，讨论浓度效应、离子独立移动定律及电导测量的应用。</p><code>G = 1/R；κ = G·l/A；Λₘ = κ/c</code></article><article><h4>8.4 平均活度与离子强度</h4><p>单个离子的活度不能独立热力学测定；电解质溶液通常使用平均离子活度因子。离子强度衡量离子组成对非理想性的影响。</p><code>I = 1/2 Σ mᵢzᵢ²</code></article><article><h4>8.5 强电解质溶液理论简介</h4><p>Debye–Hückel 离子互吸理论解释稀溶液中活度偏离；Debye–Hückel–Onsager 理论进一步讨论电导。它们有明确的稀溶液适用边界。</p><code>log₁₀γᵢ ≈ −A zᵢ²√I（极限稀溶液）</code></article></div></details>
@@ -72,8 +78,8 @@
 <details><summary><span>第十章</span> 电解与极化作用 <small>解释真实电池为何偏离可逆极限</small></summary><div class="chapter-body"><article><h4>10.1 分解电压</h4><p>比较热力学分解电压与实际启动电解所需电压，指出电极过程和欧姆损耗的影响。</p></article><article><h4>10.2 极化作用</h4><p>分开浓差极化与电化学极化；通过极化曲线和超电势表征实际偏离，并理解氢超电势及 Tafel 关系的适用区间。</p><code>η = E_actual − E_equilibrium；η = a + b log|j|（特定动力学区间）</code></article><article><h4>10.3 电解时电极上的竞争反应</h4><p>析出、析氢和其他电极过程可能竞争；产物分布取决于电极电势、动力学、传质和反应物活度。</p></article><article><h4>10.4 金属腐蚀、防腐与钝化</h4><p>把局部阳极/阴极过程用于解释腐蚀，将保护方法与电极反应及界面状态对应起来。</p></article><article><h4>10.5 化学电源</h4><p>以燃料电池和蓄电池为例，比较电能与化学能的转换方向，以及可逆性、效率和实际损失。</p></article><article><h4>拓展：电有机合成</h4><p>把电极反应作为可调控的氧化还原条件，关注电势、选择性和传质之间的联系。</p></article></div></details></div>
 </section>
 <section id="learn" class="theory-curriculum" aria-labelledby="curriculum-heading">
-<div class="section-head"><div><div class="eyebrow">THEORY · REASONING WITH BOUNDARIES</div><h2 id="curriculum-heading">反应动力学 · 理论深研</h2><p>从速率定义、复杂反应、温度响应到机理推断，展开推导与验证。</p></div><span class="status-pill">物理化学 · 化学动力学</span></div>
-<form id="curriculum-search-form" class="curriculum-search" role="search"><label for="curriculum-search">检索知识单元</label><div><input id="curriculum-search" type="search" placeholder="试试：半衰期、稳态近似、适用条件……" autocomplete="off"><button type="submit">搜索</button><button type="button" id="curriculum-clear" hidden>清除</button></div><p>搜索标题、知识点、公式、推理、前提、易错点与自测；多个关键词以空格分隔，需同时匹配。</p></form>
+<div class="section-head"><div><div class="eyebrow">THEORY · REASONING WITH BOUNDARIES</div><h2 id="curriculum-heading">教材与推导</h2><p>按知识领域选章节，查看模型前提、方程与自测。</p></div></div>
+<form id="curriculum-search-form" class="curriculum-search" role="search"><label for="curriculum-search">检索知识单元</label><div><input id="curriculum-search" type="search" placeholder="试试：半衰期、杂化轨道、配位场……" autocomplete="off"><button type="submit">搜索</button><button type="button" id="curriculum-clear" hidden>清除</button></div><p>搜索标题、知识点、公式、推理、前提、易错点与自测；多个关键词以空格分隔，需同时匹配。</p></form>
 <div id="curriculum-status" class="curriculum-status" role="status" aria-live="polite">理论知识网络加载中。</div><div id="curriculum-errors" class="curriculum-errors" hidden></div>
 <div class="curriculum-layout"><aside class="curriculum-sidebar" aria-label="理论主题导航"><label for="curriculum-book">知识领域</label><select id="curriculum-book" disabled><option>等待目录</option></select><label for="curriculum-chapter">理论专题</label><select id="curriculum-chapter" disabled><option>等待目录</option></select><nav id="curriculum-sections" aria-label="本章小节"></nav><p class="curriculum-history-note">每节都有固定链接。浏览器前进、后退可恢复访问位置。</p></aside><div id="curriculum-main" class="curriculum-main"><div class="curriculum-placeholder"><h3>以概念为起点，沿推理展开</h3><p>选择主题，查看方程、推理、适用条件与自测。</p></div></div></div>
 </section>
@@ -91,10 +97,10 @@
 <script src="src/intuition-analysis.js?v=1"></script>
 <script src="src/intuition-literature.js?v=1"></script>
 <script src="src/intuition-workbench.js?v=1"></script>
-<script src="src/app.js?v=20261118-literature"></script>
+<script src="src/app.js?v=20261205-structure"></script>
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>
-<script src="src/curriculum.js"></script>
+<script src="src/curriculum.js?v=20261205-structure"></script>
 <script src="src/structure-studio.js?v=20261118-structure"></script>
 </body></html>

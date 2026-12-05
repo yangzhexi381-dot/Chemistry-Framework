@@ -1,5 +1,10 @@
 # Changelog
 
+## 结构化学教材接入（2026-12-05）
+
+- 增加分子对称性、多原子分子和配位化合物的原创课程，配套第 1–3 章前置概念。
+- 打通教材小节、结构化学模型与现有知识图谱条目。保留物理化学动力学教材的入口和固定链接。
+
 ## CF Literature · English-to-Chinese reading translation (2026-12-05)
 
 - Translate the current PDF page or selected text after consent, with optional automatic translation on page changes for the current document.

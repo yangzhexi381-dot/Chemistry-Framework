@@ -1,29 +1,75 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-test('published chapter 11 covers all ten sections with source ranges and definitions',()=>{
- const catalog=read('data/curriculum/index.json'),ids=new Set();
- assert.deepEqual(catalog.chapters.map(c=>c.id),['pc-11']);
- assert.equal(catalog.chapters[0].sectionCount,10);
- assert.equal(catalog.review.status,'in_review');
- for(const entry of catalog.chapters){
-  const c=read(entry.path);assert.equal(c.id,entry.id);assert.equal(c.bookId,'physical');assert.equal(c.sections.length,entry.sectionCount);
-  assert.deepEqual(c.sections.map(s=>s.id),Array.from({length:entry.sectionCount},(_,i)=>`pc.${entry.number}.${i+1}`));
-  for(const s of [c,...c.sections]){assert.deepEqual(s.source.pdfPages,s.source.printedPages.map(n=>n+11));assert.ok(s.source.printedPages[0]<=s.source.printedPages[1]);}
-  for(const s of c.sections){ids.add(s.id);assert.ok(s.overview&&s.title);assert.ok(['theory','approximation','empirical','concept'].includes(s.level));
-   for(const key of ['subtopics','derivation','assumptions','pitfalls','examples','tags'])assert.ok(s[key]?.length,`${s.id}.${key}`);
-   for(const t of s.subtopics)assert.ok(t.title&&t.explanation.length>=20,s.id);
-   for(const e of s.equations)for(const k of ['label','expression','meaning','conditions'])assert.ok(e[k],`${s.id}.${k}`);
-   for(const e of s.examples)assert.ok(e.question&&e.answer,s.id);
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { targetHash } = require('../src/curriculum.js');
+
+const root = path.resolve(__dirname, '..');
+const text = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = file => JSON.parse(text(file));
+const catalog = read('data/curriculum/index.json');
+const graph = read('data/knowledge.json');
+
+test('curriculum covers each published section with consistent page and knowledge links', () => {
+  const expected = {
+    'pc-11': Array.from({ length: 10 }, (_, index) => `11.${index + 1}`),
+    'sc-01': ['1.2', '1.3'],
+    'sc-02': ['2.1', '2.6'],
+    'sc-03': ['3.2', '3.5'],
+    'sc-04': ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6'],
+    'sc-05': ['5.1', '5.2', '5.3', '5.4', '5.5', '5.6', '5.7', '5.8', '5.9'],
+    'sc-06': ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6']
+  };
+  assert.deepEqual(catalog.chapters.map(chapter => chapter.id), Object.keys(expected));
+  assert.equal(catalog.review.status, 'in_review');
+  const chapters = catalog.chapters.map(entry => {
+    const chapter = read(entry.path);
+    const prefix = entry.bookId === 'physical' ? 'pc.' : 'sc.';
+    const offset = entry.bookId === 'physical' ? 11 : 13;
+    assert.equal(chapter.id, entry.id);
+    assert.equal(chapter.bookId, entry.bookId);
+    assert.equal(chapter.sections.length, entry.sectionCount);
+    assert.deepEqual(chapter.sections.map(section => section.id), expected[entry.id].map(number => prefix + number));
+    const [start, end] = chapter.source.printedPages;
+    for (const { source } of [chapter, ...chapter.sections]) {
+      const [first, last] = source.printedPages;
+      assert.ok(start <= first && first <= last && last <= end);
+      assert.deepEqual(source.pdfPages, [first + offset, last + offset]);
+    }
+    return chapter;
+  });
+  const sections = chapters.flatMap(chapter => chapter.sections);
+  const ids = new Set(sections.map(section => section.id));
+  assert.equal(ids.size, sections.length);
+  const concepts = new Set(graph.nodes.map(node => 'concept/' + node.id));
+  for (const section of sections) {
+    assert.ok(section.overview && section.title);
+    assert.ok(['theory', 'approximation', 'empirical', 'concept'].includes(section.level));
+    for (const key of ['subtopics', 'derivation', 'assumptions', 'pitfalls', 'examples', 'links', 'tags']) {
+      assert.ok(section[key]?.length, `${section.id}.${key}`);
+    }
+    for (const topic of section.subtopics) assert.ok(topic.title && topic.explanation.length >= 20, section.id);
+    for (const equation of section.equations) {
+      for (const key of ['label', 'expression', 'meaning', 'conditions']) assert.ok(equation[key], `${section.id}.${key}`);
+    }
+    for (const example of section.examples) assert.ok(example.question && example.answer, section.id);
+    for (const { target, label } of section.links) {
+      const model = targetHash(target) === '#' + target && (target.startsWith('model.') || target === 'electrochem');
+      const planned = section.id.startsWith('pc.') && /^pc\.12\.[1-9]\d*$/.test(target);
+      assert.ok(label && (ids.has(target) || concepts.has(target) || model || planned), `${section.id}: ${target}`);
+    }
   }
- }
- for(const entry of catalog.chapters)for(const s of read(entry.path).sections)for(const l of s.links){
-  const plannedChapter12=/^pc\.12\.[1-9]\d*$/.test(l.target);
-  assert.ok(ids.has(l.target)||plannedChapter12||['model.h2plus','model.n2o4','electrochem'].includes(l.target),`${s.id}: ${l.target}`);
- }
- const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- assert.ok(!html.includes('href="#learn/pc.12.1"'),'unpublished chapter must not have an active navigation link');
- assert.match(fs.readFileSync(path.join(root,'src/curriculum.js'),'utf8'),/sectionReady/,'future cross-chapter links must not navigate to missing pages');
+  for (const node of graph.nodes.filter(node => node.curriculum_ref)) {
+    assert.ok(ids.has(node.curriculum_ref), `${node.id}: ${node.curriculum_ref}`);
+  }
+  assert.equal(graph.nodes.find(node => node.id === 'structure.c2v_symmetry').curriculum_ref, 'sc.4.6');
+  assert.equal(graph.nodes.find(node => node.id === 'structure.huckel_pi').curriculum_ref, 'sc.5.4');
+  assert.ok(!text('index.html').includes('href="#learn/pc.12.1"'));
+  assert.match(text('src/curriculum.js'), /sectionReady/);
 });
-test('public curriculum contains authored text and no source scans or private paths',()=>{
- for(const entry of read('data/curriculum/index.json').chapters){const t=fs.readFileSync(path.join(root,entry.path),'utf8');assert.doesNotMatch(t,/<\s*(script|iframe|img)\b|data:image|libfile_|\/workspace\//i);}
+
+test('public curriculum contains authored text and no source scans or private paths', () => {
+  for (const entry of catalog.chapters) {
+    assert.doesNotMatch(text(entry.path), /<\s*(script|iframe|img)\b|data:image|libfile_|\/workspace\//i);
+  }
 });

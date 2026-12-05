@@ -22,6 +22,7 @@
   }
   function targetHash(target) {
     if (target === 'learn' || Object.hasOwn(modelRoutes, target)) return '#' + target;
+    if (/^concept\/[a-z0-9._-]+$/i.test(target)) return '#' + target;
     if (/^(sc|pc)\.[a-z0-9]+\.[a-z0-9.]+$/i.test(target)) return '#learn/' + encodeURIComponent(target);
     return null;
   }
@@ -156,7 +157,8 @@
     const source = block('来源与核对', 'curriculum-source');
     source.append(element('p', [book.title, Array.isArray(book.authors) ? book.authors.join('、') : book.authors, book.edition].filter(Boolean).join(' · ')));
     source.append(element('p', sourceText(section.source)), element('p', '参考范围：' + sourceText(chapter.source)), element('p', book.sourceNote || '依据原书目录与正文编写原创教学重述。'));
-    if (catalog.review) source.append(element('p', '内容审核状态：' + catalog.review.status + '。' + (catalog.review.note || '')));
+    const review = book.review || catalog.review;
+    if (review) source.append(element('p', '内容审核状态：' + review.status + '。' + (review.note || '')));
     source.append(element('p', '内容依据列明来源与约束；未独立验证的结论需要进一步核对。')); article.append(source);
     const index = chapter.sections.indexOf(section), nav = element('nav', undefined, 'curriculum-sequence'); nav.setAttribute('aria-label', '相邻小节');
     const previous = chapter.sections[index - 1], next = chapter.sections[index + 1];
@@ -209,7 +211,7 @@
     else routeWarning = loading ? '正在查找链接中的小节：' + id : failures.size ? '暂时找不到小节 ' + id + '；部分章节尚未加载，请重试或从目录选择。' : '目录中没有小节 ' + id + '。可从左侧目录选择，或使用全文搜索。';
   }
   async function readJSON(path) {
-    const response = await global.fetch(path);
+    const response = await global.fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();
   }
