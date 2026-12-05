@@ -32,3 +32,26 @@ test('UI is a scoped native integration, not a nested original app',()=>{
  assert.ok(app.includes('renderStructureTheory();'));
  assert.ok(app.includes('打开交互模型并调整参数'));
 });
+
+test('the native study path connects all six chapters with live lessons and existing models', () => {
+ const { targetHash } = require('../src/curriculum.js');
+ assert.equal(targetHash('structure'), '#structure');
+ const catalog = JSON.parse(read('data/curriculum/index.json'));
+ const sections = new Set(catalog.chapters.flatMap(chapter => JSON.parse(read(chapter.path)).sections.map(section => section.id)));
+ const chapterMarkup = [...html.matchAll(/<article class="sc-chapter" data-structure-chapter="([1-6])">([\s\S]*?)<\/article>/g)];
+ assert.deepEqual(chapterMarkup.map(([, number]) => Number(number)), [1, 2, 3, 4, 5, 6]);
+ const usedModels = new Set();
+ const knownModels = new Set(M.catalog.map(model => 'model.structure.' + model.id));
+ for (const [, number, body] of chapterMarkup) {
+   const links = Array.from(body.matchAll(/href="#([^"]+)"/g), ([, link]) => link);
+   assert.ok(links.some(link => link.startsWith('learn/sc.' + number + '.')), 'chapter ' + number);
+   for (const link of links) {
+     if (link.startsWith('learn/')) assert.ok(sections.has(link.slice(6)), link);
+     else {
+       assert.ok(knownModels.has(link), link);
+       usedModels.add(link);
+     }
+   }
+ }
+ assert.deepEqual(usedModels, knownModels);
+});

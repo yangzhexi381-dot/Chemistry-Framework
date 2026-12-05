@@ -21,7 +21,7 @@
     return terms.length ? records.filter(record => terms.every(term => record.haystack.includes(term))) : [];
   }
   function targetHash(target) {
-    if (target === 'learn' || Object.hasOwn(modelRoutes, target)) return '#' + target;
+    if (target === 'learn' || target === 'structure' || Object.hasOwn(modelRoutes, target)) return '#' + target;
     if (/^concept\/[a-z0-9._-]+$/i.test(target)) return '#' + target;
     if (/^(sc|pc)\.[a-z0-9]+\.[a-z0-9.]+$/i.test(target)) return '#learn/' + encodeURIComponent(target);
     return null;
@@ -123,6 +123,7 @@
   function renderSection(chapter, section, book) {
     const article = element('article', undefined, 'curriculum-article'); article.id = 'curriculum-current';
     const heading = element('header', undefined, 'curriculum-article-head');
+    if (book.id === 'structure') heading.append(link('返回结构化学', '#structure', 'sc-return'));
     heading.append(element('div', book.title + ' / ' + chapterName(chapter), 'curriculum-breadcrumb'), element('span', levels[section.level] || section.level, 'curriculum-level'));
     const title = element('h2', section.title); title.tabIndex = -1;
     heading.append(title, element('p', section.overview, 'curriculum-overview'), link('本节固定链接 ↗', targetHash(section.id), 'curriculum-permalink')); article.append(heading);
@@ -251,13 +252,20 @@
   }
   function applyRoute() {
     const hash = global.location.hash.slice(1), isLearning = hash === 'learn' || hash.startsWith('learn/');
+    pendingSectionScroll = isLearning && hash.startsWith('learn/');
     if (isLearning) {
-      pendingSectionScroll = hash.startsWith('learn/');
       activatePage('theory'); clearQuery(); routeWarning = ''; selectRouteSection(); render();
       if (!started) load();
       if (hash === 'learn') global.requestAnimationFrame(() => $('learn')?.scrollIntoView({ block: 'start' }));
     } else if (hash.startsWith('concept/')) {
       activatePage('explore'); global.CFKnowledge?.focusNode(hash.slice('concept/'.length));
+    } else if (hash === 'structure') {
+      activatePage('theory');
+      global.requestAnimationFrame(() => {
+        if (global.location.hash !== '#structure') return;
+        $('sc-theory-index')?.scrollIntoView({ block: 'start' });
+        $('sc-theory-heading')?.focus({ preventScroll: true });
+      });
     } else if (hash === 'theory') {
       activatePage('theory');
       if (!started) load();

@@ -28,9 +28,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
-      - name: Acceptance — local PR or deployed site
+      - name: Acceptance — checked-out revision or deployed site
         env:
-          CF_TEST_URL: ${{ github.event_name != 'pull_request' && 'https://yangzhexi381-dot.github.io/Chemistry-Framework/' || 'http://127.0.0.1:8765/' }}
+          CF_TEST_URL: ${{ github.event_name == 'workflow_run' && 'https://yangzhexi381-dot.github.io/Chemistry-Framework/' || 'http://127.0.0.1:8765/' }}
         run: |
           if [ "$CF_TEST_URL" = 'http://127.0.0.1:8765/' ]; then
             python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/cf-http.log 2>&1 &

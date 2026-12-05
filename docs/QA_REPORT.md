@@ -193,3 +193,10 @@ Tools: GitHub connector (repository/branch/commit/Actions reads and PR creation)
 - `node --test tests/*.test.cjs` 通过 82 项，覆盖页码偏移、内容结构、链接闭合、模型回归和来源标注。JavaScript 语法与 `git diff --check` 通过。
 - Chromium 经 HTTP 验证教材直达、书目与章节选择、小节之间跨章跳转、图谱互链和对称性模型，原物化课程与图谱验收通过。`tests/browser-harness.html` 模拟的 390、768 和 1280 px 宽度无横向溢出。
 - 独立算例复核八面体 d⁶ 的电子成对能差、四中心均匀 π 开链总能量及等性 sp³ 夹角。模型适用条件记录在各节。文本的逐页独立科学审核和真机检查仍待补充。
+
+## 结构化学学习目录（2026-12-05）
+
+- 基线 main 为 `6ba3a1ddcebb42b4c243bc8e0b069e16e3b74b19`。结构化学从 CF 首页进入原生目录，课程、条件和模型计算复用现有数据。
+- 83 项 Node 测试和 JavaScript 语法检查通过。新增回归检查从目录可达全部六章、已有七个结构模型，以及每个教材链接的真实小节 ID。
+- Chromium 完成首页到目录、势阱模型和教材来回导航，原有条目、图谱和物理化学课程的浏览器回归通过。响应式 harness 在 390、768 和 1280 px 无横向溢出。
+- 主分支 push 使用检出的提交执行浏览器验收，Pages 工作流成功后再检查线上地址。
