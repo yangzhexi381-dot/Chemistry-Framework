@@ -80,3 +80,77 @@
 /* Curriculum is a subsection of Theory Tools, not a separate page. */
 .theory-curriculum { margin-top:36px; padding-top:30px; border-top:1px solid var(--line); scroll-margin-top:18px; }
 @media (max-width:700px) { .theory-curriculum { margin-top:26px; padding-top:22px; } }
+#theory-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  scroll-margin-top: 1rem;
+}
+#theory-domains a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #ccdecf;
+  border-radius: .55rem;
+  background: #fbfdfb;
+  color: var(--green);
+  font-size: .875rem;
+  text-decoration: none;
+}
+#theory-domains a[aria-current="location"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+#theory-domains a:focus-visible, .theory-links a:focus-visible {
+  outline: 2px solid #27735a;
+  outline-offset: 2px;
+}
+.theory-domain { margin-top: 1.35rem; }
+.theory-domain h3 { color: #244c3a; margin: 0; font-size: 1.28rem; }
+.theory-domain-path { margin: .45rem 0 1rem; color: #526e5d; }
+.theory-topic-list { display: grid; gap: .75rem; }
+.theory-topic {
+  min-width: 0;
+  padding: .85rem 1rem;
+  background: #fbfdfb;
+  border: 1px solid #d6e4d8;
+  border-radius: .65rem;
+}
+.theory-topic h4 { margin: 0 0 .25rem; color: #2e5942; font-size: 1rem; }
+.theory-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.theory-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-size: .875rem;
+  text-underline-offset: 3px;
+}
+.theory-concepts > summary, #theory-connections > summary {
+  padding: .55rem 0;
+  min-height: 44px;
+  color: #285b43;
+  cursor: pointer;
+}
+.theory-concepts[open] > summary { font-weight: 600; }
+.theory-concept {
+  padding: .8rem 0 .15rem;
+  border-top: 1px solid #dce8dd;
+  line-height: 1.65;
+}
+.theory-concept h5 { margin: 0 0 .35rem; font-size: 1rem; }
+.theory-concept p { margin: .4rem 0; }
+.theory-concept code {
+  display: block;
+  margin: .55rem 0;
+  padding: .45rem .65rem;
+  background: #edf5ec;
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.theory-conditions { margin: .7rem 0 0; font-size: .875rem; }
+.theory-conditions dt { margin-top: .4rem; color: #375e49; font-weight: 650; }
+.theory-conditions dd { margin-left: 0; }
+#theory-connections { margin-top: .8rem; }

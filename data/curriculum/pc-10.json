@@ -1,0 +1,108 @@
+{
+  "id": "pc-10",
+  "bookId": "electrochem",
+  "number": 10,
+  "title": "电解与极化作用",
+  "summary": "比较热力学分解电压与实际电解条件，联系极化、竞争电极反应、腐蚀和化学电源。",
+  "sections": [
+    {
+      "id": "pc.10.1",
+      "number": "10.1",
+      "title": "分解电压",
+      "level": "concept",
+      "overview": "比较热力学分解电压与实际启动电解所需电压，指出电极过程和欧姆损耗的影响。",
+      "tags": [
+        "分解电压",
+        "欧姆损耗"
+      ],
+      "links": [
+        {
+          "label": "极化与过电势",
+          "target": "concept/battery.polarization"
+        }
+      ]
+    },
+    {
+      "id": "pc.10.2",
+      "number": "10.2",
+      "title": "极化作用",
+      "level": "theory",
+      "overview": "分开浓差极化与电化学极化；通过极化曲线和超电势表征实际偏离，并理解氢超电势及 Tafel 关系的适用区间。",
+      "tags": [
+        "极化",
+        "超电势",
+        "Tafel关系"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "η = E_actual − E_equilibrium；η = a + b log|j|（特定动力学区间）"
+        }
+      ],
+      "links": [
+        {
+          "label": "极化与过电势",
+          "target": "concept/battery.polarization"
+        },
+        {
+          "label": "铅酸电池工作状态",
+          "target": "electrochem"
+        }
+      ]
+    },
+    {
+      "id": "pc.10.3",
+      "number": "10.3",
+      "title": "电解时电极上的竞争反应",
+      "level": "concept",
+      "overview": "析出、析氢和其他电极过程可能竞争；产物分布取决于电极电势、动力学、传质和反应物活度。",
+      "tags": [
+        "电解",
+        "竞争反应",
+        "产物分布"
+      ]
+    },
+    {
+      "id": "pc.10.4",
+      "number": "10.4",
+      "title": "金属腐蚀、防腐与钝化",
+      "level": "concept",
+      "overview": "把局部阳极/阴极过程用于解释腐蚀，将保护方法与电极反应及界面状态对应起来。",
+      "tags": [
+        "金属腐蚀",
+        "防腐",
+        "钝化"
+      ]
+    },
+    {
+      "id": "pc.10.5",
+      "number": "10.5",
+      "title": "化学电源",
+      "level": "concept",
+      "overview": "以燃料电池和蓄电池为例，比较电能与化学能的转换方向，以及可逆性、效率和实际损失。",
+      "tags": [
+        "燃料电池",
+        "蓄电池",
+        "化学电源"
+      ],
+      "links": [
+        {
+          "label": "铅酸电池体系",
+          "target": "electrochem"
+        }
+      ]
+    },
+    {
+      "id": "pc.10.6",
+      "number": "10.6",
+      "title": "拓展：电有机合成",
+      "level": "concept",
+      "overview": "把电极反应作为可调控的氧化还原条件，关注电势、选择性和传质之间的联系。",
+      "tags": [
+        "电有机合成",
+        "选择性",
+        "传质"
+      ]
+    }
+  ]
+}

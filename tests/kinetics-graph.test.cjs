@@ -38,7 +38,7 @@ test('focused graph view and safe textbook link coexist with existing navigation
  assert.ok(read('src/graph-views.js').includes("domain.includes('chemical_kinetics')"));
  assert.ok(code.includes('CFGraphViews.reactionMechanismNode'));
  assert.ok(code.includes('CFGraphViews.completeRelations'));
- assert.match(code,/curriculumLink=.*?pc\\.11/s);
+ assert.ok(code.includes('(?:8|9|10|11)'));
  assert.ok(code.includes('深入推导、适用边界与自测'));
  assert.ok(code.includes('event.key===\'Enter\''));
  const html=read('index.html');assert.ok(html.includes('id="graph"'));assert.match(html,/src="src\/app\.js\?v=[\w-]+"/);

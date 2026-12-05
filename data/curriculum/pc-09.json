@@ -1,0 +1,158 @@
+{
+  "id": "pc-09",
+  "bookId": "electrochem",
+  "number": 9,
+  "title": "可逆电池的电动势及其应用",
+  "summary": "将电池反应、电动势与化学热力学和测量联系起来，并涵盖电势标尺、界面电位及其应用。",
+  "sections": [
+    {
+      "id": "pc.9.1",
+      "number": "9.1",
+      "title": "可逆电池和可逆电极",
+      "level": "concept",
+      "overview": "明确电池反应、半电池反应、电极类型与可逆条件；铅酸电池反应可作为贯穿示例。",
+      "tags": [
+        "可逆电池",
+        "可逆电极"
+      ],
+      "links": [
+        {
+          "label": "可逆电池电动势",
+          "target": "concept/battery.emf"
+        },
+        {
+          "label": "丹尼尔电池",
+          "target": "model.daniell"
+        }
+      ]
+    },
+    {
+      "id": "pc.9.2",
+      "number": "9.2",
+      "title": "电动势的测定",
+      "level": "concept",
+      "overview": "理解对消法为何能在近似零电流下测量电动势，并认识标准电池的作用。",
+      "tags": [
+        "电动势测定",
+        "对消法"
+      ],
+      "links": [
+        {
+          "label": "电池电势的测量与状态判断",
+          "target": "concept/battery.measurement"
+        }
+      ]
+    },
+    {
+      "id": "pc.9.3",
+      "number": "9.3",
+      "title": "电池书写与电动势取号",
+      "level": "theory",
+      "overview": "先固定电池书写约定和反应方向，再判断符号，避免把电极电势与电池电动势混为一谈。",
+      "tags": [
+        "电池书写",
+        "电动势取号"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "E_cell = E_right − E_left（按约定书写）"
+        }
+      ],
+      "links": [
+        {
+          "label": "丹尼尔电池",
+          "target": "model.daniell"
+        }
+      ]
+    },
+    {
+      "id": "pc.9.4",
+      "number": "9.4",
+      "title": "可逆电池热力学",
+      "level": "theory",
+      "overview": "由电动势得到反应 Gibbs 能；温度系数提供反应熵、焓信息；标准电动势可用于平衡常数。",
+      "tags": [
+        "可逆电池热力学",
+        "Gibbs能",
+        "平衡常数"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "ΔᵣG = −nFE；ln K = nFE°/(RT)"
+        }
+      ],
+      "links": [
+        {
+          "label": "标准反应 Gibbs 能变化",
+          "target": "concept/thermo.delta_r_g_standard"
+        },
+        {
+          "label": "丹尼尔电池",
+          "target": "model.daniell"
+        }
+      ]
+    },
+    {
+      "id": "pc.9.5",
+      "number": "9.5",
+      "title": "电动势产生机理",
+      "level": "concept",
+      "overview": "逐步区分电极/溶液界面电势差、接触电势、液体接界电势与整体电池电动势。",
+      "tags": [
+        "界面电势",
+        "接触电势",
+        "液体接界电势"
+      ]
+    },
+    {
+      "id": "pc.9.6",
+      "number": "9.6",
+      "title": "电极电势与电池电动势",
+      "level": "concept",
+      "overview": "以标准氢电极建立相对电极电势标尺，再依据电池反应计算电动势。",
+      "tags": [
+        "标准氢电极",
+        "电极电势"
+      ],
+      "links": [
+        {
+          "label": "电池书写与电动势取号",
+          "target": "pc.9.3"
+        }
+      ]
+    },
+    {
+      "id": "pc.9.7",
+      "number": "9.7",
+      "title": "电动势测定的应用",
+      "level": "concept",
+      "overview": "将可逆电势测量用于平均活度因子、难溶盐活度积、pH、电势–pH图、膜电势、离子选择性电极与传感器。",
+      "tags": [
+        "活度因子",
+        "活度积",
+        "pH",
+        "离子选择性电极"
+      ]
+    },
+    {
+      "id": "pc.9.8",
+      "number": "9.8",
+      "title": "拓展：内电位、外电位与电化学势",
+      "level": "theory",
+      "overview": "电化学势把化学势与带电粒子所处电势联系起来，是理解界面和电池驱动的重要桥梁。",
+      "tags": [
+        "内电位",
+        "外电位",
+        "电化学势"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "μ̃ᵢ = μᵢ + zᵢFφ"
+        }
+      ]
+    }
+  ]
+}

@@ -845,6 +845,7 @@
     },
     {
       "id": "battery.electrolyte",
+      "curriculum_ref": "pc.8.2",
       "type": "concept",
       "title": "电解质溶液与离子输运",
       "statement": "硫酸水溶液中的离子承担电荷传递；其组成、活度和电导会随放电状态变化。",
@@ -879,6 +880,7 @@
     },
     {
       "id": "battery.emf",
+      "curriculum_ref": "pc.9.4",
       "type": "concept",
       "title": "可逆电池电动势",
       "model_route": "#model.daniell",
@@ -914,6 +916,7 @@
     },
     {
       "id": "battery.polarization",
+      "curriculum_ref": "pc.10.2",
       "type": "concept",
       "title": "极化与过电势",
       "search_aliases": [
@@ -961,6 +964,7 @@
     },
     {
       "id": "battery.faraday",
+      "curriculum_ref": "pc.8.1",
       "type": "law",
       "title": "Faraday电解定律",
       "statement": "电极反应的物质变化量与通过的电量相关，比例由电子计量数决定。",
@@ -995,6 +999,7 @@
     },
     {
       "id": "battery.activity",
+      "curriculum_ref": "pc.8.4",
       "type": "concept",
       "title": "活度与非理想电解质",
       "model_route": "#model.daniell",
@@ -1030,6 +1035,7 @@
     },
     {
       "id": "battery.measurement",
+      "curriculum_ref": "pc.9.2",
       "type": "measurement_method",
       "title": "电池电势的测量与状态判断",
       "search_aliases": [
@@ -4457,6 +4463,344 @@
       ]
     }
   ],
+  "theory_outline": {
+    "matter": [
+      {
+        "title": "元素与计量",
+        "node_ids": [
+          "element.hydrogen",
+          "element.carbon",
+          "element.nitrogen",
+          "element.oxygen",
+          "element.sulfur",
+          "element.lead"
+        ]
+      },
+      {
+        "title": "化学式、组成与分子",
+        "node_ids": [
+          "matter.water",
+          "matter.h2plus",
+          "matter.butadiene",
+          "matter.no2",
+          "matter.n2o4"
+        ]
+      },
+      {
+        "title": "电池中的物质与物料守恒",
+        "node_ids": [
+          "matter.lead_metal",
+          "matter.lead_dioxide",
+          "matter.sulfuric_acid",
+          "matter.lead_sulfate"
+        ]
+      }
+    ],
+    "structure": [
+      {
+        "title": "第 1 章 · 量子力学",
+        "node_ids": [
+          "qm.hamiltonian",
+          "qm.eigenproblem",
+          "qm.spectrum",
+          "structure.infinite_well",
+          "qm.variational_principle",
+          "qm.variational_energy_bound"
+        ],
+        "chapter": 1,
+        "links": [
+          {
+            "target": "sc.1.2",
+            "label": "量子态与本征方程"
+          },
+          {
+            "target": "model.structure.well",
+            "label": "操作一维势阱"
+          }
+        ]
+      },
+      {
+        "title": "第 2 章 · 原子结构",
+        "node_ids": [
+          "structure.atomic_orbitals",
+          "structure.atomic_terms"
+        ],
+        "chapter": 2,
+        "links": [
+          {
+            "target": "sc.2.1",
+            "label": "单电子原子轨道"
+          },
+          {
+            "target": "model.structure.orbitals",
+            "label": "观察原子轨道"
+          },
+          {
+            "target": "model.structure.terms",
+            "label": "比较原子光谱项"
+          }
+        ]
+      },
+      {
+        "title": "第 3 章 · 成键与光谱",
+        "node_ids": [
+          "model.h2plus.frozen_1s_lcao",
+          "structure.two_state_coupling",
+          "structure.vibrational_spectra"
+        ],
+        "chapter": 3,
+        "links": [
+          {
+            "target": "sc.3.2",
+            "label": "H₂⁺ 与线性组合"
+          },
+          {
+            "target": "model.structure.coupling",
+            "label": "比较两态轨道耦合"
+          },
+          {
+            "target": "model.structure.spectra",
+            "label": "比较振动光谱"
+          }
+        ]
+      },
+      {
+        "title": "第 4 章 · 分子对称性",
+        "node_ids": [
+          "structure.c2v_symmetry"
+        ],
+        "chapter": 4,
+        "links": [
+          {
+            "target": "sc.4.1",
+            "label": "对称操作"
+          },
+          {
+            "target": "sc.4.3",
+            "label": "点群判别"
+          },
+          {
+            "target": "model.structure.symmetry",
+            "label": "检验 C₂ᵥ 选律"
+          }
+        ]
+      },
+      {
+        "title": "第 5 章 · 多原子分子",
+        "node_ids": [
+          "structure.huckel_pi"
+        ],
+        "chapter": 5,
+        "links": [
+          {
+            "target": "sc.5.1",
+            "label": "电子域与构型"
+          },
+          {
+            "target": "sc.5.2",
+            "label": "杂化轨道"
+          },
+          {
+            "target": "model.structure.huckel",
+            "label": "操作 Hückel 模型"
+          }
+        ]
+      },
+      {
+        "title": "第 6 章 · 配位化合物",
+        "node_ids": [],
+        "chapter": 6,
+        "links": [
+          {
+            "target": "sc.6.1",
+            "label": "配位化合物概述"
+          },
+          {
+            "target": "sc.6.2",
+            "label": "配位场与自旋态"
+          },
+          {
+            "target": "sc.6.6",
+            "label": "磁性、EPR 与 NMR"
+          }
+        ]
+      }
+    ],
+    "thermo": [
+      {
+        "title": "热库、温度与统计系综",
+        "node_ids": [
+          "stat.bath",
+          "stat.beta",
+          "stat.canonical"
+        ]
+      },
+      {
+        "title": "能级布居与配分函数",
+        "node_ids": [
+          "stat.weights",
+          "stat.partition",
+          "stat.prob",
+          "model.two_level",
+          "model.two_level_p1"
+        ]
+      },
+      {
+        "title": "内能、熵与 Helmholtz 自由能",
+        "node_ids": [
+          "stat.mean_u",
+          "stat.u_deriv",
+          "stat.gibbs_s",
+          "thermo.f_def",
+          "thermo.f_z"
+        ]
+      },
+      {
+        "title": "Gibbs 能、化学平衡与非体积功",
+        "node_ids": [
+          "thermo.delta_r_g_standard",
+          "thermo.equilibrium_constant",
+          "thermo.gibbs_nonexpansion_work"
+        ]
+      }
+    ],
+    "kinetics": [
+      {
+        "title": "反应速率与平衡驱动力",
+        "node_ids": [
+          "kinetics.ch11.1",
+          "kinetics.ch11.2",
+          "kinetics.reaction_rate",
+          "kinetics.thermo_rate_distinction"
+        ],
+        "links": [
+          {
+            "target": "pc.11.1",
+            "label": "化学动力学的任务"
+          }
+        ]
+      },
+      {
+        "title": "速率方程与反应级数",
+        "node_ids": [
+          "kinetics.ch11.3",
+          "kinetics.ch11.4"
+        ],
+        "links": [
+          {
+            "target": "pc.11.3",
+            "label": "速率方程"
+          }
+        ]
+      },
+      {
+        "title": "温度与活化能",
+        "node_ids": [
+          "kinetics.ch11.7",
+          "kinetics.ch11.8"
+        ],
+        "links": [
+          {
+            "target": "pc.11.7",
+            "label": "温度与速率"
+          }
+        ]
+      },
+      {
+        "title": "复合反应、基元过程与机理",
+        "node_ids": [
+          "kinetics.ch11.5",
+          "kinetics.ch11.6",
+          "kinetics.ch11.9",
+          "kinetics.ch11.10"
+        ],
+        "links": [
+          {
+            "target": "pc.11.5",
+            "label": "典型复杂反应"
+          }
+        ]
+      },
+      {
+        "title": "光激发与光化学响应",
+        "node_ids": [
+          "kinetics.photoexcitation",
+          "kinetics.photochemical_quantum_yield"
+        ]
+      }
+    ],
+    "electrochem": [
+      {
+        "title": "第 8 章 · 电解质、活度与离子输运",
+        "node_ids": [
+          "battery.electrolyte",
+          "battery.activity",
+          "battery.faraday"
+        ],
+        "links": [
+          {
+            "target": "pc.8.1",
+            "label": "原电池与电解定律"
+          },
+          {
+            "target": "pc.8.4",
+            "label": "平均活度与离子强度"
+          }
+        ]
+      },
+      {
+        "title": "第 9 章 · 可逆电动势与测量",
+        "node_ids": [
+          "battery.emf",
+          "battery.measurement"
+        ],
+        "links": [
+          {
+            "target": "pc.9.1",
+            "label": "可逆电池与可逆电极"
+          },
+          {
+            "target": "pc.9.4",
+            "label": "可逆电池热力学"
+          },
+          {
+            "target": "model.daniell",
+            "label": "打开丹尼尔电池"
+          }
+        ]
+      },
+      {
+        "title": "第 10 章 · 极化、反应竞争与化学电源",
+        "node_ids": [
+          "battery.polarization",
+          "battery.lead_acid"
+        ],
+        "links": [
+          {
+            "target": "pc.10.2",
+            "label": "极化与过电势"
+          },
+          {
+            "target": "pc.10.5",
+            "label": "化学电源"
+          },
+          {
+            "target": "electrochem",
+            "label": "打开电化学体系"
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "title": "从衍射信号到物相证据",
+        "node_ids": [
+          "analysis.xrd_phase_assignment",
+          "analysis.xrd_inverse_problem"
+        ]
+      }
+    ]
+  },
   "module_paths": {
     "explore": {
       "title": "从概念出发",

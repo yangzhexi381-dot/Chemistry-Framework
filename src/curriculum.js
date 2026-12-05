@@ -117,13 +117,18 @@
       card.append(element('small', record.book.title + ' / ' + record.chapter.title));
       const heading = element('h4'); heading.append(link(record.section.title, targetHash(record.section.id))); card.append(heading);
       const firstTerm = query.toLocaleLowerCase().split(/\s+/)[0], index = record.content.toLocaleLowerCase().indexOf(firstTerm), start = Math.max(0, index - 45);
-      card.append(element('p', (start ? '…' : '') + record.content.slice(start, start + 180) + (record.content.length > start + 180 ? '…' : '')), element('small', sourceText(record.section.source))); host.append(card);
+      card.append(element('p', (start ? '…' : '') + record.content.slice(start, start + 180) + (record.content.length > start + 180 ? '…' : '')));
+      if (record.section.source?.printedPages) card.append(element('small', sourceText(record.section.source)));
+      host.append(card);
     }
   }
   function renderSection(chapter, section, book) {
     const article = element('article', undefined, 'curriculum-article'); article.id = 'curriculum-current';
     const heading = element('header', undefined, 'curriculum-article-head');
-    if (book.id === 'structure') heading.append(link('返回结构化学', '#structure', 'sc-return'));
+    const domains = { structure: 'structure', physical: 'kinetics', electrochem: 'electrochem' };
+    const domain = domains[book.id];
+    if (domain) heading.append(link(book.id === 'structure' ? '返回结构化学' : '返回知识目录',
+      global.CFTheoryOutline.domainHash(domain), 'sc-return'));
     heading.append(element('div', book.title + ' / ' + chapterName(chapter), 'curriculum-breadcrumb'), element('span', levels[section.level] || section.level, 'curriculum-level'));
     const title = element('h2', section.title); title.tabIndex = -1;
     heading.append(title, element('p', section.overview, 'curriculum-overview'), link('本节固定链接 ↗', targetHash(section.id), 'curriculum-permalink')); article.append(heading);
@@ -131,33 +136,39 @@
     for (const topic of section.subtopics || []) {
       const item = element('div', undefined, 'curriculum-topic'); item.append(element('h4', topic.title), element('p', topic.explanation)); topics.append(item);
     }
-    article.append(topics);
+    if (section.subtopics?.length) article.append(topics);
     const equations = block('方程、变量与适用条件');
-    if (!section.equations?.length) equations.append(element('p', '本节以概念和结构关系为主，没有另列定量方程。'));
     for (const equation of section.equations || []) {
       const card = element('div', undefined, 'curriculum-equation'); card.append(element('h4', equation.label), element('pre', equation.expression));
-      note(card, '变量、物理意义与单位', equation.meaning); note(card, '适用条件', equation.conditions); equations.append(card);
+      if (equation.meaning) note(card, '变量、物理意义与单位', equation.meaning);
+      if (equation.conditions) note(card, '适用条件', equation.conditions);
+      equations.append(card);
     }
-    article.append(equations, listBlock('推理与推导', section.derivation, true));
-    const boundary = element('div', undefined, 'curriculum-boundary-grid'); boundary.append(listBlock('基本假设与边界', section.assumptions), listBlock('易错点', section.pitfalls)); article.append(boundary);
+    if (section.equations?.length) article.append(equations);
+    if (section.derivation?.length) article.append(listBlock('推理与推导', section.derivation, true));
+    const boundary = element('div', undefined, 'curriculum-boundary-grid');
+    if (section.assumptions?.length) boundary.append(listBlock('基本假设与边界', section.assumptions));
+    if (section.pitfalls?.length) boundary.append(listBlock('易错点', section.pitfalls));
+    if (boundary.childElementCount) article.append(boundary);
     const checks = block('原创自测 · 先作答，再看解析');
     for (const [index, example] of (section.examples || []).entries()) {
       const item = element('div', undefined, 'curriculum-check'); item.append(element('h4', '自测 ' + (index + 1)), element('p', example.question));
       const answer = element('details'); answer.append(element('summary', '展开答案与解析'), element('p', example.answer)); item.append(answer); checks.append(item);
     }
-    article.append(checks);
+    if (section.examples?.length) article.append(checks);
     const relations = block('知识连接与模型应用');
-    if (!section.links?.length) relations.append(element('p', '本节尚未另列跨节连接。'));
     for (const relation of section.links || []) {
       const hash = targetHash(relation.target);
       const sectionReady = !hash?.startsWith('#learn/') || records.some(item => item.section.id === relation.target);
       if (hash && sectionReady) relations.append(link(relation.label + ' →', hash, 'curriculum-crosslink'));
       else relations.append(element('p', relation.label + '（关联章节待接入）'));
     }
-    article.append(relations);
+    if (section.links?.length) article.append(relations);
     const source = block('来源与核对', 'curriculum-source');
     source.append(element('p', [book.title, Array.isArray(book.authors) ? book.authors.join('、') : book.authors, book.edition].filter(Boolean).join(' · ')));
-    source.append(element('p', sourceText(section.source)), element('p', '参考范围：' + sourceText(chapter.source)), element('p', book.sourceNote || '依据原书目录与正文编写原创教学重述。'));
+    if (section.source?.printedPages) source.append(element('p', sourceText(section.source)));
+    if (chapter.source?.printedPages) source.append(element('p', '参考范围：' + sourceText(chapter.source)));
+    source.append(element('p', book.sourceNote || '依据原书目录与正文编写原创教学重述。'));
     const review = book.review || catalog.review;
     if (review) source.append(element('p', '内容审核状态：' + review.status + '。' + (review.note || '')));
     source.append(element('p', '内容依据列明来源与约束；未独立验证的结论需要进一步核对。')); article.append(source);
@@ -262,9 +273,12 @@
   }
   function applyRoute() {
     const hash = global.location.hash.slice(1), isLearning = hash === 'learn' || hash.startsWith('learn/');
+    const theoryDomain = hash === 'structure' ? 'structure' : hash === 'theory' ? 'matter' : hash.match(/^theory\/([a-z]+)$/)?.[1];
     pendingSectionScroll = isLearning && hash.startsWith('learn/');
     if (isLearning) {
       activatePage('theory'); clearQuery(); routeWarning = '';
+      $('learn').hidden = false;
+      $('theory-outline').hidden = $('theory-connections').hidden = true;
       if (!started) load();
       else { selectRouteSection(); render(); }
       if (hash === 'learn' || pendingSectionScroll) {
@@ -276,17 +290,12 @@
       }
     } else if (hash.startsWith('concept/')) {
       activatePage('explore'); global.CFKnowledge?.focusNode(hash.slice('concept/'.length));
-    } else if (hash === 'structure') {
+    } else if (global.CFUnifiedMap.groups.some(group => theoryDomain === group.id)) {
       activatePage('theory');
-      global.requestAnimationFrame(() => {
-        if (global.location.hash !== '#structure') return;
-        $('structure')?.scrollIntoView({ block: 'start' });
-        $('sc-theory-heading')?.focus({ preventScroll: true });
-      });
-    } else if (hash === 'theory') {
-      activatePage('theory');
-      if (!started) load();
-      global.requestAnimationFrame(() => {
+      $('learn').hidden = true;
+      $('theory-outline').hidden = $('theory-connections').hidden = false;
+      global.CFTheoryOutline.select(theoryDomain, hash !== 'theory');
+      if (hash === 'theory') global.requestAnimationFrame(() => {
         if (global.location.hash === '#theory') $('theory').scrollIntoView({ block: 'start' });
       });
     } else if (Object.hasOwn(modelRoutes, hash)) {
@@ -309,9 +318,8 @@
   let searchTimer;
   $('curriculum-search').addEventListener('input', () => { global.clearTimeout(searchTimer); searchTimer = global.setTimeout(runSearch, 140); });
   $('curriculum-clear').addEventListener('click', () => { clearQuery(); renderMain(); $('curriculum-search').focus(); });
-  // app.js binds its handlers synchronously before this script; route all existing tabs too.
   doc.querySelectorAll('.tab').forEach(node => { node.onclick = () => navigate(node.dataset.page); });
   global.addEventListener('hashchange', applyRoute);
-  global.CFCurriculum = Object.freeze({ navigate });
+  global.CFCurriculum = Object.freeze({ navigate, targetHash });
   applyRoute();
 })(typeof window === 'undefined' ? globalThis : window);

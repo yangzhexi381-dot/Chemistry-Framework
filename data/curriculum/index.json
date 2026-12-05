@@ -25,6 +25,15 @@
         "status": "in_review",
         "note": "已核对章节目录、代表性正文和典型公式；尚未逐页独立复核。"
       }
+    },
+    {
+      "id": "electrochem",
+      "title": "物理化学 · 电化学",
+      "sourceNote": "来源为 Chemistry Framework 原有的第八至第十章教学提要与方程。",
+      "review": {
+        "status": "in_review",
+        "note": "整理范围为站内既有提要。"
+      }
     }
   ],
   "chapters": [
@@ -82,6 +91,30 @@
       "number": 6,
       "title": "配位化合物的结构和性质",
       "path": "data/curriculum/sc-06.json",
+      "sectionCount": 6
+    },
+    {
+      "id": "pc-08",
+      "bookId": "electrochem",
+      "number": 8,
+      "title": "电解质溶液",
+      "path": "data/curriculum/pc-08.json",
+      "sectionCount": 5
+    },
+    {
+      "id": "pc-09",
+      "bookId": "electrochem",
+      "number": 9,
+      "title": "可逆电池的电动势及其应用",
+      "path": "data/curriculum/pc-09.json",
+      "sectionCount": 8
+    },
+    {
+      "id": "pc-10",
+      "bookId": "electrochem",
+      "number": 10,
+      "title": "电解与极化作用",
+      "path": "data/curriculum/pc-10.json",
       "sectionCount": 6
     }
   ],

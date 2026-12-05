@@ -17,7 +17,7 @@ test('all five modules share valid knowledge references',()=>{
  assert.ok(route.includes("hash.startsWith('concept/')"));
 });
 test('textbook links remain integrated with the theory and graph navigation',()=>{
- assert.match(html,/href="#learn\/sc\.4\.1"/);
+ assert.ok(db.theory_outline.structure.some(topic=>topic.links?.some(link=>link.target==='sc.4.1')));
  assert.doesNotMatch(html,/data-page="learn"/);
  assert.match(html,/href="#concept\/battery\.polarization"/);
  assert.match(html,/href="#concept\/model\.h2plus\.frozen_1s_lcao"/);
