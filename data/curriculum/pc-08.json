@@ -1,0 +1,132 @@
+{
+  "id": "pc-08",
+  "bookId": "electrochem",
+  "number": 8,
+  "title": "电解质溶液",
+  "summary": "从电解定律、离子迁移与电导，延伸到溶液活度和强电解质理论的适用范围。",
+  "sections": [
+    {
+      "id": "pc.8.1",
+      "number": "8.1",
+      "title": "电化学基本概念与电解定律",
+      "level": "theory",
+      "overview": "区分原电池与电解池，建立电量、电子计量与物质量之间的关系。",
+      "tags": [
+        "电解定律",
+        "电量",
+        "电子计量"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "Q = ∫I dt；n = Q/(zF)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Faraday 电解定律",
+          "target": "concept/battery.faraday"
+        }
+      ]
+    },
+    {
+      "id": "pc.8.2",
+      "number": "8.2",
+      "title": "离子的电迁移率和迁移数",
+      "level": "theory",
+      "overview": "电场驱动离子迁移；迁移数表示某类离子承担的电流份额。总和为 1。",
+      "tags": [
+        "电迁移率",
+        "迁移数"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "tᵢ = Iᵢ/I；Σtᵢ = 1"
+        }
+      ],
+      "links": [
+        {
+          "label": "离子输运",
+          "target": "concept/battery.electrolyte"
+        }
+      ]
+    },
+    {
+      "id": "pc.8.3",
+      "number": "8.3",
+      "title": "电解质溶液的电导",
+      "level": "theory",
+      "overview": "从电导、电导率、摩尔电导率出发，讨论浓度效应、离子独立移动定律及电导测量的应用。",
+      "tags": [
+        "电导",
+        "电导率",
+        "摩尔电导率"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "G = 1/R；κ = G·l/A；Λₘ = κ/c"
+        }
+      ],
+      "links": [
+        {
+          "label": "电解质溶液与离子输运",
+          "target": "concept/battery.electrolyte"
+        }
+      ]
+    },
+    {
+      "id": "pc.8.4",
+      "number": "8.4",
+      "title": "平均活度与离子强度",
+      "level": "theory",
+      "overview": "单个离子的活度不能独立热力学测定；电解质溶液通常使用平均离子活度因子。离子强度衡量离子组成对非理想性的影响。",
+      "tags": [
+        "平均活度",
+        "活度因子",
+        "离子强度"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "I = 1/2 Σ mᵢzᵢ²"
+        }
+      ],
+      "links": [
+        {
+          "label": "活度与非理想电解质",
+          "target": "concept/battery.activity"
+        },
+        {
+          "label": "丹尼尔电池",
+          "target": "model.daniell"
+        }
+      ]
+    },
+    {
+      "id": "pc.8.5",
+      "number": "8.5",
+      "title": "强电解质溶液理论简介",
+      "level": "theory",
+      "overview": "Debye–Hückel 离子互吸理论解释稀溶液中活度偏离；Debye–Hückel–Onsager 理论进一步讨论电导。它们有明确的稀溶液适用边界。",
+      "tags": [
+        "强电解质",
+        "Debye–Hückel",
+        "稀溶液"
+      ],
+      "equations": [
+        {
+          "label": "关系式",
+          "expression": "log₁₀γᵢ ≈ −A zᵢ²√I（极限稀溶液）"
+        }
+      ],
+      "links": [
+        {
+          "label": "活度修正与离子强度",
+          "target": "pc.8.4"
+        }
+      ]
+    }
+  ]
+}

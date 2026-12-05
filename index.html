@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-course-navigation"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-course-navigation"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
 <body><header class="top"><a class="brand" href="#explore"><span class="mark">C·F</span><span><b>Chemistry Framework</b><small>化学世界模型 · 浏览器版</small></span></a><a class="literature-entry" href="literature/read.html">CF Literature</a><div class="version">MVP <i></i> v0.5.0-dev</div></header>
 <main><section class="hero"><div><div class="eyebrow">CHEMISTRY FIRST · KNOWLEDGE IN MOTION</div><h1>让化学问题成为<br><em>知识网络的入口。</em></h1><p>从物质、反应与测量出发，沿证据和理论逐层展开。未知保留为未知，猜想可以被检验。</p></div><div class="hero-orbit"><span>结构</span><span>反应</span><span>证据</span><div>化学<br>问题</div></div></section>
 <nav class="tabs" aria-label="主要页面"><button class="tab active" data-page="explore">01　探索化学</button><button class="tab" data-page="inquire">02　验证我的直觉</button><button class="tab" data-page="theory">03　理论工具</button><button class="tab" data-page="workbench">04　体系与模型</button></nav>
@@ -79,63 +79,12 @@
 <div class="boundary-note"><b>模型边界</b><p>此页是定性教学模拟：展示铅酸蓄电池放电/充电时的反应方向，并用符号关系说明极化与内阻。它不计算真实电池的电压、容量、寿命或温升。具体数值必须来自明确的电池参数和实测数据。</p></div>
 </section>
 </section>
-<section id="theory" class="page"><div class="section-head"><div><div class="eyebrow">STATE · CONSTRAINT · RESPONSE</div><h2>理论工具</h2><p>从定义、假设和数学表达推进到物理意义、推导与适用边界。</p></div></div>
+<section id="theory" class="page"><div class="section-head"><div><div class="eyebrow">STATE · CONSTRAINT · RESPONSE</div><h2>理论工具</h2><p>按知识领域查看概念讲解、教材与交互模型。</p></div></div>
 <div class="unified-theory-board" id="unified-theory-board">
-<section class="sc-theory-index" id="structure" aria-labelledby="sc-theory-heading">
-  <div class="section-head compact">
-    <div>
-      <h3 id="sc-theory-heading" tabindex="-1">结构化学 · 从量子到分子</h3>
-      <p>先用模型理解量子态、轨道和成键，再用这些基础解释分子对称性、多中心成键和配位场。</p>
-    </div>
-  </div>
-  <section class="sc-chapter-group" aria-labelledby="sc-foundations">
-    <h4 id="sc-foundations">第 1–3 章 · 交互与前置选读</h4>
-    <div class="sc-chapter-grid">
-      <article class="sc-chapter" data-structure-chapter="1">
-        <h5>第 1 章 · 量子力学</h5>
-        <ul><li><a href="#learn/sc.1.2">量子态与本征方程</a></li><li><a href="#model.structure.well">操作一维势阱</a></li></ul>
-      </article>
-      <article class="sc-chapter" data-structure-chapter="2">
-        <h5>第 2 章 · 原子结构</h5>
-        <ul><li><a href="#learn/sc.2.1">单电子原子轨道</a></li><li><a href="#model.structure.orbitals">观察原子轨道</a></li><li><a href="#model.structure.terms">比较原子光谱项</a></li></ul>
-      </article>
-      <article class="sc-chapter" data-structure-chapter="3">
-        <h5>第 3 章 · 成键与光谱</h5>
-        <ul><li><a href="#learn/sc.3.2">H₂⁺ 与线性组合</a></li><li><a href="#model.structure.coupling">比较两态轨道耦合</a></li><li><a href="#model.structure.spectra">比较振动光谱</a></li></ul>
-      </article>
-    </div>
-  </section>
-  <section class="sc-chapter-group" aria-labelledby="sc-next">
-    <h4 id="sc-next">第 4–6 章 · 教材与应用</h4>
-    <div class="sc-chapter-grid">
-      <article class="sc-chapter" data-structure-chapter="4">
-        <h5>第 4 章 · 分子对称性</h5>
-        <ul><li><a href="#learn/sc.4.1">阅读第 4 章</a></li><li><a href="#learn/sc.4.3">点群判别</a></li><li><a href="#model.structure.symmetry">检验 C₂ᵥ 选律</a></li></ul>
-      </article>
-      <article class="sc-chapter" data-structure-chapter="5">
-        <h5>第 5 章 · 多原子分子</h5>
-        <ul><li><a href="#learn/sc.5.1">阅读第 5 章</a></li><li><a href="#learn/sc.5.2">杂化轨道</a></li><li><a href="#model.structure.huckel">操作 Hückel 模型</a></li></ul>
-      </article>
-      <article class="sc-chapter" data-structure-chapter="6">
-        <h5>第 6 章 · 配位化合物</h5>
-        <ul><li><a href="#learn/sc.6.1">阅读第 6 章</a></li><li><a href="#learn/sc.6.2">配位场与自旋态</a></li><li><a href="#learn/sc.6.6">磁性、EPR 与 NMR</a></li></ul>
-      </article>
-    </div>
-  </section>
-  <details class="sc-reference">
-    <summary>模型公式与适用条件</summary>
-    <div class="sc-theory-grid" id="sc-theory-grid"></div>
-  </details>
-</section>
-<div class="knowledge-bridge" data-knowledge-module="theory"></div>
-<div class="theory-grid" id="theory-cards"></div>
-<section class="theory-electrochem" aria-label="电化学理论"><div class="section-head compact textbook-head"><div><div class="eyebrow">SYSTEM CONNECTED THEORY</div><h2>按物理规律拆解过程</h2><p>从电极状态、热力学条件、反应动力学和传质约束逐层理解。</p></div></div>
-<div class="textbook-chapters">
-<details open><summary><span>第八章</span> 电解质溶液 <small>描述电池内部的离子与电解液</small></summary><div class="chapter-body"><article><h4>8.1 电化学基本概念与电解定律</h4><p>区分原电池与电解池，建立电量、电子计量与物质量之间的关系。</p><code>Q = ∫I dt；n = Q/(zF)</code></article><article><h4>8.2 离子的电迁移率和迁移数</h4><p>电场驱动离子迁移；迁移数表示某类离子承担的电流份额。总和为 1。</p><code>tᵢ = Iᵢ/I；Σtᵢ = 1</code></article><article><h4>8.3 电解质溶液的电导</h4><p>从电导、电导率、摩尔电导率出发，讨论浓度效应、离子独立移动定律及电导测量的应用。</p><code>G = 1/R；κ = G·l/A；Λₘ = κ/c</code></article><article><h4>8.4 平均活度与离子强度</h4><p>单个离子的活度不能独立热力学测定；电解质溶液通常使用平均离子活度因子。离子强度衡量离子组成对非理想性的影响。</p><code>I = 1/2 Σ mᵢzᵢ²</code></article><article><h4>8.5 强电解质溶液理论简介</h4><p>Debye–Hückel 离子互吸理论解释稀溶液中活度偏离；Debye–Hückel–Onsager 理论进一步讨论电导。它们有明确的稀溶液适用边界。</p><code>log₁₀γᵢ ≈ −A zᵢ²√I（极限稀溶液）</code></article></div></details>
-<details><summary><span>第九章</span> 可逆电池的电动势及其应用 <small>把电池反应连到化学热力学与测量</small></summary><div class="chapter-body"><article><h4>9.1 可逆电池和可逆电极</h4><p>明确电池反应、半电池反应、电极类型与可逆条件；铅酸电池反应可作为贯穿示例。</p></article><article><h4>9.2 电动势的测定</h4><p>理解对消法为何能在近似零电流下测量电动势，并认识标准电池的作用。</p></article><article><h4>9.3 电池书写与电动势取号</h4><p>先固定电池书写约定和反应方向，再判断符号，避免把电极电势与电池电动势混为一谈。</p><code>E_cell = E_right − E_left（按约定书写）</code></article><article><h4>9.4 可逆电池热力学</h4><p>由电动势得到反应 Gibbs 能；温度系数提供反应熵、焓信息；标准电动势可用于平衡常数。</p><code>ΔᵣG = −nFE；ln K = nFE°/(RT)</code></article><article><h4>9.5 电动势产生机理</h4><p>逐步区分电极/溶液界面电势差、接触电势、液体接界电势与整体电池电动势。</p></article><article><h4>9.6 电极电势与电池电动势</h4><p>以标准氢电极建立相对电极电势标尺，再依据电池反应计算电动势。</p></article><article><h4>9.7 电动势测定的应用</h4><p>将可逆电势测量用于平均活度因子、难溶盐活度积、pH、电势–pH图、膜电势、离子选择性电极与传感器。</p></article><article><h4>拓展：内电位、外电位与电化学势</h4><p>电化学势把化学势与带电粒子所处电势联系起来，是理解界面和电池驱动的重要桥梁。</p><code>μ̃ᵢ = μᵢ + zᵢFφ</code></article></div></details>
-<details><summary><span>第十章</span> 电解与极化作用 <small>解释真实电池为何偏离可逆极限</small></summary><div class="chapter-body"><article><h4>10.1 分解电压</h4><p>比较热力学分解电压与实际启动电解所需电压，指出电极过程和欧姆损耗的影响。</p></article><article><h4>10.2 极化作用</h4><p>分开浓差极化与电化学极化；通过极化曲线和超电势表征实际偏离，并理解氢超电势及 Tafel 关系的适用区间。</p><code>η = E_actual − E_equilibrium；η = a + b log|j|（特定动力学区间）</code></article><article><h4>10.3 电解时电极上的竞争反应</h4><p>析出、析氢和其他电极过程可能竞争；产物分布取决于电极电势、动力学、传质和反应物活度。</p></article><article><h4>10.4 金属腐蚀、防腐与钝化</h4><p>把局部阳极/阴极过程用于解释腐蚀，将保护方法与电极反应及界面状态对应起来。</p></article><article><h4>10.5 化学电源</h4><p>以燃料电池和蓄电池为例，比较电能与化学能的转换方向，以及可逆性、效率和实际损失。</p></article><article><h4>拓展：电有机合成</h4><p>把电极反应作为可调控的氧化还原条件，关注电势、选择性和传质之间的联系。</p></article></div></details></div>
-</section>
-<section id="learn" class="theory-curriculum" aria-labelledby="curriculum-heading">
+<nav id="theory-domains" aria-label="理论知识领域"></nav>
+<div id="theory-outline"><p role="status">正在加载知识目录…</p></div>
+<details id="theory-connections"><summary>相关知识怎样连接</summary><div class="knowledge-bridge" data-knowledge-module="theory"></div></details>
+<section id="learn" class="theory-curriculum" aria-labelledby="curriculum-heading" hidden>
 <div class="section-head"><div><div class="eyebrow">THEORY · REASONING WITH BOUNDARIES</div><h2 id="curriculum-heading">教材与推导</h2><p>按知识领域选章节，查看模型前提、方程与自测。</p></div></div>
 <form id="curriculum-search-form" class="curriculum-search" role="search"><label for="curriculum-search">检索知识单元</label><div><input id="curriculum-search" type="search" placeholder="试试：半衰期、杂化轨道、配位场……" autocomplete="off"><button type="submit">搜索</button><button type="button" id="curriculum-clear" hidden>清除</button></div><p>搜索标题、知识点、公式、推理、前提、易错点与自测；多个关键词以空格分隔，需同时匹配。</p></form>
 <div id="curriculum-status" class="curriculum-status" role="status" aria-live="polite">理论知识网络加载中。</div><div id="curriculum-errors" class="curriculum-errors" hidden></div>
@@ -155,11 +104,12 @@
 <script src="src/intuition-analysis.js?v=1"></script>
 <script src="src/intuition-literature.js?v=1"></script>
 <script src="src/intuition-workbench.js?v=1"></script>
-<script src="src/app.js?v=20261205-course-navigation"></script>
+<script src="src/theory-outline.js?v=20261205-knowledge-structure"></script>
+<script src="src/curriculum.js?v=20261205-knowledge-structure"></script>
+<script src="src/app.js?v=20261205-knowledge-structure"></script>
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>
-<script src="src/curriculum.js?v=20261205-course-navigation"></script>
 <script src="src/daniell-workbench.js"></script>
 <script src="src/structure-studio.js?v=20261118-structure"></script>
 </body></html>
