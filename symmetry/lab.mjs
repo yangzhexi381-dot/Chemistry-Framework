@@ -247,6 +247,11 @@ $('linear-angle-form').addEventListener('submit',event=>{
   begin({type:'C',axis,angle,label:'轴向 '+degrees+'°',matrix:rotation(axis,angle)});
 });
 optionList($('basis'),Object.entries(bases).map(([key,value])=>[value,key]));
+const requestedBasis=params.get('basis');
+if(Object.hasOwn(bases,requestedBasis)){
+  $('basis').value=requestedBasis;
+  $('representation').open=true;
+}
 $('operation').addEventListener('change',()=>{stopSequence();op=operations[$('operation').selectedIndex];progress=0;refresh();renderRepresentation();});
 $('category').addEventListener('change',()=>{stopSequence();fillOperations(op);});
 $('play').addEventListener('click',()=>{
