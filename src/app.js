@@ -261,6 +261,12 @@ function depthContent(n,i,a,b,c,d){let vals=[a,b,c,d],titles=['直接化学解�
 function attachLiteratureBacklinks(nodeId) {
  const host=document.createElement('div');
  $('#detail').append(host);
+ if(nodeId==='structure.c2v_symmetry'){
+  const link=document.createElement('a');
+  link.href='symmetry/?molecule=water';
+  link.textContent='查看水分子的 C₂ 操作 ↗';
+  host.before(link);
+ }
  import('../literature/backlinks.mjs').then(module=>module.showLiteratureBacklinks(host,nodeId)).catch(()=>{});
 }
 function renderRelations(){const relationList=db.relations;$('#relations').innerHTML=relationList.map(r=>{let ps=r.premises.map(id=>db.nodes.find(n=>n.id===id)?.title||id),c=db.nodes.find(n=>n.id===r.conclusion)?.title||r.conclusion;return `<article class="relation-card"><div class="detail-top"><span class="tag">${esc(r.type)}</span><span class="muted">${esc(r.review_status)}</span></div><h3>${esc(r.claim)}</h3><div class="flow">${ps.map(x=>`<span>${esc(x)}</span>`).join('<b>+</b>')}<b>→</b><span>${esc(c)}</span></div><p>${esc(r.scope)}</p><button class="rel-more">查看条件与限制 +</button><div class="rel-extra"><p><b>条件：</b>${esc((r.conditions||[]).join('；')||'无额外条件已记录')}</p><p><b>步骤：</b>${esc((r.steps||[]).join(' → ')||'—')}</p><p><b>限制：</b>${esc((r.limitations||[]).join('；')||'未额外记录')}</p><p><b>来源：</b>${r.sources?.length?r.sources.map(s=>esc(s.title)).join('；'):'未录入来源'}</p></div></article>`}).join('');document.querySelectorAll('.rel-more').forEach(b=>b.onclick=()=>{let x=b.nextElementSibling;x.classList.toggle('open');b.textContent=x.classList.contains('open')?'收起条件 −':'查看条件与限制 +'})}

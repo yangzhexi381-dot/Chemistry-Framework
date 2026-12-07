@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通过实时三维坐标验证分子对称操作、群乘法、原子置换和表示矩阵。">
+  <title>分子对称性实验室 · Chemistry Framework</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <header class="top"><a href="../#structure">Chemistry Framework</a><nav aria-label="返回入口"><a href="../#learn/sc.4.1">第四章</a><a href="../#model.structure.symmetry">C₂ᵥ 与选择定则</a></nav></header>
+  <main>
+    <div class="title"><div><p>结构化学 / 第四章</p><h1>分子对称性实验室</h1></div><span>理想构型 · 相对长度单位</span></div>
+    <div class="layout">
+      <aside class="catalog" aria-label="分子与教材目录">
+        <h2>分子</h2><div id="models"></div>
+        <h2>教材导航</h2>
+        <ol class="lessons">
+          <li><a href="../#learn/sc.4.1">4.1 对称操作和对称元素</a></li>
+          <li><a href="../#learn/sc.4.2">4.2 对称操作群</a></li>
+          <li><a href="../#learn/sc.4.3">4.3 分子的点群</a></li>
+          <li><a href="../#learn/sc.4.4">4.4 偶极矩和极化率</a></li>
+          <li><a href="../#learn/sc.4.5">4.5 对称性和旋光性</a></li>
+          <li><a href="../#learn/sc.4.6">4.6 群的表示</a></li>
+        </ol>
+        <p class="small">周公度、段连运《结构化学基础》第 5 版，印刷页 122–152。</p>
+      </aside>
+      <section id="classroom" class="classroom" aria-labelledby="formula">
+        <header class="stage-head">
+          <div><h2 id="formula"></h2><p id="model-name"></p></div>
+          <div class="stage-actions"><span class="point" id="point"></span><button type="button" id="full">课堂全屏</button></div>
+        </header>
+        <canvas id="scene" aria-label="分子三维视口。方向键转动视角，加减键缩放。可在下方按编号选原子。" tabindex="0"></canvas>
+        <div class="stage-foot"><span id="stage-label">原态</span><span>拖动视角 · 双指缩放 · 点选原子</span></div>
+        <div class="controls">
+          <label>操作 <select id="operation"></select></label>
+          <label>类别 <select id="category"><option value="">代表性操作</option><option value="all">全部群元素</option><option value="proper">正常操作</option><option value="improper">非正常操作</option></select></label>
+          <div class="playback">
+            <button id="play" type="button">播放</button><button id="commit" type="button">应用并继续</button>
+            <button id="inverse" type="button">应用总变换的逆</button><button id="reset" type="button">分子复位</button>
+          </div>
+          <label class="timeline">进度 <input id="progress" type="range" min="0" max="1000" value="0"><output id="percent">0%</output></label>
+          <label>速度 <select id="speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+        <details class="view-options">
+          <summary>视角与显示设置</summary>
+          <div class="options">
+            <button type="button" id="reset-view">视角复位</button>
+            <label>模型 <select id="display"><option value="bonds">球棍</option><option value="space">空间填充</option></select></label>
+            <label><input id="auto" type="checkbox"> 自转视角</label>
+            <label><input id="labels" type="checkbox" checked> 原子编号</label>
+            <label><input id="guides" type="checkbox" checked> 轴 / 镜面 / 中心</label>
+            <label><input id="overlay" type="checkbox" checked> 选中原子的原态（青）与终态（金）</label>
+            <label><input id="trail" type="checkbox" checked> 选中原子的旋转轨迹</label>
+          </div>
+        </details>
+      </section>
+      <aside class="measure" aria-label="数学与置换">
+        <h2>操作验证</h2>
+        <p id="clue" class="small"></p>
+        <p id="meaning"></p>
+        <dl class="metrics" id="metrics"></dl>
+        <h3>当前帧矩阵</h3><pre id="matrix"></pre>
+        <h3>终点总矩阵</h3><pre id="total"></pre>
+        <label>追踪原子 <select id="atom"></select></label>
+        <p id="coords"></p><p id="mapping"></p><p id="cycles" class="small"></p>
+        <p id="committed" class="small"></p><p id="chain" class="small"></p>
+        <p id="announcement" class="sr-only" role="status"></p>
+      </aside>
+    </div>
+    <section class="theory" aria-labelledby="group-heading">
+      <div><h2 id="group-heading">群运算与表示</h2><p>先 A，后 B，合成矩阵为 B·A。操作阶数以矩阵回到 E 为准；平面构型中，不同操作可能有相同的原子置换。</p></div>
+      <div class="group-controls"><label>先 A <select id="operand-a"></select></label><label>后 B <select id="operand-b"></select></label><button type="button" id="compose">连续执行 A、B</button><output id="product"></output></div>
+      <details><summary>点群判别练习</summary>
+        <p>这条判断路径只覆盖本实验的五种理想构型。</p>
+        <p id="decision-question"></p>
+        <button type="button" id="decision-yes">是</button> <button type="button" id="decision-no">否</button>
+        <button type="button" id="decision-reset">重置</button>
+        <p id="decision-feedback" role="status"></p>
+      </details>
+      <div class="group-grid">
+        <details id="multiplication"><summary>小群乘法表</summary><div id="table" class="scroll"></div></details>
+        <details id="representation"><summary>表示矩阵与特征标</summary>
+          <label>表示基 <select id="basis"></select></label>
+          <p id="character"></p><div class="scroll"><pre id="rep-matrix"></pre></div>
+          <div id="character-table" class="scroll"></div>
+          <p class="small">3N 基含平移与转动。约化结果属于该表示空间；振动简正模式和频率需另行求解。</p>
+        </details>
+      </div>
+      <details><summary>坐标约定与操作说明</summary>
+        <p>使用同一原点和列向量。Cₙ 为按右手定则旋转。Iₙ 先旋转再绕原点反演，Sₙ 先旋转再在垂直于轴的镜面反映。非正常操作在末段叠加数学映射的终态。</p>
+        <p>第二步映射没有连续刚体路径。屏幕旋转仅改变视角；分子坐标由所选操作矩阵计算。对称群与特征标只约束允许的形式。</p>
+        <p><a href="../#concept/structure.c2v_symmetry">知识图谱：分子对称性与选律</a> · <a href="../#model.structure.coupling">第三章：轨道耦合</a> · <a href="../#model.structure.spectra">第五章：振动与光谱</a></p>
+      </details>
+    </section>
+    <noscript>启用 JavaScript 后可运行分子与矩阵交互。教材入口位于上方。</noscript>
+  </main>
+</body>
+</html>

@@ -121,7 +121,7 @@
 
   function init(nodes) {
     index = buildIndex(nodes, {}, global.CFCurriculum.targetHash);
-    global.fetch('data/workspace-index.json?v=0.6').then(response => {
+    global.fetch('data/workspace-index.json?v=symmetry1').then(response => {
       if (!response.ok) throw new Error('Workspace index unavailable');
       return response.json();
     }).then(profile => {

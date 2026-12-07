@@ -26,6 +26,7 @@
     "model.h2plus.frozen_1s_lcao": ["H2+", "LCAO"]
   },
   "models": [
+    {"route":"lab.symmetry","title":"分子对称性实验室","tags":"结构化学 群论 点群 对称操作 群乘法 C2v C3v SF6 B12H12","pinned":true},
     {"route":"model.structure.well","title":"一维无限深势阱","tags":"结构化学 量子化 能级","pinned":true},
     {"route":"model.daniell","title":"丹尼尔电池","tags":"物理化学 电化学 Nernst 能斯特 可逆电动势","pinned":true},
     {"route":"model.h2plus","title":"H₂⁺ LCAO 计算","tags":"H2+ 结构化学 分子轨道","pinned":true},
