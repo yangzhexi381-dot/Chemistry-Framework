@@ -1,13 +1,14 @@
-import {apply, rotation, multiply, unit} from '../src/models/molecular-symmetry.mjs';
+import {apply, rotation, multiply, unit} from '../src/models/molecular-symmetry.mjs?v=phase-b';
 
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const colors={
   O:['#ffb0a3','#db6359','#6e2929'], H:['#fcffff','#c6e7e7','#528078'],
   N:['#b9dfff','#71a0e4','#244a86'], C:['#b5c8c5','#56756e','#263b3a'],
   S:['#fff0a3','#e8ba54','#846026'], F:['#c5f5a5','#83c575','#3c6d47'],
-  B:['#b1efd7','#59b69f','#2c655d']
+  B:['#b1efd7','#59b69f','#2c655d'], Cl:['#a7f2ae','#5bbd73','#246549'],
+  Xe:['#d7c9f4','#a18dc4','#58416e'], Ni:['#d4e2e5','#729dae','#3b6478']
 };
-const radii={H:.19,B:.25,C:.34,N:.34,O:.35,S:.41,F:.30};
+const radii={H:.19,B:.25,C:.34,N:.34,O:.35,S:.41,F:.30,Cl:.35,Xe:.43,Ni:.38};
 const scale=(a,s)=>a.map(x=>x*s);
 const sum=(a,b)=>a.map((x,i)=>x+b[i]);
 export function createView(canvas,{select,redraw,rotateView,zoomView}) {

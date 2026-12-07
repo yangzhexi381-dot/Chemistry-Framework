@@ -1,8 +1,8 @@
 import {
-  apply,bases,character,characterTable,decisionPath,determinant,equal,frame,generateGroup,identity,
-  molecules,multiply,order,permutation,representationMatrix,residual,symmetryElements,transpose
-} from '../src/models/molecular-symmetry.mjs';
-import {createView} from './view.mjs';
+  apply,bases,character,characterTable,decisionPath,describe,determinant,equal,frame,generateGroup,identity,
+  molecules,multiply,order,rotation,permutation,representationMatrix,residual,symmetryElements,transpose
+} from '../src/models/molecular-symmetry.mjs?v=phase-b';
+import {createView} from './view.mjs?v=phase-b';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -24,7 +24,7 @@ const position=coords=>'('+coords.map(value=>format(value)).join(', ')+')';
 const matrixText=rows=>rows.map(row=>row.map(value=>format(value).padStart(7)).join('')).join('\n');
 const rows=matrix=>[matrix.slice(0,3),matrix.slice(3,6),matrix.slice(6,9)];
 const label=i=>model.atoms[i].element+(i+1);
-const find=matrix=>group.find(g=>equal(g.matrix,matrix));
+const find=matrix=>group.find(g=>equal(g.matrix,matrix)) ?? (model.continuous ? describe(matrix,'复合操作') : undefined);
 const dst=()=>multiply(op.matrix,start);
 function optionList(el, values, selected=0) {
   el.replaceChildren(...values.map(([label,value])=>new Option(label,value)));
@@ -68,8 +68,8 @@ function refresh() {
     ['I','S'].includes(op.type)&&progress<.5?'第一步 · 旋转 '+degrees+'°':
     op.type==='E'?'主操作':'原态与数学终点对照';
   const metrics=[['当前旋转角',degrees+'°'],['当前 det',format(determinant(actual))],
-    ['正交残差',residual(multiply(transpose(actual),actual),identity).toExponential(1)],['终点 det',format(determinant(final))],['所选操作阶',String(order(op.matrix))],
-    ['终点复原',perm?'同元素双射':'匹配失败'],['有限群阶',String(group.length)],['正常转轴 / 镜面',geometry.axes+' / '+geometry.planes],['反演中心',geometry.center?'有':'无']];
+    ['正交残差',residual(multiply(transpose(actual),actual),identity).toExponential(1)],['终点 det',format(determinant(final))],['所选操作阶',String(order(op.matrix) ?? '240 步内未回到 E')],
+    ['终点复原',perm?'同元素双射':'匹配失败'],[model.continuous?'连续群':'有限群阶',model.continuous?'连续（∞）':String(group.length)],['正常转轴 / 镜面',model.continuous?(model.centrosymmetric?'∞ / ∞':'1 / ∞'):geometry.axes+' / '+geometry.planes],['反演中心',geometry.center?'有':'无']];
   $('metrics').replaceChildren(...metrics.map(([key,value])=>{
     const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
     dt.textContent=key;dd.textContent=value;item.append(dt,dd);return item;
@@ -116,8 +116,8 @@ function buildTable(headers,data){
   return el;
 }
 function showTable(){
-  $('multiplication').hidden=group.length>6;
-  if(group.length>6){$('table').replaceChildren();return;}
+  $('multiplication').hidden=model.continuous||group.length>6;
+  if(model.continuous||group.length>6){$('table').replaceChildren();return;}
   $('table').replaceChildren(buildTable(['行 B · 列 A',...group.map(g=>g.label)],group.map((b,j)=>[b.label,...group.map((a,i)=>{
     const result=find(multiply(b.matrix,a.matrix)),button=document.createElement('button');
     button.type='button';button.textContent=result.label;button.setAttribute('aria-label',a.label+' 后 '+b.label+' 等于 '+result.label);
@@ -143,7 +143,10 @@ function applySelected(){
 function stopSequence(){sequence=[];setPlaying(false);}
 function begin(operation){
   const index=operations.indexOf(operation);
-  if(index<0){
+  if(index<0&&model.continuous){
+    operations=[...model.ops,operation];
+    optionList($('operation'),operations.map((g,i)=>[g.label,i]),operations.length-1);
+  }else if(index<0){
     $('category').value='all';
     fillOperations(operation);
   }else $('operation').selectedIndex=index;
@@ -200,8 +203,11 @@ function fillOperations(preferred){
 function setModel(next, preferred){
   if(!Object.hasOwn(molecules,next))next='water';
   stopSequence();id=next;model=molecules[id];
-  if(!cache.has(id))cache.set(id,generateGroup(model));
-  group=cache.get(id);geometry=symmetryElements(group);
+  if(!cache.has(id))cache.set(id,model.continuous?model.ops:generateGroup(model));
+  group=cache.get(id);
+  geometry=model.continuous?{center:model.centrosymmetric}:symmetryElements(group);
+  $('linear-angle-form').hidden=$('continuous-note').hidden=!model.continuous;
+  $('finite-products').hidden=$('decision-panel').hidden=$('category').disabled=Boolean(model.continuous);
   start=identity;history=[];atom=model.atoms.length>12?0:1;progress=0;
   $('formula').textContent=model.formula;
   $('model-name').textContent=model.name;
@@ -212,13 +218,34 @@ function setModel(next, preferred){
   $('category').value='';
   const operands=group.map((g,i)=>[g.label,i]);
   optionList($('operand-a'),operands);optionList($('operand-b'),operands);
-  fillOperations(model.ops.find(g=>g.label===preferred)||model.ops[1]);showProduct();showTable();resetDecision();
+  fillOperations(model.ops.find(g=>g.label===preferred)||model.ops[1]);showTable();
+  if(!model.continuous){showProduct();resetDecision();}
 }
+const normalize=value=>value.normalize('NFKC').toLowerCase();
 for(const [key,m] of Object.entries(molecules)){
   const button=document.createElement('button'),point=document.createElement('small');
-  button.type='button';button.dataset.id=key;point.textContent=m.point;button.append(m.formula,point);
+  button.type='button';button.dataset.id=key;button.dataset.search=normalize([key,m.name,m.formula,m.point].join(' '));button.title=m.name;point.textContent=m.point;button.append(m.formula,point);
   button.addEventListener('click',()=>setModel(key));$('models').append(button);
 }
+$('molecule-query').addEventListener('input',event=>{
+  const query=normalize(event.target.value.trim());
+  let visible=0;
+  for(const button of $('models').querySelectorAll('button')){
+    button.hidden=!button.dataset.search.includes(query);
+    if(!button.hidden)visible++;
+  }
+  $('molecule-empty').hidden=visible>0;
+});
+$('linear-angle-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!model.continuous)return;
+  const degrees=Number($('linear-angle').value);
+  if(!Number.isFinite(degrees)||Math.abs(degrees)>360)return;
+  stopSequence();
+  const angle=degrees*Math.PI/180;
+  const axis=[0,0,1];
+  begin({type:'C',axis,angle,label:'轴向 '+degrees+'°',matrix:rotation(axis,angle)});
+});
 optionList($('basis'),Object.entries(bases).map(([key,value])=>[value,key]));
 $('operation').addEventListener('change',()=>{stopSequence();op=operations[$('operation').selectedIndex];progress=0;refresh();renderRepresentation();});
 $('category').addEventListener('change',()=>{stopSequence();fillOperations(op);});

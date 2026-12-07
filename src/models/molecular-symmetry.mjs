@@ -113,6 +113,38 @@ const ammoniaMirrors=[0,1,2].map(i=>mirror(apply(rotation(z,i*2*Math.PI/3),y),'�
 const tetraS=operation('S',z,4,1,'S₄(z)');
 const hexaS=operation('S',z,4,1,'S₄(z)');
 const cageI=operation('I',first,5,1,'I₅ · 顶点轴');
+const axialMirror=mirror(y,'σᵥ(xz)');
+const horizontal=mirror(z,'σₕ(xy)');
+const perp=(azimuth=0)=>R([Math.cos(azimuth),Math.sin(azimuth),0],2,'C₂ · 副轴');
+const planar=(element,n,r,height=0,phase=0)=>Array.from({length:n},(_,i)=>{
+  const a=2*Math.PI*i/n+phase;return atom(element,[r*Math.cos(a),r*Math.sin(a),height]);
+});
+const cycle=n=>Array.from({length:n},(_,i)=>[i,(i+1)%n]);
+function axialGroup(name,formula,point,n,atoms,bonds,clue,extra=horizontal,azimuth=0){
+  const main=R(z,n,'C'+n+'(z)'),minor=perp(azimuth);
+  return {name,formula,point,size:4*n,atoms,bonds,clue,ops:[E,main,minor,extra],generators:[main,minor,extra]};
+}
+const ethane=(staggered)=>{
+  const atoms=[atom('C',[0,0,.74]),atom('C',[0,0,-.74]),
+    ...planar('H',3,.95,1.1),...planar('H',3,.95,-1.1,staggered?Math.PI/3:0)];
+  return axialGroup(staggered?'交错式乙烷':'重叠式乙烷','C₂H₆',staggered?'D₃d':'D₃ₕ',3,atoms,
+    [[0,1],[0,2],[0,3],[0,4],[1,5],[1,6],[1,7]],
+    staggered?'沿 C–C 主轴观察，两组三个 H 错开 60°，具有反演中心。':'沿 C–C 主轴观察，两组三个 H 对齐，中间有水平镜面。',
+    staggered?inv:horizontal,staggered?Math.PI/6:0);
+};
+const squareNitrogenBonds=Array.from({length:4},(_,i)=>[i+1,i+5]);
+const truncated=vertices.flatMap((from,i)=>vertices.flatMap((to,j)=>adjacent(from,to)?[{i,j,position:scale(add(scale(from,2),to),.40)}]:[]));
+const fullereneBonds=truncated.flatMap((a,i)=>truncated.flatMap((b,j)=>
+  i<j&&((a.i===b.j&&a.j===b.i)||(a.i===b.i&&adjacent(vertices[a.j],vertices[b.j])))?[[i,j]]:[]));
+const chlorinatedMethane=[atom('C',[0,0,0]),...methane.map((a,i)=>atom(i<2?'H':'Cl',i<2?a.position:scale(a.position,1.36)))];
+const dichloro=[atom('C',[.59,0,0]),atom('C',[-.59,0,0]),atom('Cl',[1.29,1.05,0]),
+  atom('Cl',[-1.29,-1.05,0]),atom('H',[1.06,-.78,0]),atom('H',[-1.06,.78,0])];
+function linearModel(name,formula,atoms,bonds,centrosymmetric){
+  return {name,formula,point:centrosymmetric?'D∞ₕ':'C∞ᵥ',continuous:true,centrosymmetric,atoms,bonds,
+    clue:'分子轴为 z。绕 z 的任意角旋转均成立，包含这条轴的镜面有无穷多个。试用角度输入验证。',
+    ops:[E,R(z,4,'轴向 90°'),axialMirror,...(centrosymmetric?[inv,perp(),horizontal]:[])]};
+}
+
 export const molecules = {
   water:{name:'水',formula:'H₂O',point:'C₂ᵥ',size:4,atoms:[atom('O',[0,0,0]),atom('H',[.96,0,.74]),atom('H',[-.96,0,.74])],bonds:radial(2),
     clue:'主轴为 z，沿 H–O–H 角平分线。含主轴的两个镜面决定 C₂ᵥ。',
@@ -131,10 +163,37 @@ export const molecules = {
   borane:{name:'十二氢合十二硼酸根',formula:'[B₁₂H₁₂]²⁻',point:'Iₕ',size:120,atoms:[...vertices.map(v=>atom('B',scale(v,.76))),...vertices.map(v=>atom('H',scale(v,1.12)))],bonds:cageBonds,
     clue:'正二十面体 B₁₂ 骨架，H 沿顶点径向外伸。C₅ 轴穿过一对相对顶点，并有反演中心。',
     ops:[E,R(first,5,'C₅ · 顶点轴'),R(face,3,'C₃ · 面心轴'),inv,cageI],
+    generators:[R(first,5),R(face,3),inv]},
+  ch2cl2:{name:'二氯甲烷',formula:'CH₂Cl₂',point:'C₂ᵥ',size:4,atoms:chlorinatedMethane,bonds:radial(4),
+    clue:'两个 H 构成一对，两个 Cl 构成另一对。二重轴为 x；镜面分别穿过各对取代基。',
+    ops:[E,R(x,2,'C₂(x)'),mirror([0,1,-1],'σᵥ · H 对'),mirror([0,1,1],'σᵥ · Cl 对')],
+    generators:[R(x,2),mirror([0,1,-1])]},
+  bf3:axialGroup('三氟化硼','BF₃','D₃ₕ',3,[atom('B',[0,0,0]),...planar('F',3,1.42)],radial(3),
+    '三个 F 共平面，主轴垂直于分子平面。分子平面本身为水平镜面。'),
+  nickel:axialGroup('四氰合镍(Ⅱ)离子','[Ni(CN)₄]²⁻','D₄ₕ',4,
+    [atom('Ni',[0,0,0]),...planar('C',4,1.1),...planar('N',4,1.85)],radial(4).concat(squareNitrogenBonds),
+    '四条 Ni–C–N 配位方向位于正方形平面内，C 端向内，N 端向外。'),
+  xef4:axialGroup('四氟化氙','XeF₄','D₄ₕ',4,[atom('Xe',[0,0,0]),...planar('F',4,1.38)],radial(4),
+    '只显示原子位置。四个 F 位于同一正方形平面，主轴垂直于平面。'),
+  benzene:axialGroup('苯','C₆H₆','D₆ₕ',6,[...planar('C',6,1.12),...planar('H',6,1.85)],
+    cycle(6).concat(Array.from({length:6},(_,i)=>[i,i+6])),
+    '理想平面正六边形。等价 C–C 连接以同一绘制样式呈现。'),
+  co2:linearModel('二氧化碳','CO₂',[atom('C',[0,0,0]),atom('O',[0,0,1.22]),atom('O',[0,0,-1.22])],radial(2),true),
+  hcl:linearModel('氯化氢','HCl',[atom('Cl',[0,0,-.54]),atom('H',[0,0,.82])],radial(1),false),
+  staggered:ethane(true),
+  eclipsed:ethane(false),
+  trans:{name:'反式 1,2-二氯乙烯',formula:'trans-C₂H₂Cl₂',point:'C₂ₕ',size:4,atoms:dichloro,
+    bonds:[[0,1],[0,2],[1,3],[0,4],[1,5]],
+    clue:'分子共平面，两个 Cl 在 C=C 两侧。垂直于平面的二重轴与反演中心均通过键中点。',
+    ops:[E,R(z,2,'C₂(z)'),horizontal,inv],generators:[R(z,2),horizontal]},
+  fullerene:{name:'富勒烯',formula:'C₆₀',point:'Iₕ',size:120,atoms:truncated.map(v=>atom('C',v.position)),bonds:fullereneBonds,
+    clue:'由正二十面体各边在三等分处截角。五重轴穿过相对五边形面心；三重轴穿过相对六边形面心。',
+    ops:[E,R(first,5,'C₅ · 五边形面心轴'),R(face,3,'C₃ · 六边形面心轴'),inv],
     generators:[R(first,5),R(face,3),inv]}
 };
 
 export function generateGroup(model) {
+  if (model.continuous) throw new RangeError('continuous point group cannot be enumerated');
   const matrices=[identity];
   for(let i=0;i<matrices.length;i++) {
     for(const generator of model.generators) {
@@ -159,7 +218,7 @@ export function symmetryElements(group) {
   return {axes:axes.length,planes:planes.length,center:group.some(op=>equal(op.matrix,inversion))};
 }
 
-// This teaching tree covers only the five ideal geometries supplied by this lab.
+// This teaching tree covers only the finite ideal geometries supplied by this lab.
 export function decisionPath(group) {
   const {planes,center}=symmetryElements(group);
   const rotations=group.filter(op=>determinant(op.matrix)>0);
@@ -183,13 +242,25 @@ export function decisionPath(group) {
     check('是否有镜面？',planes>0,'用矩阵特征值 (1, 1, −1) 识别镜面。');
     return {result,point:planes===6&&group.length===24?'T_d':null};
   }
-  const n=orders.includes(3)?3:orders.includes(2)?2:1;
-  check('主轴是否为三重轴？',n===3,'正常旋转中最高阶为 '+n+'。');
-  const vertical=group.map(op=>describe(op.matrix,op.label)).filter(op=>op.type==='sigma')
-    .every(op=>Math.abs(op.axis[2])<tolerance);
+  const n=Math.max(...orders), proper=rotations.find(op=>order(op.matrix)===n);
+  if(n<2||!proper)return {result,point:null};
+  const main=describe(proper.matrix,proper.label).axis;
+  const normals=group.map(op=>describe(op.matrix,op.label)).filter(op=>op.type==='sigma').map(op=>op.axis);
+  const horizontal=normals.some(normal=>Math.abs(dot(normal,main))>1-tolerance);
+  const transverse=rotations.filter(op=>order(op.matrix)===2)
+    .filter(op=>Math.abs(dot(describe(op.matrix,op.label).axis,main))<tolerance).length;
+  const sub={2:'₂',3:'₃',4:'₄',6:'₆'}[n];
+  if(check('主轴之外是否有 n 条垂直二重轴？',transverse===n,'主轴次数 '+n+'，垂直二重轴 '+transverse+'。')){
+    const isHorizontal=check('是否有垂直主轴的镜面？',horizontal,'比较镜面法向量与主轴的夹角。');
+    return {result,point:group.length===4*n&&sub?(isHorizontal?'D'+sub+'ₕ':'D'+sub+'d'):null};
+  }
+  if(check('是否有垂直主轴的镜面？',horizontal,'平行于主轴的镜面法向量对应水平镜面。')){
+    return {result,point:group.length===2*n&&sub?'C'+sub+'ₕ':null};
+  }
+  const vertical=normals.every(normal=>Math.abs(dot(normal,main))<tolerance);
   check('镜面是否都含主轴，且数量等于主轴次数？',vertical&&planes===n&&group.length===2*n,
-    '对每个镜面检验法向量与主轴 z 垂直，并统计镜面。');
-  return {result,point:vertical&&planes===n&&group.length===2*n?(n===3?'C₃ᵥ':n===2?'C₂ᵥ':null):null};
+    '对每个镜面检验法向量与主轴垂直，并统计镜面。');
+  return {result,point:vertical&&planes===n&&group.length===2*n&&sub?'C'+sub+'ᵥ':null};
 }
 
 const classIrreps={

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="通过实时三维坐标验证分子对称操作、群乘法、原子置换和表示矩阵。">
   <title>分子对称性实验室 · Chemistry Framework</title>
-  <link rel="stylesheet" href="./lab.css">
-  <script type="module" src="./lab.mjs"></script>
+  <link rel="stylesheet" href="./lab.css?v=phase-b">
+  <script type="module" src="./lab.mjs?v=phase-b"></script>
 </head>
 <body>
   <header class="top"><a href="../#structure">Chemistry Framework</a><nav aria-label="返回入口"><a href="../#learn/sc.4.1">第四章</a><a href="../#model.structure.symmetry">C₂ᵥ 与选择定则</a></nav></header>
@@ -14,7 +14,11 @@
     <div class="title"><div><p>结构化学 / 第四章</p><h1>分子对称性实验室</h1></div><span>理想构型 · 相对长度单位</span></div>
     <div class="layout">
       <aside class="catalog" aria-label="分子与教材目录">
-        <h2>分子</h2><div id="models"></div>
+        <h2>分子</h2>
+        <label class="molecule-search" for="molecule-query">查找构型</label>
+        <input id="molecule-query" type="search" placeholder="例如 C60、乙烷">
+        <p id="molecule-empty" class="small" hidden>没有匹配的构型。</p>
+        <div id="models"></div>
         <h2>教材导航</h2>
         <ol class="lessons">
           <li><a href="../#learn/sc.4.1">4.1 对称操作和对称元素</a></li>
@@ -41,6 +45,7 @@
             <button id="inverse" type="button">应用总变换的逆</button><button id="reset" type="button">分子复位</button>
           </div>
           <label class="timeline">进度 <input id="progress" type="range" min="0" max="1000" value="0"><output id="percent">0%</output></label>
+          <form id="linear-angle-form" hidden><label>轴向角度 (°) <input id="linear-angle" type="number" value="45" min="-360" max="360" step="any" required></label><button type="submit">演示该角度</button></form>
           <label>速度 <select id="speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
         </div>
         <details class="view-options">
@@ -71,9 +76,10 @@
     </div>
     <section class="theory" aria-labelledby="group-heading">
       <div><h2 id="group-heading">群运算与表示</h2><p>先 A，后 B，合成矩阵为 B·A。操作阶数以矩阵回到 E 为准；平面构型中，不同操作可能有相同的原子置换。</p></div>
-      <div class="group-controls"><label>先 A <select id="operand-a"></select></label><label>后 B <select id="operand-b"></select></label><button type="button" id="compose">连续执行 A、B</button><output id="product"></output></div>
-      <details><summary>点群判别练习</summary>
-        <p>这条判断路径只覆盖本实验的五种理想构型。</p>
+      <p id="continuous-note" hidden>此处为连续点群，可绕分子轴选择任意角度。列表只列代表操作。</p>
+      <div class="group-controls" id="finite-products"><label>先 A <select id="operand-a"></select></label><label>后 B <select id="operand-b"></select></label><button type="button" id="compose">连续执行 A、B</button><output id="product"></output></div>
+      <details id="decision-panel"><summary>点群判别练习</summary>
+        <p>按模型的轴、镜面与反演中心逐项判断。判断路径覆盖本实验收录的有限点群。</p>
         <p id="decision-question"></p>
         <button type="button" id="decision-yes">是</button> <button type="button" id="decision-no">否</button>
         <button type="button" id="decision-reset">重置</button>

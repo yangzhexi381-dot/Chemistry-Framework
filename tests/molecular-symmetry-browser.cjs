@@ -83,6 +83,25 @@ async function main() {
     await capture(page,'06-classroom');
     await page.locator('#full').click();
 
+    await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.full-fallback'));
+    await page.locator('#molecule-query').fill('C60');
+    await page.waitForFunction(()=>document.querySelectorAll('#models button:not([hidden])').length===1);
+    assert.equal(await page.locator('#models button:visible').count(),1);
+    await page.locator('#models [data-id="fullerene"]').click();
+    await page.locator('#point').getByText('Iₕ',{exact:true}).waitFor();
+    assert.match(await page.locator('#metrics').innerText(),/有限群阶\s*120/);
+    await capture(page,'09-c60');
+    await page.locator('#molecule-query').fill('CO2');
+    await page.locator('#models [data-id="co2"]').click();
+    assert.ok(await page.locator('#category').isDisabled());
+    assert.ok(await page.locator('#finite-products').isHidden());
+    await page.locator('#linear-angle').fill('37.5');
+    await page.getByRole('button',{name:'演示该角度'}).click();
+    await page.waitForFunction(()=>document.querySelector('#progress').value==='1000');
+    assert.match(await page.locator('#metrics').innerText(),/37.5°/);
+    assert.match(await page.locator('#cycles').innerText(),/全部原子位置固定/);
+    await capture(page,'10-co2-continuous');
+
     const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:Boolean(proxy)});
     await phone.goto(base+'symmetry/?molecule=sf6');
     await phone.locator('#metrics').getByText('同元素双射').waitFor();

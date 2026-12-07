@@ -26,7 +26,7 @@
 
 ### 分子对称性实验室
 
-从[结构化学第四章](https://yangzhexi381-dot.github.io/Chemistry-Framework/#learn/sc.4.1)或「科学模型」打开[分子对称性实验室](https://yangzhexi381-dot.github.io/Chemistry-Framework/symmetry/)。首发提供五种理想构型、实算有限群、分步联合操作、原子置换及 C₂ᵥ / C₃ᵥ 表示。见[坐标、教材映射与验收](docs/models/MOLECULAR_SYMMETRY.md)。
+从[结构化学第四章](https://yangzhexi381-dot.github.io/Chemistry-Framework/#learn/sc.4.1)或「科学模型」打开[分子对称性实验室](https://yangzhexi381-dot.github.io/Chemistry-Framework/symmetry/)。当前提供 16 种理想构型、实算有限群及连续轴演示、分步联合操作、原子置换及 C₂ᵥ / C₃ᵥ 表示。见[坐标、教材映射与验收](docs/models/MOLECULAR_SYMMETRY.md)。
 
 ### CF Literature
 
