@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   const levels = { theory: '理论', approximation: '近似模型', empirical: '经验规律', concept: '概念' };
-  const modelRoutes = { 'model.h2plus': ['workbench', 'h2plus-calculation'], 'model.n2o4': ['workbench', 'n2o4-physical-model'], electrochem: ['workbench', 'electrochem'], 'model.daniell': ['workbench', 'daniell-cell'], 'model.structure.well': ['workbench', 'structure-studio'], 'model.structure.orbitals': ['workbench', 'structure-studio'], 'model.structure.terms': ['workbench', 'structure-studio'], 'model.structure.coupling': ['workbench', 'structure-studio'], 'model.structure.spectra': ['workbench', 'structure-studio'], 'model.structure.symmetry': ['workbench', 'structure-studio'], 'model.structure.huckel': ['workbench', 'structure-studio'] };
+  const modelRoutes = { 'model.h2plus': ['workbench', 'h2plus-calculation'], 'model.n2o4': ['workbench', 'n2o4-physical-model'], electrochem: ['workbench', 'electrochem'], 'model.lead-acid': ['workbench', 'lead-acid-workspace'], 'model.daniell': ['workbench', 'daniell-cell'], 'model.structure.well': ['workbench', 'structure-studio'], 'model.structure.orbitals': ['workbench', 'structure-studio'], 'model.structure.terms': ['workbench', 'structure-studio'], 'model.structure.coupling': ['workbench', 'structure-studio'], 'model.structure.spectra': ['workbench', 'structure-studio'], 'model.structure.symmetry': ['workbench', 'structure-studio'], 'model.structure.huckel': ['workbench', 'structure-studio'] };
   function strings(value) {
     if (typeof value === 'string' || typeof value === 'number') return [String(value)];
     if (Array.isArray(value)) return value.flatMap(strings);
@@ -213,7 +213,12 @@
     const book = catalog.books.find(item => item.id === chapter.bookId) || {};
     const intro = element('div', undefined, 'curriculum-chapter-intro'); intro.append(element('h3', chapterName(chapter)), element('p', chapter.summary)); host.append(intro);
     const section = chapter.sections.find(item => item.id === selectedSection) || chapter.sections[0];
-    if (section) host.append(renderSection(chapter, section, book));
+    if (section) {
+      host.append(renderSection(chapter, section, book));
+      if (global.location.hash === targetHash(section.id) || global.location.hash === '#learn') {
+        global.CFWorkspace?.record({ title: section.title, href: targetHash(section.id), kind: '课程' });
+      }
+    }
   }
   function render() {
     const focusedTitle = $('curriculum-current')?.querySelector('h2') === doc.activeElement;
@@ -251,8 +256,24 @@
     return response.json();
   }
   function localChapterPath(path) { return typeof path === 'string' && /^data\/curriculum\/[a-z0-9-]+\.json$/i.test(path); }
-  async function load() {
-    if (loading) return;
+  let loadTask;
+  function load() {
+    if (!loadTask) loadTask = loadChapters().finally(() => { loadTask = null; });
+    return loadTask;
+  }
+  async function searchIndex(query) {
+    if (!started || loadTask || failures.size) await load();
+    return {
+      results: search(records, query).slice(0, 6).map(({ section, book }) => ({
+        title: section.title,
+        href: targetHash(section.id),
+        kind: '课程',
+        context: book.title
+      })),
+      partial: failures.size > 0
+    };
+  }
+  async function loadChapters() {
     loading = true; started = true; selectRouteSection(); render();
     try {
       if (!catalog) {
@@ -333,6 +354,6 @@
   $('curriculum-clear').addEventListener('click', () => { clearQuery(); renderMain(); $('curriculum-search').focus(); });
   doc.querySelectorAll('.tab').forEach(node => { node.onclick = () => navigate(node.dataset.page); });
   global.addEventListener('hashchange', applyRoute);
-  global.CFCurriculum = Object.freeze({ navigate, targetHash });
+  global.CFCurriculum = Object.freeze({ navigate, targetHash, searchIndex });
   applyRoute();
 })(typeof window === 'undefined' ? globalThis : window);

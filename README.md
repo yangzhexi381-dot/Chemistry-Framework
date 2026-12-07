@@ -8,13 +8,19 @@
 
 在线演示：[Chemistry Framework](https://yangzhexi381-dot.github.io/Chemistry-Framework/)（GitHub Pages）。
 
-## 当前开发版：v0.5.0-dev
+## 当前版本：v0.6.0
+
+首页提供知识图谱、知识体系、科学模型、科学问题与证据和 CF Literature。全局检索直接打开知识节点、课程小节或已有模型；学科和第一性原理导航共享同一批知识节点。最近学习记录只保存在当前浏览器。另可直接返回 [FE 研究所](https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute)。
+
+[工作台架构与数据协议](docs/WORKSPACE_V06.md) · [工程验收记录](docs/QA_REPORT.md)
+
+### 现有模型
 
 在已部署的 v0.4.0 基线上修复 N₂O₄ 数值边界，并新增可计算的 H₂⁺ 最小 1s LCAO 模型：解析积分、Hc=εSc、核排斥、势能曲线和近似电子密度截面。独立空间求积复核矩阵元。详见 [H₂⁺ 模型说明](docs/models/H2PLUS_LCAO.md)。该计算模型已通过PR #3合入main，当前仍标记开发版。
 
 ### 结构化学基础
 
-在「探索化学」的知识层级选择「结构与成键」，打开[结构化学课程](https://yangzhexi381-dot.github.io/Chemistry-Framework/#structure)。目录位于「理论工具」，第 1–3 章提供交互模型与前置选读，第 4–6 章提供教材阅读与配套应用。「体系与模型」的「结构与光谱模型」直接打开交互工作台。模型和各节正文都可返回课程目录。
+在「知识图谱」左栏选择「结构化学」，打开[结构化学课程](https://yangzhexi381-dot.github.io/Chemistry-Framework/#structure)。目录位于「知识体系」，第 1–3 章提供交互模型与前置选读，第 4–6 章提供教材阅读与配套应用。「科学模型」中的「结构与光谱模型」直接打开交互工作台。模型和各节正文都可返回课程目录。
 
 参考周公度、段连运《结构化学基础》第 5 版，收录第 4–6 章的 21 个一级小节，并在第 1–3 章选编 6 个前置小节。课文、推导、适用条件和原创自测可检索。相应条目连接知识图谱和现有交互模型，正文由 CF 维护，Framework Engine 提供入口。
 

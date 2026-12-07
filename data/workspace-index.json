@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "principles": [
+    {"id":"composition","title":"对象与组成","nodes":["matter.water","matter.n2o4","element.oxygen"]},
+    {"id":"state","title":"状态与结构","nodes":["qm.spectrum","structure.atomic_orbitals","structure.vibrational_spectra"]},
+    {"id":"representation","title":"数学空间与表示","nodes":["qm.hamiltonian","qm.eigenproblem","structure.two_state_coupling"]},
+    {"id":"constraints","title":"约束与边界条件","nodes":["structure.infinite_well","stat.bath","qm.variational_energy_bound"]},
+    {"id":"symmetry","title":"对称性与守恒","nodes":["structure.c2v_symmetry","kinetics.ch11.6"]},
+    {"id":"interaction","title":"相互作用","nodes":["structure.two_state_coupling","model.h2plus.frozen_1s_lcao"]},
+    {"id":"energy","title":"能量与势","nodes":["qm.hamiltonian","thermo.f_def","thermo.delta_r_g_standard","battery.emf"]},
+    {"id":"ensembles","title":"统计与系综","nodes":["stat.canonical","stat.partition","stat.prob"]},
+    {"id":"dynamics","title":"时间演化与动力学","nodes":["kinetics.reaction_rate","kinetics.ch11.3","kinetics.ch11.7"]},
+    {"id":"equilibrium","title":"平衡与稳定性","nodes":["thermo.equilibrium_constant","kinetics.thermo_rate_distinction"]},
+    {"id":"transport","title":"输运与响应","nodes":["battery.electrolyte","battery.polarization"]},
+    {"id":"evidence","title":"测量与科学证据","nodes":["analysis.xrd_inverse_problem","analysis.xrd_phase_assignment","battery.measurement"]}
+  ],
+  "plannedDisciplines": ["无机化学", "有机化学", "高分子化学"],
+  "aliases": {
+    "qm.hamiltonian": ["Hamiltonian"],
+    "qm.eigenproblem": ["eigenvalue", "本征值"],
+    "thermo.equilibrium_constant": ["equilibrium constant"],
+    "battery.emf": ["EMF", "电动势"],
+    "kinetics.ch11.7": ["Arrhenius", "阿伦尼乌斯"],
+    "structure.c2v_symmetry": ["C2v", "群论", "选择定则"],
+    "structure.infinite_well": ["无限深势阱", "particle in a box"],
+    "model.h2plus.frozen_1s_lcao": ["H2+", "LCAO"]
+  },
+  "models": [
+    {"route":"model.structure.well","title":"一维无限深势阱","tags":"结构化学 量子化 能级","pinned":true},
+    {"route":"model.daniell","title":"丹尼尔电池","tags":"物理化学 电化学 Nernst 能斯特 可逆电动势","pinned":true},
+    {"route":"model.h2plus","title":"H₂⁺ LCAO 计算","tags":"H2+ 结构化学 分子轨道","pinned":true},
+    {"route":"model.n2o4","title":"N₂O₄ 理想气体模型","tags":"N2O4 物理化学 反应 热力学 动力学","pinned":true},
+    {"route":"model.lead-acid","title":"铅酸蓄电池","tags":"物理化学 电化学 化学计量 定性教学"},
+    {"route":"model.structure.orbitals","title":"氢原子轨道","tags":"结构化学 波函数"},
+    {"route":"model.structure.terms","title":"多电子态与光谱项","tags":"结构化学 角动量"},
+    {"route":"model.structure.coupling","title":"分子轨道耦合","tags":"结构化学 双能级"},
+    {"route":"model.structure.spectra","title":"振动与光谱","tags":"结构化学 势能面"},
+    {"route":"model.structure.symmetry","title":"分子对称性与选择定则","tags":"结构化学 群论 C2v"},
+    {"route":"model.structure.huckel","title":"Hückel π 电子模型","tags":"Huckel 结构化学 丁二烯"}
+  ]
+}
