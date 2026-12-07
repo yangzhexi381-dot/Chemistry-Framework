@@ -78,6 +78,28 @@ async function main() {
     assert.equal(await page.locator('#product').innerText(),'σᵥ1 · σᵥ1 = E');
     assert.deepEqual(errors,[]);
 
+    const lesson=await browser.newPage({viewport:{width:390,height:844},ignoreHTTPSErrors:Boolean(proxy)});
+    lesson.on('pageerror',e=>errors.push(e.message));
+    await lesson.goto(base+'#model.structure.symmetry');
+    const rotationLink=lesson.getByRole('link',{name:/绕 z 轴旋转 180°/});
+    await rotationLink.click();
+    await lesson.locator('#mapping').getByText('累计映射：H2 → H3').waitFor();
+    assert.equal(await lesson.locator('#operation option:checked').textContent(),'C₂(z)');
+    assert.equal(await lesson.locator('#basis').inputValue(),'sites');
+    assert.ok(await lesson.locator('#representation').evaluate(el=>el.open));
+    await lesson.getByRole('link',{name:'返回群论选律'}).click();
+    await lesson.waitForURL(base+'#model.structure.symmetry');
+    await lesson.getByRole('link',{name:/沿分子平面反映/}).click();
+    await lesson.locator('#mapping').getByText('累计映射：H2 → H2').waitFor();
+    assert.equal(await lesson.locator('#operation option:checked').textContent(),'σ(xz)');
+    await lesson.goBack();
+    await rotationLink.waitFor();
+    await lesson.locator('#irrepF').selectOption('B2');
+    assert.match(await lesson.locator('#selResult').innerText(),/禁戒/);
+    assert.ok(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await lesson.close();
+    assert.deepEqual(errors,[]);
+
     await page.locator('#full').click();
     await page.waitForFunction(()=>Boolean(document.fullscreenElement||document.querySelector('.full-fallback')));
     await capture(page,'06-classroom');
