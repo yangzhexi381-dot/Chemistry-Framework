@@ -11,6 +11,7 @@ test('ideal molecules have independent symmetry counts, group closure, and bijec
   const elements={water:[1,2,false],ammonia:[1,3,false],methane:[7,6,false],sf6:[13,9,true],borane:[31,15,true]};
   const formulas={water:{O:1,H:2},ammonia:{N:1,H:3},methane:{C:1,H:4},sf6:{S:1,F:6},borane:{B:12,H:12}};
   for (const [id,model] of Object.entries(molecules)) {
+    if (!Object.hasOwn(expected,id)) continue;
     const group=generateGroup(model);
     assert.equal(group.length,expected[id][0]);
     assert.deepEqual(Object.values(symmetryElements(group)),elements[id]);
@@ -78,4 +79,41 @@ test('C2v and C3v class characters reduce Cartesian and displacement bases corre
    assert.ok(Math.abs(matrix.reduce((sum,row,i)=>sum+row[i],0)-character(m,op.matrix,basis))<1e-8);
   }
  }
+});
+
+test('the added finite geometries have the expected groups, formulas and bond permutations',async()=>{
+ const {molecules,generateGroup,permutation,decisionPath,equal,multiply,determinant}=await import('../src/models/molecular-symmetry.mjs');
+ const expectations={ch2cl2:[4,{C:1,H:2,Cl:2}],bf3:[12,{B:1,F:3}],nickel:[16,{Ni:1,C:4,N:4}],
+  xef4:[16,{Xe:1,F:4}],benzene:[24,{C:6,H:6}],staggered:[12,{C:2,H:6}],eclipsed:[12,{C:2,H:6}],
+  trans:[4,{C:2,H:2,Cl:2}],fullerene:[120,{C:60}]};
+ const edge=(a,b)=>[Math.min(a,b),Math.max(a,b)].join(',');
+ for(const [id,[size,formula]] of Object.entries(expectations)){
+   const m=molecules[id],g=generateGroup(m),count={};
+   for(const a of m.atoms)count[a.element]=(count[a.element]||0)+1;
+   assert.deepEqual(count,formula,id);
+   assert.equal(g.length,size,id);
+   assert.equal(g.filter(op=>determinant(op.matrix)>0).length,size/2,id);
+   assert.equal(decisionPath(g).point,m.point,id);
+   const edges=new Set(m.bonds.map(([a,b])=>edge(a,b)));
+   for(const op of g){
+     const p=permutation(m.atoms,op.matrix);
+     assert.equal(new Set(p).size,m.atoms.length,id);
+     assert.ok(m.bonds.every(([a,b])=>edges.has(edge(p[a],p[b]))),id);
+     for(const generator of m.generators)assert.ok(g.some(b=>equal(b.matrix,multiply(generator.matrix,op.matrix))),id);
+   }
+ }
+ const m=molecules.fullerene;
+ assert.equal(m.bonds.length,90);
+ assert.ok(m.atoms.every((_,i)=>m.bonds.filter(b=>b.includes(i)).length===3));
+});
+
+test('arbitrary rotations fix linear models and continuous groups cannot be enumerated',async()=>{
+ const {molecules,generateGroup,permutation,rotation,inversion}=await import('../src/models/molecular-symmetry.mjs');
+ for(const m of [molecules.hcl,molecules.co2]){
+    assert.throws(()=>generateGroup(m),RangeError);
+    assert.deepEqual(permutation(m.atoms,rotation([0,0,1],Math.sqrt(2))),m.atoms.map((_,i)=>i));
+    for(const op of m.ops)assert.ok(permutation(m.atoms,op.matrix));
+ }
+ assert.equal(permutation(molecules.hcl.atoms,inversion),null);
+ assert.deepEqual(permutation(molecules.co2.atoms,inversion),[0,2,1]);
 });

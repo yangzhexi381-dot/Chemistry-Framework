@@ -16,3 +16,9 @@ main{max-width:97rem;padding:1rem;margin:auto}.title{display:flex;justify-conten
 @media(max-height:480px) and (orientation:landscape){#scene{height:16rem}.classroom:fullscreen #scene{min-height:11rem}}
 .classroom.full-fallback{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;overflow:auto}
 .classroom.full-fallback #scene{flex:1;min-height:40vh}
+.molecule-search{display:block;font-size:.78rem;color:var(--muted)}
+#molecule-query{width:100%;font:inherit;font-size:.82rem;padding:.42rem;border:1px solid var(--line);background:var(--surface)}
+.catalog #models{max-height:19rem;overflow:auto;scrollbar-width:thin}
+#linear-angle-form{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+#linear-angle{width:5.4rem;padding:.38rem;border:1px solid var(--line);background:var(--surface)}
+#continuous-note{margin-block:.55rem;color:var(--muted)}
