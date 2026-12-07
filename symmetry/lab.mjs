@@ -67,8 +67,8 @@ function refresh() {
   $('stage-label').textContent=ends?'已到终态':op.type==='C'?'旋转 '+degrees+'°':
     ['I','S'].includes(op.type)&&progress<.5?'第一步 · 旋转 '+degrees+'°':
     op.type==='E'?'主操作':'原态与数学终点对照';
-  const metrics=[['当前旋转角',degrees+'°'],['终点 det',format(determinant(final))],
-    ['正交残差',residual(multiply(transpose(final),final),identity).toExponential(1)],['所选操作阶',String(order(op.matrix))],
+  const metrics=[['当前旋转角',degrees+'°'],['当前 det',format(determinant(actual))],
+    ['正交残差',residual(multiply(transpose(actual),actual),identity).toExponential(1)],['终点 det',format(determinant(final))],['所选操作阶',String(order(op.matrix))],
     ['终点复原',perm?'同元素双射':'匹配失败'],['有限群阶',String(group.length)],['正常转轴 / 镜面',geometry.axes+' / '+geometry.planes],['反演中心',geometry.center?'有':'无']];
   $('metrics').replaceChildren(...metrics.map(([key,value])=>{
     const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
@@ -76,7 +76,8 @@ function refresh() {
   }));
   $('matrix').textContent=matrixText(rows(actual));
   $('total').textContent=matrixText(rows(final));
-  $('coords').textContent=label(atom)+' '+position(apply(start,model.atoms[atom].position))+' → '+position(apply(final,model.atoms[atom].position));
+  const tracked=model.atoms[atom].position;
+  $('coords').textContent=label(atom)+'：当前 '+position(apply(actual,tracked))+'；终点 '+position(apply(final,tracked));
   $('mapping').textContent='累计映射：'+label(atom)+' → '+(perm?label(perm[atom]):'无');
   $('cycles').textContent=perm?'循环置换：'+cycles(perm):'';
   $('committed').textContent='已应用总变换：'+find(start).label;
