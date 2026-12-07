@@ -24,6 +24,10 @@
 
 参考周公度、段连运《结构化学基础》第 5 版，收录第 4–6 章的 21 个一级小节，并在第 1–3 章选编 6 个前置小节。课文、推导、适用条件和原创自测可检索。相应条目连接知识图谱和现有交互模型，正文由 CF 维护，Framework Engine 提供入口。
 
+### 分子对称性实验室
+
+从[结构化学第四章](https://yangzhexi381-dot.github.io/Chemistry-Framework/#learn/sc.4.1)或「科学模型」打开[分子对称性实验室](https://yangzhexi381-dot.github.io/Chemistry-Framework/symmetry/)。首发提供五种理想构型、实算有限群、分步联合操作、原子置换及 C₂ᵥ / C₃ᵥ 表示。见[坐标、教材映射与验收](docs/models/MOLECULAR_SYMMETRY.md)。
+
 ### CF Literature
 
 从首页顶部进入 **CF Literature**。工作台可在浏览器中导入和阅读本地 PDF、搜索全文、添加批注和笔记，并把论文页码关联至现有知识节点。文献数据存于 IndexedDB，初次在 HTTPS 或 localhost 打开并完成离线资源缓存后，可断网再次打开工作台。也可在下载仓库后直接启动本机 HTTP 服务，全程离线使用。请定期下载完整 `.cflib` 备份，浏览器清除站点数据会移除本地文献。工作台及本地备份均不会发送 PDF 或笔记。

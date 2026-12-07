@@ -40,6 +40,7 @@ jobs:
             done
           fi
           node tests/curriculum-browser.cjs
+          node tests/molecular-symmetry-browser.cjs
       - name: CF Literature acceptance on the PR checkout
         if: github.event_name == 'pull_request'
         run: |

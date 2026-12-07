@@ -34,6 +34,7 @@
     };
   }
   function targetHash(target) {
+    if (target === 'lab.symmetry') return 'symmetry/';
     if (target === 'learn' || target === 'structure' || Object.hasOwn(modelRoutes, target)) return '#' + target;
     if (/^concept\/[a-z0-9._-]+$/i.test(target)) return '#' + target;
     if (/^(sc|pc)\.[a-z0-9]+\.[a-z0-9.]+$/i.test(target)) return '#learn/' + encodeURIComponent(target);
@@ -145,6 +146,13 @@
     heading.append(element('div', book.title + ' / ' + chapterName(chapter), 'curriculum-breadcrumb'), element('span', levels[section.level] || section.level, 'curriculum-level'));
     const title = element('h2', section.title); title.tabIndex = -1;
     heading.append(title, element('p', section.overview, 'curriculum-overview'), link('本节固定链接 ↗', targetHash(section.id), 'curriculum-permalink')); article.append(heading);
+    if (section.id.startsWith('sc.4.')) {
+      const presets = { 'sc.4.1': 'water', 'sc.4.2': 'sf6', 'sc.4.3': 'borane', 'sc.4.6': 'ammonia' };
+      const path = presets[section.id] ? 'symmetry/?molecule=' + presets[section.id] : 'symmetry/';
+      const note = element('p', undefined, 'curriculum-permalink');
+      note.append(link('打开分子对称性实验室 ↗', path));
+      article.append(note);
+    }
     const topics = block('知识点与解释');
     for (const topic of section.subtopics || []) {
       const item = element('div', undefined, 'curriculum-topic'); item.append(element('h4', topic.title), element('p', topic.explanation)); topics.append(item);
@@ -341,6 +349,7 @@
   function navigate(target) {
     const hash = targetHash(target) || (Array.from(doc.querySelectorAll('.tab')).some(node => node.dataset.page === target) ? '#' + target : null);
     if (!hash) return;
+    if (!hash.startsWith('#')) { global.location.assign(hash); return; }
     if (global.location.hash === hash) applyRoute(); else global.location.hash = hash;
   }
   $('curriculum-book').addEventListener('change', event => {
