@@ -1,10 +1,37 @@
 /* Optional browser acceptance; requires local HTTP server and Playwright. */
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CF_CHROMIUM||chromium.executablePath(),headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.CF_CHROMIUM||chromium.executablePath(),headless:true,args:['--no-sandbox'],proxy:process.env.CF_BROWSER_PROXY?{server:process.env.CF_BROWSER_PROXY}:undefined});
  try{
-  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({ignoreHTTPSErrors:Boolean(process.env.CF_BROWSER_PROXY)}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const base=process.env.CF_TEST_URL||'http://127.0.0.1:8765/';
+  await page.goto(base);
+  const workspace = page.locator('#workspace-query');
+  const workspaceResults = page.locator('#workspace-results');
+  await workspace.fill('Hamiltonian');
+  await workspaceResults.getByRole('link', { name: '哈密顿算符', exact: true }).click();
+  await page.waitForURL(base+'#concept/qm.hamiltonian');
+  await page.locator('#detail h3').filter({ hasText: '哈密顿算符' }).waitFor();
+  await page.locator('#workspace-principles > summary').click();
+  await page.locator('#workspace-principles').getByText('数学空间与表示', { exact: true }).click();
+  await page.locator('#workspace-principles').getByRole('link', { name: '哈密顿算符', exact: true }).waitFor();
+  await workspace.fill('Arrhenius');
+  await workspaceResults.locator('a[href^="#learn/"]').first().waitFor();
+  await workspace.fill('丹尼尔');
+  await workspaceResults.getByRole('link', { name: '丹尼尔电池', exact: true }).click();
+  await page.waitForURL(base+'#model.daniell');
+  await page.goBack();
+  await page.waitForURL(base+'#concept/qm.hamiltonian');
+  await page.reload();
+  await page.locator('#workspace-recent').getByRole('link', { name: '哈密顿算符', exact: true }).waitFor();
+  await workspace.fill('no-such-concept-cf');
+  await workspaceResults.getByText('未找到匹配项。可尝试概念、课程或模型名称。').waitFor();
+  await page.keyboard.press('Escape');
+  assert.ok(await workspaceResults.isHidden());
+  // Reset the graph camera before exercising the independent legacy route sequence.
+  await page.goto(base);
+  await page.reload();
+
   await page.goto(base+'#learn/pc.11.1');
   await page.waitForFunction(()=>document.querySelector('#curriculum-current h2'));
   assert.match(await page.locator('#curriculum-current h2').innerText(),/化学动力学的任务和目的/);
@@ -263,7 +290,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.equal(await page.locator('#graph .network-relation').count(),54);
   }
   // A real mobile-sized browser starts with a legible topic, not tiny 67-node labels.
-  const mobilePage=await browser.newPage({viewport:{width:390,height:840},isMobile:true,hasTouch:true});
+  const mobilePage=await browser.newPage({ignoreHTTPSErrors:Boolean(process.env.CF_BROWSER_PROXY),viewport:{width:390,height:840},isMobile:true,hasTouch:true});
   try{
    await mobilePage.goto(base+'#explore');
    await mobilePage.waitForFunction(()=>document.querySelectorAll('#network-svg .network-node').length===67);

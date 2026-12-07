@@ -79,12 +79,12 @@ test('invalid physical inputs and stiffness budget are explicitly rejected',()=>
   assert.throws(()=>m.simulate({...defaults,kappa:1e5,durationSec:1e5}),/stiff/);
 });
 
-test('HTML loads physical model and GUI modules with current development version',()=>{
+test('HTML loads physical model and GUI modules with current application version',()=>{
   const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   assert.match(html,/src\/models\/n2o4-ideal-gas\.js/);
   assert.match(html,/src\/physical-workbench\.js/);
   assert.match(html,/assets\/css\/physical-model\.css/);
-  assert.match(html,/v0\.5\.0-dev/);
+  assert.match(html,/name="application-version" content="0\.6\.0"/);
 });
 
 

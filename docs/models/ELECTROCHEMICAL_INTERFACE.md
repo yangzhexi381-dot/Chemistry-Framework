@@ -17,3 +17,5 @@ Sources: IUPAC Gold Book equilibrium thermodynamics and NIST CODATA constants. N
 The theory outline links the reversible EMF and electrolyte activity concepts to this workbench. The original CF summaries for chapters 8–10 live in the shared textbook reader under `#learn/pc.8.*` through `#learn/pc.10.*`. The workbench entry is `#model.daniell`.
 
 The Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) adapter uses n=2 and Q=a(Zn²⁺)/a(Cu²⁺). It retains the Framework Engine example's nominal E°=1.100 V and its input bounds of 273.15–373.15 K and 0.01–10 for each dimensionless ion activity. It treats the solids as pure and keeps E° fixed as a teaching approximation. Temperature changes only the Nernst correction. The model gives reversible electromotive force in volts and dimensionless Q. Polarization, ohmic losses and liquid-junction potentials are outside its scope. At 298.15 K the rounded benchmarks for Q=1, 10 and 0.1 are 1.1000, 1.0704 and 1.1296 V, respectively.
+
+在 v0.6.0 工作台中，「常用模型」及全局检索可进入同一丹尼尔电池模型。数值实现、输入范围与基准算例沿用本页。铅酸蓄电池的独立书签为 `#model.lead-acid`，打开既有定性教学区。

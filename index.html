@@ -1,8 +1,39 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Framework · 浏览器版</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-quantum-journey"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"></head>
-<body><header class="top"><a class="brand" href="#explore"><span class="mark">C·F</span><span><b>Chemistry Framework</b><small>化学世界模型 · 浏览器版</small></span></a><a class="literature-entry" href="literature/read.html">CF Literature</a><div class="version">MVP <i></i> v0.5.0-dev</div></header>
-<main><section class="hero"><div><div class="eyebrow">CHEMISTRY FIRST · KNOWLEDGE IN MOTION</div><h1>让化学问题成为<br><em>知识网络的入口。</em></h1><p>从物质、反应与测量出发，沿证据和理论逐层展开。未知保留为未知，猜想可以被检验。</p></div><div class="hero-orbit"><span>结构</span><span>反应</span><span>证据</span><div>化学<br>问题</div></div></section>
-<nav class="tabs" aria-label="主要页面"><button class="tab active" data-page="explore">01　探索化学</button><button class="tab" data-page="inquire">02　验证我的直觉</button><button class="tab" data-page="theory">03　理论工具</button><button class="tab" data-page="workbench">04　体系与模型</button></nav>
-<section id="explore" class="page active"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>化学知识网络</h2><p>按学科进入知识网络，放大查看概念、关联与理论推导。</p></div><div class="scope-chip"><span class="dot"></span><span id="node-count">加载知识中</span></div></div><div class="domain-nav" id="domains"></div><div class="map-layout unified-map-layout"><div class="map-card"><div class="map-toolbar"><span><b>知识关系图</b><small>节点 · 关系 · 适用范围</small></span><div class="legend"><span><i class="chem"></i>化学</span><span><i class="theory"></i>理论</span></div></div><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅全部关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-version" content="0.6.0"><title>Chemistry Framework · 化学知识工作台</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-quantum-journey"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"><link rel="stylesheet" href="assets/css/workspace.css?v=cf060"></head>
+<body>
+<header class="top">
+  <a class="brand" href="#explore"><span class="mark" aria-hidden="true">CF</span><span><b>Chemistry Framework</b><small>化学知识工作台</small></span></a>
+  <a class="fe-return" href="https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute">返回 FE 研究所</a>
+</header>
+<main>
+  <h1 class="workspace-sr-only">化学知识工作台</h1>
+  <nav class="tabs" aria-label="主要页面">
+    <button class="tab active" data-page="explore" aria-current="page">知识图谱</button>
+    <button class="tab" data-page="theory">知识体系</button>
+    <button class="tab" data-page="workbench">科学模型</button>
+    <button class="tab" data-page="inquire">科学问题与证据</button>
+    <a class="literature-entry" href="literature/read.html">CF Literature</a>
+  </nav>
+  <div class="workspace-search">
+    <form id="workspace-search-form" role="search" aria-label="全局检索">
+      <label for="workspace-query">全局检索</label>
+      <input id="workspace-query" type="search" placeholder="例如：哈密顿算符、Arrhenius、丹尼尔电池" autocomplete="off" aria-controls="workspace-results">
+      <button type="submit">检索</button>
+    </form>
+    <section id="workspace-results" aria-label="检索结果" hidden>
+      <div class="workspace-search-heading"><p id="workspace-search-status" role="status"></p><button id="workspace-dismiss" type="button">关闭</button></div>
+      <div id="workspace-matches"></div>
+    </section>
+  </div>
+  <section id="explore" class="page active">
+    <div class="section-head workspace-section"><h2>化学知识图谱</h2><span id="node-count" class="workspace-count">正在加载</span></div>
+    <div class="workspace-atlas">
+      <aside class="workspace-sidebar" aria-label="知识导航">
+        <details class="workspace-disclosure" open><summary>按学科</summary><div class="domain-nav" id="domains"></div><p id="workspace-planned" hidden></p></details>
+        <details class="workspace-disclosure" id="workspace-principles"><summary>按第一性原理</summary><div id="workspace-principle-links"></div></details>
+        <details class="workspace-disclosure" data-compact open><summary>常用模型</summary><div id="workspace-shortcuts"></div></details>
+        <details class="workspace-disclosure" data-compact open><summary>最近学习</summary><div id="workspace-recent"><p>打开知识节点或课程后显示在这里。</p></div></details>
+      </aside>
+<div class="map-layout unified-map-layout"><div class="map-card"><div class="graph-wrap" id="graph"></div></div><aside class="detail-card" id="detail"><div class="empty"><div class="empty-icon">⌖</div><b>选择一个知识节点</b><p>查看化学含义、解释层级、前提条件与关联关系。</p></div></aside></div></div><div class="knowledge-bridge" data-knowledge-module="explore"></div><details class="atlas-all-relations"><summary><span>全部关系与前提</span><small>展开查阅全部关系、假设及适用边界</small></summary><div class="relation-section"><div class="section-head compact"><div><div class="eyebrow">TRACEABLE LOGIC</div><h2>关系与前提</h2></div><span class="muted">多前提 → 结论</span></div><div id="relations" class="relation-grid"></div></div></details></section>
 <section id="inquire" class="page">
 <div class="section-head"><div><h2>验证我的直觉</h2><p>从原问题找出关键词，沿知识网络核对条件，再查找能支持或反驳推断的文献。</p></div></div>
 <div class="inquiry-layout">
@@ -71,7 +102,7 @@
   <div class="model-foot"><p>E = E° − (RT/2F) ln Q，Q = a(Zn²⁺) / a(Cu²⁺)。活度为无量纲输入。教学近似固定 E° = 1.100 V，温度只影响 RT/2F 项。模型忽略极化、内阻和液接电势。</p></div>
   <p class="model-cross-entry"><a href="#concept/battery.emf">可逆电池电动势 →</a> · <a href="#concept/battery.activity">活度与非理想电解质 →</a></p>
 </section>
-<h3>铅酸蓄电池</h3>
+<h3 id="lead-acid-workspace">铅酸蓄电池</h3>
 <p class="model-cross-entry"><a href="#concept/battery.polarization">由极化与动力学解释电池端电压 →</a></p><div class="battery-intro"><b>系统边界</b><span>负极 Pb / PbSO₄</span><span>H₂SO₄ 水溶液与隔板</span><span>正极 PbO₂ / PbSO₄</span><p>示意为铅酸蓄电池单体。器件结构与实际工况会更复杂；本页用于串联基本原理，不是性能预测软件。</p></div>
 <div class="battery-controls"><b>切换工作状态</b><button class="mode-btn active" data-mode="discharge">放电</button><button class="mode-btn" data-mode="charge">充电</button><button class="mode-btn" data-mode="loaded">带载与极化</button></div>
 <div class="battery-diagram" id="battery-diagram"><div class="external-circuit"><span id="electron-flow">电子：负极 Pb → 外电路 → 正极 PbO₂</span><span id="energy-flow">化学能 → 电能 → 外部负载</span></div><div class="battery-halves"><div class="electrode negative"><small>负极</small><b id="negative-reaction">Pb + SO₄²⁻ → PbSO₄ + 2e⁻</b><span>氧化 · 电子进入外电路</span></div><div class="electrolyte"><b>电解液</b><span>H₂SO₄(aq)</span><small>离子传导 · 活度随状态改变</small><div class="ion-row">H⁺　HSO₄⁻　SO₄²⁻</div></div><div class="electrode positive"><small>正极</small><b id="positive-reaction">PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O</b><span>还原 · 电子由外电路到达</span></div></div><div class="overall-reaction" id="overall-reaction">总反应：Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</div><p id="mode-note">放电时，氧化还原反应推动电子经外电路由负极流向正极；电解液内由离子承担电荷传递。</p></div>
@@ -105,8 +136,9 @@
 <script src="src/intuition-literature.js?v=1"></script>
 <script src="src/intuition-workbench.js?v=1"></script>
 <script src="src/theory-outline.js?v=20261205-quantum-journey"></script>
-<script src="src/curriculum.js?v=20261205-disciplines"></script>
-<script src="src/app.js?v=20261205-disciplines"></script>
+<script src="src/curriculum.js?v=cf060"></script>
+<script src="src/workspace.js?v=cf060"></script>
+<script src="src/app.js?v=cf060"></script>
 <script src="src/workbench.js"></script>
 <script src="src/physical-workbench.js"></script>
 <script src="src/h2plus-workbench.js"></script>
