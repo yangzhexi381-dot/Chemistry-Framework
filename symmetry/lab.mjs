@@ -2,7 +2,7 @@ import {
   apply,bases,character,characterTable,decisionPath,describe,determinant,equal,frame,generateGroup,identity,
   molecules,multiply,order,rotation,permutation,representationMatrix,residual,symmetryElements,transpose
 } from '../src/models/molecular-symmetry.mjs?v=phase-b';
-import {createView} from './view.mjs?v=phase-b';
+import {createView} from './view.mjs?v=070';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -289,3 +289,18 @@ $('decision-yes').addEventListener('click',()=>decide(true));
 $('decision-no').addEventListener('click',()=>decide(false));
 $('decision-reset').addEventListener('click',resetDecision);
 setModel(params.get('molecule'),params.get('op'));
+
+window.pauseLab=()=>{
+  setPlaying(false);
+  $('auto').checked=false;
+  cancelAnimationFrame(request);
+  request=last=0;
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)window.pauseLab()});
+if(params.get('embedded')==='1'){
+  document.body.classList.add('embedded');
+  window.labQuality=low=>{
+    document.body.classList.toggle('economy',low);
+    window.dispatchEvent(new Event('labquality'));
+  };
+}

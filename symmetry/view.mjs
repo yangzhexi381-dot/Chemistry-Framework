@@ -18,13 +18,15 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
   const pointers=new Map();
   let origin;
   const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  new ResizeObserver(()=>{
+  function resize(){
     const size=canvas.getBoundingClientRect();
     w=size.width; h=size.height;
-    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const dpr=Math.min(document.body.classList.contains("economy")?1:2,window.devicePixelRatio||1);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);redraw();
-  }).observe(canvas);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener("labquality",resize);
   function point(e){const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
   canvas.addEventListener('pointerdown',event=>{
     const p=point(event);

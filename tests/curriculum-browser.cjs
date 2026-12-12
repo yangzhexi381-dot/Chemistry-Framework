@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  try{
   const page=await browser.newPage({ignoreHTTPSErrors:Boolean(process.env.CF_BROWSER_PROXY)}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const base=process.env.CF_TEST_URL||'http://127.0.0.1:8765/';
-  await page.goto(base);
+  await page.goto(base+'#explore');
   const workspace = page.locator('#workspace-query');
   const workspaceResults = page.locator('#workspace-results');
   await workspace.fill('Hamiltonian');

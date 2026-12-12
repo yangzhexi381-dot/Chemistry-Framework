@@ -1,3 +1,12 @@
+# v0.7.0 · Chemical Universe
+
+基线 938ea6a559f5338db42f834a74d1ab1d88d3f3f1。开发前正式站 index.html 与 checkout 的 SHA-256 相同，版本 0.6.0。FE 正式入口链接指向 CF 根路径。
+
+- Node 98/98。检查 src、科学模型、实验室、Literature 与新增测试语法。知识库 67 节点、54 条关系，课程和求解器原文件无改动。
+- 本地 Chromium 运行 curriculum-browser、molecular-symmetry-browser、literature-browser、universe-browser 通过。覆盖旧路由、群操作与触屏捏合、PDF 与本地数据备份恢复、离线重载。浏览器 harness 总览宽度 390 / 768 / 1280 CSS px 通过。
+- 新用例禁用 WebGL，1280×860、390×844、844×390 检查五尺度入口、旧工作台、教材与节点往返、低画质、H₂⁺ 读数与无效输入恢复、气相分压与暂停回放、刷新、溢出、资源响应和页面异常。修复测试揭示的概念路由前缀遗漏后复测通过。
+- 限制：手机为触屏仿真，未测试实体设备。未逐像素校准密度场，未对科学模型进行新实验验证。外部翻译服务及 FE 内部渲染未纳入本地自动测试。线上结论以该提交对应的 Pages 与 Browser acceptance 工作流为准。
+
 # 群论选律与三维实验
 
 基线 `54157aa`（PR #40）。97 项 Node 测试、脚本语法及差异检查通过。

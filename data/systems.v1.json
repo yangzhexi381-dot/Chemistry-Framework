@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "realms": [
+    {"name":"量子世界","title":"Quantum Realm","focus":"电子态 · 能级 · 概率密度","links":{"无限深势阱":"model.structure.well","类氢轨道":"model.structure.orbitals","双态耦合":"model.structure.coupling"}},
+    {"name":"分子世界","title":"Molecular Realm","focus":"几何构型 · 对称操作 · 化学键","links":{"16 种构型":"lab.symmetry","光谱与跃迁":"model.structure.spectra"}},
+    {"name":"凝聚态世界","title":"Condensed Matter","focus":"规划中 · 晶胞、晶面、缺陷与能带计算尚未实现","links":{"已有知识 · 物相判定":"concept/analysis.xrd_phase_assignment"}},
+    {"name":"界面世界","title":"Interfaces","focus":"电极与电解质 · 电势与极化 · 无界面微观模拟","links":{"丹尼尔电池":"model.daniell","电极电势":"pc.9.6","极化作用":"pc.10.2"}},
+    {"name":"宏观体系","title":"Macroscopic Systems","focus":"封闭体系 · 平衡 · 反应时间","links":{"丹尼尔电池":"model.daniell","铅酸电池":"model.lead-acid","正则分布":"concept/stat.canonical"}}
+  ],
+  "systems": [
+    {
+      "id":"water","name":"水分子","composition":"H₂O","scales":[1],"view":"symmetry",
+      "boundary":"孤立分子理想构型，固定键长和键角，长度为相对单位。",
+      "state":"原子坐标、当前总变换","controls":"群元素、表示基、操作进度",
+      "constraints":"刚性构型；进度仅为教学动画时间。","interaction":"以几何对称性描述等价位置，无分子力场。",
+      "law":"正交变换与群乘法","observables":"原子置换、重合残差、表示矩阵与特征标",
+      "concepts":{"水":"matter.water","C₂ᵥ 点群":"structure.c2v_symmetry"},
+      "lessons":{"对称元素":"sc.4.1","点群":"sc.4.3","群的表示":"sc.4.6"},
+      "models":{"完整实验室":"lab.symmetry","群论选律":"model.structure.symmetry"},
+      "source":"MOLECULAR_SYMMETRY","limit":"不计算电子密度、振动频率或实测光谱。",
+      "status":"数学模型 · 操作示意","verification":"群闭合与置换回归"
+    },
+    {
+      "id":"h2plus","name":"氢分子离子","composition":"H₂⁺","scales":[0,1],"view":"density",
+      "boundary":"两个固定质子与一个电子，原子单位制。",
+      "state":"σg 或 σu，能量 Eh","controls":"核间距 R / a₀、电子态",
+      "constraints":"非相对论，固定指数氢原子 1s 最小基组。","interaction":"电子与两核的库仑吸引及核间排斥。",
+      "law":"广义本征值问题与变分原理","observables":"总能量、重叠积分、概率密度 / a₀⁻³",
+      "concepts":{"哈密顿算符":"qm.hamiltonian","变分原理":"qm.variational_principle","轨道组合":"model.h2plus.frozen_1s_lcao","H₂⁺":"matter.h2plus"},
+      "lessons":{"LCAO 与共价键":"sc.3.2"},"models":{"势能工作台":"model.h2plus"},
+      "source":"H2PLUS_LCAO","limit":"静态截面，无电子轨迹。基组不能准确描述合核极限。",
+      "status":"近似计算 · 固定核","verification":"解析积分与能量基准回归"
+    },
+    {
+      "id":"gas","name":"气相反应舱","composition":"N₂O₄ ⇌ 2NO₂","scales":[4],"view":"chamber",
+      "boundary":"封闭刚性容器，与热浴交换热量，不交换物质。",
+      "state":"温度 K、体积 L、物质的量 mmol","controls":"初始组成、T、V、K°、κ 与时长",
+      "constraints":"每次演化恒温恒容。K° 需自行指定，κ 是现象学输入。","interaction":"理想气体，忽略分子间非理想作用。",
+      "law":"可逆速率方程、物料守恒与 Q = K° 平衡条件","observables":"分压、反应进度、Q、反应 Gibbs 能与平衡组成",
+      "concepts":{"N₂O₄":"matter.n2o4","NO₂":"matter.no2","平衡常数":"thermo.equilibrium_constant","热力学与速率":"kinetics.thermo_rate_distinction","热浴与统计":"stat.bath"},
+      "lessons":{"反应速率":"pc.11.2","速率方程":"pc.11.3"},"models":{"积分工作台":"model.n2o4"},
+      "source":"N2O4_IDEAL_GAS","limit":"非分子动力学。不能外推到敞开、孤立或非理想体系。",
+      "status":"近似计算 · 组成示意","verification":"守恒与解析平衡回归"
+    }
+  ]
+}

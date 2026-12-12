@@ -69,3 +69,8 @@ C₆₀ 通过有向边截角构造，验证 60 个顶点、90 条连接和所�
 教材 §4.1.4 与 §4.1.5 的反轴、映轴约定同样用于晶体对称性讨论。可转到[晶体结构章节](https://yangzhexi381-dot.github.io/Chemistry-Framework/#learn/sc.6.1)继续区分点操作与晶格平移。分子实验室当前验证共同固定点上的变换。
 
 补充对照：印度国立开放大学 IGNOU《Molecular Symmetry and Point Groups》，Unit 11，表 11.2（分子和构象分类）。
+
+
+## Chemical Universe 观察入口
+
+访问 `#system/water`。视图单位、显示方式与采样限制见[观察器说明](../CHEMICAL_UNIVERSE.md)。本次未修改科学模型。

@@ -91,3 +91,8 @@ The equilibrium evaluator now computes both species with independent stable expr
 Regression tests additionally check the sign of dA/dt=ΔᵣG·dξ/dt and monotonic Helmholtz free energy in both reaction directions. Failed UI calculations clear stale readouts and curves.
 
 Finite raw inputs alone do not guarantee finite intermediate arithmetic. Sample evaluation additionally rejects non-finite pressures, activities and rates, and invalid quotient/logarithm outputs away from genuine zero-amount boundaries. Q or ΔᵣG infinities are permitted only at physical ideal-mixture boundaries; unsupported overflow raises an explicit error.
+
+
+## Chemical Universe 观察入口
+
+访问 `#system/gas`。视图单位、显示方式与采样限制见[观察器说明](../CHEMICAL_UNIVERSE.md)。本次未修改科学模型。
