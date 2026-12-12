@@ -41,6 +41,8 @@ const base=process.env.CF_TEST_URL||'http://127.0.0.1:8765/';
     }
     await p.tap('#chain-controls [data-n="2"]');
     await p.tap('#chain-controls .matrix-panel summary');
+    await p.waitForSelector('#chain-controls .matrix-panel[open] tbody tr:nth-child(2)');
+    assert.deepEqual(await p.locator('#chain-controls td.hop').allTextContents(),['-1','-1']);
     assert.equal(await p.locator('#chain-controls td.hop').count(),2);
     await p.goto(base+'#system/h2plus');
     await p.waitForSelector('#inspector .volume canvas[data-samples="6002"]');
