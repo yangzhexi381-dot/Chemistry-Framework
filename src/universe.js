@@ -133,11 +133,21 @@
     const host=document.createElement('div');
     byId('instruments').append(host);
     if(s.view==='symmetry'){
-      host.innerHTML='<iframe title="水分子对称性实验室" allowfullscreen src="symmetry/?molecule=water&embedded=1"></iframe>';
+      host.innerHTML='<iframe hidden title="水分子对称性实验室" allowfullscreen></iframe><p role="status">正在加载分子构型与对称操作…</p>';
       const frame=host.firstChild;
       function pause(){frame.contentWindow.pauseLab?.()}
       function quality(value){frame.contentWindow.labQuality?.(value)}
-      frame.onload=()=>{quality(low);if(host.hidden)pause()};
+      frame.onload=()=>{
+        if(!frame.contentWindow.labQuality){
+          host.lastChild.textContent='实验室未就绪，请从下方完整实验室入口重试。';
+          return;
+        }
+        host.lastChild.hidden=true;
+        frame.hidden=false;
+        quality(low);
+        if(host.hidden)pause();
+      };
+      frame.src='symmetry/?molecule=water&embedded=1';
       return {pause,quality,show(value){host.hidden=false;quality(value)},hide(){pause();host.hidden=true}};
     }
     const gas=s.view==='chamber';

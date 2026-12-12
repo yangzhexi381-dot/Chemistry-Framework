@@ -26,9 +26,16 @@ const base=process.env.CF_TEST_URL||'http://127.0.0.1:8765/';
       await p.press('#scope','ArrowDown');
       assert.match(await p.locator('#specimen').getAttribute('style'),/18px.*1.2/);
       await p.click('#center');
+      if(width===1280 && base.startsWith('http://127.0.0.1')){
+        await p.route('**/symmetry/lab.mjs*',async route=>{
+          assert.ok(await p.locator('#instruments iframe').isHidden());
+          await route.continue();
+        });
+      }
       await p.click('.rail a[href="#system/water"]');
       const lab=p.frameLocator('#instruments iframe');
       await lab.locator('#scene').waitFor();
+      assert.ok(await lab.locator('#operation option').count()>0);
       await lab.locator('#scene').press('ArrowUp');
       await lab.locator('#play').click();
       await lab.locator('#play').filter({hasText:'暂停'}).waitFor();
