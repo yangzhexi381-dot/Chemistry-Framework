@@ -4,7 +4,7 @@
   const byId = id => document.getElementById(id);
   const main = byId('cosmos'), atlas = byId('atlas'), inspector = byId('inspector');
   const panels = new Map(), positions = new Map();
-  let registry, last, active, pendingNode, scale = 1, low = false;
+  let registry, last, active, pendingNode, low = false;
   const links = (map,prefix="") => Object.entries(map).map(([label,id]) =>
     `<a href="${CFCurriculum.targetHash(prefix+id)}" ${id==='lab.symmetry'?'target="_blank" rel="noopener"':''}>${label} ↗</a>`).join('');
   const entry = s => `<a class="enter" href="#system/${s.id}">${s.composition}　${s.name} →</a>`;
@@ -17,65 +17,67 @@
   }
   window.CFUniverse = {linkNode};
 
-  // The atlas is a diagram, never a quantitative spatial relation.
-  function diagram(i) {
-    const dots = (n,fn) => Array.from({length:n},(_,j)=>fn(j)).join('');
-    const atom = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`;
-    const art = [
-      dots(9,j=>`<ellipse cx="210" cy="140" rx="${76+j*12}" ry="${24+j*11}" opacity="${1-j*.09}"/>`)+atom(154,140,11,'ice')+atom(266,140,11,'ice'),
-      '<path d="M210 12V268M50 191H370" stroke-dasharray="4 6"/><path d="M210 28L265 67V250L155 187V47Z" fill="#6de4df18"/><path d="M89 211L210 118L331 211" stroke="#8ca9bf" stroke-width="16"/>'+atom(210,118,56,'red')+atom(89,211,34,'ice')+atom(331,211,34,'ice'),
-      dots(3,j=>`<path transform="translate(0 ${j*63})" d="M75 76L210 19L345 76L210 133Z M75 76v20M345 76v20" stroke-dasharray="5 4"/>`),
-      '<path d="M45 155H375V247H45Z" fill="#7397ab28"/>'+dots(24,j=>atom(70+j%8*40,174+32*Math.floor(j/8),14,'ice'))+dots(7,j=>`<text fill="#aff7ef" font-size="22" x="${78+j*40}" y="${110-40*(j%2)}">${j%2?'−':'+'}</text>`),
-      '<rect x="53" y="36" width="314" height="212" rx="25" fill="#67c7cd10"/>'+dots(23,j=>atom(78+(j*83)%260,60+(j*47)%160,j%3?7:11,j%3?'ice':'red'))
-    ];
-    return `<svg id="specimen" viewBox="0 0 420 280" aria-hidden="true"><defs>${['ice','red'].map((c,k)=>`<radialGradient id="${c}" cx=".33" cy=".27" r=".76"><stop stop-color="#fff"/><stop offset=".4" stop-color="${k?'#ff9586':'#d6f3ff'}"/><stop offset="1" stop-color="${k?'#7d2932':'#436585'}"/></radialGradient>`).join('')}</defs><g stroke="#84cbd3" fill="none">${art[i]}</g></svg>`;
-  }
-  function camera(box) {
-    const points = new Map();
-    let x=0,y=0,z=1;
-    function move(dx,dy,factor) {
-      z=Math.max(.65,Math.min(2.6,z*factor));
-      const clamp=(v,d)=>Math.max(-d*.36,Math.min(d*.36,v));
-      x=clamp(x+dx,box.clientWidth);
-      y=clamp(y+dy,box.clientHeight);
-      byId('specimen').style.transform=`translate(${x}px,${y}px) scale(${z})`;
-    }
-    box.onpointerdown=e=>{
-      box.setPointerCapture(e.pointerId);
-      points.set(e.pointerId,e);
-    };
-    box.onlostpointercapture=box.onpointercancel=box.onpointerup=e=>points.delete(e.pointerId);
-    box.onpointermove=e=>{
-      const old=points.get(e.pointerId);
-      if (!old) return;
-      const other=[...points.values()].find(p=>p!==old);
-      const gap=p=>Math.hypot(other.clientX-p.clientX,other.clientY-p.clientY);
-      if (other && gap(old)>8) move(0,0,gap(e)/gap(old));
-      else if (!other) move(e.clientX-old.clientX,e.clientY-old.clientY,1);
-      points.set(e.pointerId,e);
-    };
-    box.onwheel=e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.001))};
-    box.onkeydown=e=>{
-      const d={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-18],ArrowDown:[0,18]}[e.key];
-      if(d){e.preventDefault();move(...d,1)}
-    };
-    byId('near').onclick=()=>move(0,0,1.2);
-    byId('far').onclick=()=>move(0,0,1/1.2);
-    byId('center').onclick=()=>move(-x,-y,1/z);
+  // These positions are navigation anchors, independent of physical coordinates.
+  const sites=[[-5,2.45,-2],[4.65,2.45,1],[0,0,0],[-4.6,-2.85,1.3],[5.15,-3.2,-.6]];
+  let world,refreshChain,water,volume,vessel,previous;
+  function scene(){
+    if(!world||atlas.hidden||main.hidden)return;
+    const clouds=[volume??=CFSpace.density(2,'bonding',true),water||[],CFSpace.glyph(low),
+      CFSpace.surface(),vessel??=CFSpace.gas(36,40)];
+    const points=[];
+    clouds.forEach((group,i)=>{
+      const [a,b,c]=sites[i];
+      for(const [x,y,z,...tail] of group)points.push([x+a,y+b,z+c,tail[0],tail[1],tail[2]??1,i]);
+    });
+    world.set(points);
   }
   function overview(i) {
-    if(atlas.dataset.scale===String(i)) return;
-    scale=i;
+    const {realms,systems}=registry;
+    if(!world){
+      atlas.innerHTML=`<div class="scale-strip">${realms.map((v,j)=>`<a href="#universe/${j}"><small>L${j}</small>${v.name}</a>`).join('')}</div>
+        <div class="world-layout"><div><div id="scope" class="volume"></div>
+          <div class="world-key"></div></div><section class="console"><div class="readout"></div><div id="chain-controls"></div></section></div>
+        <div class="rail"><small>体系直达</small>${systems.map(entry).join('')}</div>
+        <p>拖动旋转 · 捏合缩放 · 双指平移 · 全景中点选体系。空间间距仅用于导航，各模型独立设定边界。</p>`;
+      world=CFSpace.viewer(byId('scope'),true);
+      world.quality(low);
+      world.labels(sites.map(([x,y,z],j)=>[x,y-1.53,z,['H₂⁺','H₂O','π 链','界面','反应舱'][j],'#universe/'+j]));
+      refreshChain=CFSpace.controls(byId('chain-controls'),scene);
+      const controls=byId('chain-controls');
+      controls.addEventListener('input',()=>world.closeUp());
+      controls.addEventListener('click',e=>{if(e.target.closest('button'))world.closeUp()});
+      import('./models/molecular-symmetry.mjs?v=phase-b').then(({molecules})=>{
+        water=CFSpace.water(molecules.water);scene();
+      }).catch(()=>{atlas.querySelector('.world-key').textContent='水分子资源未加载，请重试或打开完整实验室。'});
+    }
+
     atlas.dataset.scale=i;
-    const r=registry.realms[i];
-    atlas.innerHTML=`<div class="scale-strip">${registry.realms.map((v,j)=>`<a href="#universe/${j}" ${i===j?'aria-current="location"':''}><small>L${j}</small>${v.name}</a>`).join('')}</div>
-      <div class="realm"><div class="reticle"><div tabindex="0" aria-label="尺度示意图，方向键平移" id="scope">${diagram(i)}</div>
-      <div class="lens"><span>导航示意 · 非比例</span><button id="far" aria-label="缩小">−</button><button id="center">复位</button><button id="near" aria-label="放大">＋</button></div></div>
-      <div class="readout"><small>L${i} / ${r.title}</small><h1>${r.name}</h1><p>${r.focus}</p>
-      ${registry.systems.filter(s=>s.scales.includes(i)).map(entry).join('')}<div class="references">${links(r.links)}</div></div></div>
-      <div class="rail"><small>体系直达</small>${registry.systems.map(entry).join('')}</div>
-      <p>尺度可交叠，仅用于导航，不进行自动跨尺度预测。</p>`;
-    camera(byId('scope'));
+    atlas.querySelectorAll('.scale-strip a').forEach((a,j)=>{
+      if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+    });
+    const r=realms[i];
+    const primary=['h2plus','water','chain',null,'gas'][i];
+    const object=systems.find(s=>s.id===primary);
+    atlas.querySelector('.readout').innerHTML=`<small>L${i} / ${r.title}</small><h1>${['双核 · 电子云','水分子 · C₂ᵥ','从一个哈密顿算符出发','电极与溶液','封闭反应舱'][i]}</h1>
+      <p>${r.focus}</p>${object?entry(object):''}<div class="references">${links(r.links)}</div>`;
+    const key=[
+      '青 · 三维概率密度抽样　金 · 两个质子。核间距与选态跟随观察器。',
+      '红 O · 白 H · C₂ 轴　理想刚性构型',
+      '青 +　橙 −　白点 · 局域基函数中心　叶瓣表示本征矢系数',
+      '界面分层示意 · 无真实晶格、电势或双电层计算',
+      '双点 N₂O₄ · 单点 NO₂　位置示意，组成随反应舱更新'
+    ][i];
+    atlas.querySelector('.world-key').textContent=key;
+    byId('chain-controls').hidden=i!==2;
+    if(i===2)refreshChain();else scene();
+    const panorama=!location.hash||location.hash==='#universe';
+    if(previous!==i||!panorama)world.look([...sites[i],i===1?4.4:5.75,i],previous!==undefined&&!panorama);
+    world.onFocus=wide=>{
+      atlas.querySelector('.world-key').textContent=wide?'全景 · 点击对象标签靠近，或直接调节位点数。青 + 与橙 − 表示 π 链轨道相位。':key;
+    };
+    if(panorama)world.panorama(previous!==undefined);
+    else world.onFocus(false);
+    previous=i;
   }
   function inspect(s) {
     byId('identity').innerHTML=`<div class="references">${s.scales.map(i=>`<a href="#universe/${i}">L${i} ${registry.realms[i].name}</a>`).join('')}<span>${s.status}</span><a href="#evidence" id="jump">理论与证据 ↓</a></div>
@@ -102,6 +104,7 @@
       positions.set(active.id,scrollY);
       panels.get(active.id).hide();
     }
+    if(s||study)world?.pause();
     active=s;
     main.hidden=study;
     byId('study').hidden=!study;
@@ -109,7 +112,7 @@
     atlas.hidden=!!s;
     inspector.hidden=!s;
     if(s) {last=s;inspect(s)}
-    else if(!study){last=null;overview(Number(map?.[1]??scale))}
+    else if(!study){last=null;overview(Number(map?.[1]??2))}
     byId('universe-return').href=last?'#system/'+last.id:'#universe';
     byId('universe-return').textContent=last?'返回'+last.name:'化学宇宙';
     if(study && h==='#explore') window.scrollTo(0,0);
@@ -119,10 +122,12 @@
     low=!low;
     e.currentTarget.setAttribute('aria-pressed',String(low));
     main.classList.toggle('low',low);
+    world?.quality(low);
     if(active)panels.get(active.id).quality(low);
+    else scene();
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)panels.get(active.id).pause()});
-  fetch('data/systems.v1.json?v=070').then(r=>r.json()).then(data=>{
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){world?.pause();if(active)panels.get(active.id).pause()}});
+  fetch('data/systems.v1.json?v=080').then(r=>r.json()).then(data=>{
     registry=data;
     if(pendingNode)linkNode(pendingNode);
     window.addEventListener('hashchange',route,true);
@@ -132,6 +137,12 @@
   function createInstrument(s) {
     const host=document.createElement('div');
     byId('instruments').append(host);
+    if(s.view==='chain'){
+      host.innerHTML='<div class="world-layout"><div><div class="volume"></div><p>青 + · 橙 − · 白点为位点。拖动旋转，捏合缩放。</p></div><div class="console"></div></div>';
+      const view=CFSpace.viewer(host.querySelector('.volume'));
+      const refresh=CFSpace.controls(host.querySelector('.console'),()=>view.set(CFSpace.glyph(low)));
+      return {pause:view.pause,quality(v){view.quality(v);refresh()},show(v){host.hidden=false;view.quality(v);refresh()},hide(){view.pause();host.hidden=true}};
+    }
     if(s.view==='symmetry'){
       host.innerHTML='<iframe hidden title="水分子对称性实验室" allowfullscreen></iframe><p role="status">正在加载分子构型与对称操作…</p>';
       const frame=host.firstChild;
@@ -170,6 +181,7 @@
       show(value){
         host.hidden=false;
         host.append(card);
+        device.quality(value);
         byId(gas?'phys-run':'h2-run').click();
       },
       hide(){
@@ -180,12 +192,10 @@
       }};
   }
   function density(stage,card) {
-    stage.innerHTML='<canvas role="img" aria-label="核间轴所在平面的概率密度"></canvas><output></output>';
-    const canvas=stage.firstChild;
-    function draw(){
-      const R=Number(byId('h2-R').value), state=byId('h2-state').value;
-      stage.hidden=!byId('h2-error').hidden;
-      if(stage.hidden||!stage.offsetWidth)return;
+    stage.innerHTML='<div class="volume"></div><details class="slice"><summary>定量对照 · z = 0 截面</summary><canvas aria-label="核间轴平面"></canvas><p></p></details><output></output>';
+    const slice=stage.querySelector('.slice');
+    function section(R,state){
+      const canvas=slice.querySelector('canvas');
       const w=canvas.width=low?160:360,h=canvas.height=w/2;
       const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(w,h);
       const span=Math.max(6,R+4), unit=span/w;
@@ -209,33 +219,37 @@
         ctx.beginPath();ctx.arc(x,h/2,w/80,0,Math.PI*2);ctx.stroke();
         ctx.fillText('H⁺',x+(sign<0?-w/16:0),h/2-w/23);
       }
-      stage.lastChild.textContent=`R = ${R} a₀ · ${state==='bonding'?'σg':'σu'} · z = 0，横向跨度 ${span.toFixed(2)} a₀。暗蓝 → 亮青按 √ρ 映射，ρ 从 0 至本帧采样峰值 ${max.toPrecision(4)} a₀⁻³。金圈为核，非相位图。`;
+      slice.querySelector('p').textContent=`横向跨度 ${span.toFixed(2)} a₀。暗蓝 → 亮青按 √ρ 映射，ρ 从 0 至本帧采样峰值 ${max.toPrecision(4)} a₀⁻³。金圈标核。`;
+    }
+    slice.ontoggle=()=>{if(slice.open)draw()};
+    const view=CFSpace.viewer(stage.firstChild);
+    function draw(){
+      const R=Number(byId('h2-R').value),state=byId('h2-state').value;
+      stage.hidden=!byId('h2-error').hidden;
+      if(stage.hidden||!stage.offsetWidth)return;
+      if(slice.open)section(R,state);
+      volume=CFSpace.density(R,state,low);
+      view.set(volume);
+      const center=CFModels.h2plus.density({R,state,x:0});
+      stage.lastChild.textContent=`R = ${R} a₀ · ${state==='bonding'?'σg':'σu'} · 中点 ρ = ${center.toPrecision(4)} a₀⁻³。金色为核，青点按三维 |ψ|² 网格权重抽样。有限窗口与像素会模糊节点，点不表示轨迹。定量截面见下方。`;
     }
     card.addEventListener('densitychange',draw);
-    return {pause(){},quality:draw};
+    return {pause:view.pause,quality(v){view.quality(v);draw()}};
   }
   function chamber(stage,card){
-    stage.innerHTML=`<canvas role="img" aria-label="定容封闭反应舱"></canvas>
+    stage.innerHTML=`<div class="volume"></div>
       <div class="transport"><button>播放</button><button>归零</button><input aria-label="模拟时间" type="range" min="0" value="0"></div>
       <output></output><p>按当前摩尔分数取整抽样，双点 N₂O₄，单点 NO₂。固定图标总数，位置与容器尺寸仅作示意。全程约 15 秒播放。</p>`;
-    const [play,reset]=stage.querySelectorAll('button'),slider=stage.querySelector('input');
-    const canvas=stage.firstChild;
+    const [play,reset]=stage.querySelectorAll('.transport button'),slider=stage.querySelector('input');
+    const view=CFSpace.viewer(stage.firstChild);
     let data,clock;
     function pause(){clearInterval(clock);clock=null;play.textContent='播放'}
     function draw(){
       if(!data||!stage.offsetWidth)return;
       const r=data.rows[+slider.value],eq=data.equilibrium;
       const count=low?40:80,n=Math.round(count*r.n4Mol/(r.n4Mol+r.n2Mol));
-      const ctx=canvas.getContext('2d');
-      canvas.width=low?400:800;canvas.height=canvas.width/2;
-      ctx.scale(canvas.width/800,canvas.width/800);
-      for(let j=0;j<count;j++){
-        const k=j*37%count,x=40+k%10*80+14*Math.sin(k*5),y=(Math.floor(k/10)+.5)*4000/count+9*Math.cos(k);
-        ctx.fillStyle=j<n?'#9de6fa':'#ffb97d';
-        for(const dx of j<n?[-9,9]:[0]){
-          ctx.beginPath();ctx.arc(x+dx,y,10,0,Math.PI*2);ctx.fill();
-        }
-      }
+      vessel=CFSpace.gas(n,count);
+      view.set(vessel);
       const f=v=>Number(v.toPrecision(5)).toString();
       stage.querySelector('output').innerText=`t = ${f(r.timeSec)} s　ξ = ${f(r.extentMol*1000)} mmol　Q = ${f(r.Q)}　ΔᵣG = ${f(r.deltaGJMol/1000)} kJ/mol
 N₂O₄　${f(r.n4Mol*1000)} mmol　${f(r.p4Pa/1e5)} bar　平衡 ${f(eq.n4Mol*1000)} mmol
@@ -261,6 +275,6 @@ NO₂　${f(r.n2Mol*1000)} mmol　${f(r.p2Pa/1e5)} bar　平衡 ${f(eq.n2Mol*100
         if(slider.value===slider.max)pause();
       },low?100:50);
     };
-    return {pause,quality(){pause();draw()}};
+    return {pause(){view.pause();pause()},quality(v){view.quality(v);pause();draw()}};
   }
 })();

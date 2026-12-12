@@ -1,3 +1,12 @@
+# v0.8.0 · 三维空间与有限链
+
+基线 a7ca257e42e2a320afa79dd101bf8d54eff49276。新增独立模型、三维几何、渲染与操作层。未改原科学求解器、知识库、课程、文献存储或备份。
+
+- Node 101/101。逐尺寸本征残差、独立小矩阵及热力学基准见 tests/coupled-chain.test.cjs。脚本语法和差异检查通过。
+- Chromium 的 space-browser 验证 WebGL 后端、五个对象的相机定位、方向、触屏捏合、平移、复位、1 至 32 位点预设、矩阵非零项、反键态中点节点和气相相机独立性。
+- universe-browser 禁用 WebGL，1280×860、390×844、844×390 通过。覆盖 3D 软件回退、状态传递、低画质采样数、二维截面对照、旧入口与历史。harness 390 / 768 / 1280 通过。
+- curriculum-browser、molecular-symmetry-browser、literature-browser 通过。移动端为 Chromium 触屏仿真，未测真实设备、移动 GPU 和低端帧率。未验证真实材料性质。部署以对应 SHA 的 Pages 记录和线上复测为准。
+
 # v0.7.0 · Chemical Universe
 
 低速网络复测发现嵌入式实验室在脚本就绪前出现了可点击的播放按钮。补丁在收到实验室就绪信号后显示视口，增加加载阶段隐藏检查与操作列表断言。

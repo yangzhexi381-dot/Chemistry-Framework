@@ -8,9 +8,11 @@
 
 在线演示：[Chemistry Framework](https://yangzhexi381-dot.github.io/Chemistry-Framework/)（GitHub Pages）。
 
-## 当前版本 v0.7.0 · Chemical Universe
+## 当前版本 v0.8.0 · 三维化学世界
 
-默认从五个尺度区域进入 [水分子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/water)、[氢分子离子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/h2plus) 和 [气相反应舱](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/gas)。选择学习模式或访问 #explore 返回原工作台。详见[体系注册和观察器](docs/CHEMICAL_UNIVERSE.md)。
+在[三维全景](https://yangzhexi381-dot.github.io/Chemistry-Framework/)点选空间标签，或直接进入[从一个哈密顿算符出发](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/chain)。先增加位点，再把耦合降为零并重新打开，观察能级分裂。改变 k 检查相位，改变约化温度检查热平衡概率。可展开当前矩阵与本征矢。[推导与边界](docs/models/CHAIN.md)
+
+还可从五个尺度区域进入 [水分子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/water)、[氢分子离子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/h2plus) 和 [气相反应舱](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/gas)。选择学习模式或访问 #explore 返回原工作台。详见[体系注册和观察器](docs/CHEMICAL_UNIVERSE.md)。
 
 学习模式提供知识图谱、知识体系、科学模型、科学问题与证据和 CF Literature。全局检索直接打开知识节点、课程小节或已有模型；学科和第一性原理导航共享同一批知识节点。最近学习记录只保存在当前浏览器。另可直接返回 [FE 研究所](https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute)。
 
