@@ -1,10 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-version" content="0.6.0"><title>Chemistry Framework · 化学知识工作台</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-quantum-journey"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"><link rel="stylesheet" href="assets/css/workspace.css?v=cf060"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-version" content="0.7.0"><title>Chemistry Framework · Chemical Universe</title><link rel="stylesheet" href="assets/css/style.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/physical-model.css"><link rel="stylesheet" href="assets/css/curriculum.css?v=20261205-quantum-journey"><link rel="stylesheet" href="assets/css/structure-studio.css?v=20261205-knowledge-structure"><link rel="stylesheet" href="assets/css/intuition.css?v=1"><link rel="stylesheet" href="assets/css/workspace.css?v=cf060"><link rel="stylesheet" href="assets/css/universe.css?v=070"></head>
 <body>
 <header class="top">
-  <a class="brand" href="#explore"><span class="mark" aria-hidden="true">CF</span><span><b>Chemistry Framework</b><small>化学知识工作台</small></span></a>
+  <a class="brand" href="#explore"><span class="mark" aria-hidden="true">CF</span><span><b>Chemistry Framework</b><small>化学知识工作台</small><span class="universe-label">Chemical Universe</span></span></a>
+  <a id="universe-return" href="#universe">化学宇宙</a>
   <a class="fe-return" href="https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute">返回 FE 研究所</a>
 </header>
-<main>
+<main id="cosmos" hidden>
+  <nav id="flight"><a href="#universe">尺度总览</a><a href="#explore">学习模式</a><a href="literature/read.html">CF Literature</a><button id="quality" aria-pressed="false">低画质</button></nav>
+  <section id="atlas"></section>
+  <section id="inspector" hidden>
+    <div id="identity"></div>
+    <div id="instruments"></div>
+    <div id="evidence"></div>
+  </section>
+</main>
+<main id="study">
   <h1 class="workspace-sr-only">化学知识工作台</h1>
   <nav class="tabs" aria-label="主要页面">
     <button class="tab active" data-page="explore" aria-current="page">知识图谱</button>
@@ -146,10 +156,11 @@
 <script src="src/theory-outline.js?v=20261205-quantum-journey"></script>
 <script src="src/curriculum.js?v=symmetry1"></script>
 <script src="src/workspace.js?v=symmetry1"></script>
-<script src="src/app.js?v=symmetry1"></script>
+<script src="src/app.js?v=070"></script>
 <script src="src/workbench.js"></script>
-<script src="src/physical-workbench.js"></script>
-<script src="src/h2plus-workbench.js"></script>
+<script src="src/physical-workbench.js?v=070"></script>
+<script src="src/h2plus-workbench.js?v=070"></script>
 <script src="src/daniell-workbench.js"></script>
 <script src="src/structure-studio.js?v=20261118-structure"></script>
+<script src="src/universe.js?v=070"></script>
 </body></html>

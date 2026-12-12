@@ -52,3 +52,8 @@ The energy plot shows total E_g/u versus R=1–10 a₀ and the −0.5 Eh asympto
 
 - P. W. Percival, Simon Fraser University CHEM 260, lecture 12, pp. 1–3: https://www.sfu.ca/~percival/CHEM260/260-12.pdf . Primary teaching notes: variational principle, H₂⁺ secular determinant, overlap normalization; their Hamiltonian includes nuclear repulsion, whereas ours adds it after the electronic solve.
 - Integral expressions are derived from the hydrogen 1s basis and independently spatially integrated in `tests/h2plus.test.cjs`. The numeric R=2 case and minimum above are reproducible calculations, not values attributed to that lecture or to experiment.
+
+
+## Chemical Universe 观察入口
+
+访问 `#system/h2plus`。视图单位、显示方式与采样限制见[观察器说明](../CHEMICAL_UNIVERSE.md)。本次未修改科学模型。

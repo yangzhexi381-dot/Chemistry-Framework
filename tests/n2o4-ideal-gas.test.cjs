@@ -84,7 +84,7 @@ test('HTML loads physical model and GUI modules with current application version
   assert.match(html,/src\/models\/n2o4-ideal-gas\.js/);
   assert.match(html,/src\/physical-workbench\.js/);
   assert.match(html,/assets\/css\/physical-model\.css/);
-  assert.match(html,/name="application-version" content="0\.6\.0"/);
+  assert.match(html,/name="application-version" content="0\.7\.0"/);
 });
 
 

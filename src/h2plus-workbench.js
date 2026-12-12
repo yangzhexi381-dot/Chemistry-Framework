@@ -29,7 +29,7 @@
     <p id="h2-status" class="physical-status"></p>
     <div class="model-foot">h=−½∇²−1/rA−1/rB（原子单位）；φA/B=π⁻¹/²exp(−rA/B)；E=ε+1/R。<br>
     <b>近似边界：</b>固定核、非相对论、仅两个未优化的 1s 基函数；不含核运动与振动零点能。此基组的最低点约 2.493 a₀、−0.564831 Eh，不能视为精确分子参数。
-    该固定指数基组不能正确描述合核极限；支持 R=0.1–100 a₀。上方彩色轨道图仍为相位示意，以下密度曲线才由近似波函数计算。
+    该固定指数基组不能正确描述合核极限；支持 R=0.1–100 a₀。密度曲线由近似波函数计算，势能图大圆点标记所选态。
     <a href="docs/models/H2PLUS_LCAO.md">模型方程、积分与独立验证说明</a></div>`;
   anchor.after(section);
   const $=s=>section.querySelector(s);
@@ -58,7 +58,7 @@
       for(const [id,value] of Object.entries({'S':out.overlap,'electronic':out.bonding.electronicEnergy,'repulsion':out.nuclearRepulsion,'Eg':out.bonding.totalEnergy,'Eu':out.antibonding.totalEnergy,'min':minimum.R}))$('#h2-'+id).textContent=value.toFixed(6);
       const svg=$('#h2-energy');
       const frame=graph(svg,[{data:curve.map(p=>[p.R,p.bonding.totalEnergy]),color:'#277859'},{data:curve.map(p=>[p.R,p.antibonding.totalEnergy]),color:'#7965aa'},{data:[[1,-.5],[10,-.5]],color:'#61776b',dash:'5 4'}],1,10,-.65,.65,'R / a₀','E / Eh',280);
-      if(R>=1&&R<=10)for(const [key,color] of [['bonding','#277859'],['antibonding','#7965aa']])element(svg,'circle',{cx:frame.X(R),cy:frame.Y(out[key].totalEnergy),r:4,fill:color});
+      if(R>=1&&R<=10)for(const [key,color] of [['bonding','#277859'],['antibonding','#7965aa']])element(svg,'circle',{cx:frame.X(R),cy:frame.Y(out[key].totalEnergy),r:key===state?6:3,fill:color});
       const xmax=Math.max(4,R/2+3),samples=Array.from({length:501},(_,i)=>{const x=-xmax+2*xmax*i/500;return [x,model.density({R,x,state})];});
       const densitySVG=$('#h2-density');
       const df=graph(densitySVG,[{data:samples,color:state==='bonding'?'#277859':'#7965aa'}],-xmax,xmax,0,Math.max(...samples.map(p=>p[1]))*1.1,'x / a₀','ρ / a₀⁻³',240);
@@ -69,6 +69,7 @@
       $('#h2-energy').replaceChildren();$('#h2-density').replaceChildren();$('#h2-status').textContent='请修正输入后重算。';
       $('#h2-error').textContent=e.message;$('#h2-error').hidden=false;
     }
+    section.dispatchEvent(new Event('densitychange'));
   }
   $('#h2-run').addEventListener('click',run);
   $('#h2-reset').addEventListener('click',()=>{$('#h2-R').value=2;$('#h2-state').value='bonding';run();});

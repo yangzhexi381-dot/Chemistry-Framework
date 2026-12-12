@@ -1,0 +1,74 @@
+#universe-return{font-size:.81rem;color:#32675c;white-space:nowrap;margin-left:auto}
+.top{flex-wrap:wrap}
+.observing{background:#0a1320;color:#ebf5ff;min-height:100vh}
+.observing .top{background:#0c1725;border-bottom:1px solid #24384b;color:inherit}
+.observing .brand,.observing .brand b,.observing .top a,.observing .brand small{color:#c8dbe9}
+.observing .brand small,.observing #universe-return{display:none}
+.observing .top .mark{background:#a7eadd;color:#112338}
+#cosmos{max-width:76rem;margin:auto;padding:0 4% 3rem;color:#e3eef9;overflow-wrap:anywhere}
+#cosmos :is(a,button){color:#bde6eb;text-decoration:none;font-size:.87rem;display:inline-flex;align-items:center;min-height:40px}
+#cosmos button{background:transparent;border:1px solid #354960;border-radius:6px;padding:.45rem .8rem;cursor:pointer}
+#cosmos :is(a,button):hover,#cosmos button[aria-pressed=true]{color:white;background:#20374c}
+#cosmos :focus-visible{outline:2px solid #ffe199;outline-offset:-2px}
+#cosmos :is(h1,h2){color:inherit;line-height:1.25;margin:.6rem 0}
+#cosmos h1{font-size:clamp(1.4rem,4vw,2.3rem);letter-spacing:.02em}
+#cosmos small{font:500 .82rem monospace;letter-spacing:.09em;color:#80daca}
+#cosmos p,.references span{font-size:.86rem;color:#a3bbcd;line-height:1.75;margin:.45rem 0}
+#flight,.lens,.rail,.references,.transport{display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
+#flight{margin:1rem 0}
+#quality{margin-left:auto}
+.scale-strip{display:grid;grid-template-columns:repeat(5,1fr)}
+#cosmos .scale-strip a{border-block:1px solid #30445a;justify-content:center;padding:.85rem 0;gap:.55rem;color:#abbdd0}
+#cosmos .scale-strip [aria-current]{background:#173343;color:white;border-bottom:2px solid #7de5d0}
+.realm{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:48vh;margin:1.5rem 0}
+.reticle,.detector{border:1px solid #2b4055;border-radius:12px;background:radial-gradient(ellipse at center,#1b374a55,transparent 72%),linear-gradient(#263d523d 1px,transparent 1px),linear-gradient(90deg,#263d523d 1px,transparent 1px),#0e1d2e;background-size:auto,32px 32px,32px 32px,auto;overflow:hidden}
+#scope{cursor:move;touch-action:none;overflow:hidden}
+#specimen{width:100%;height:clamp(200px,42vh,430px);display:block}
+.low .reticle{background:#102033}
+.lens{font-size:.76rem;color:#a8bbcf;padding:.6rem;gap:.3rem}
+.lens span{margin-right:auto}
+.readout{padding:5% 0 5% 10%}
+#cosmos .enter,.system-links a{display:flex;width:fit-content;padding:.68rem 1rem;color:#0e2833;background:#9ee2d6;border-radius:6px;margin:.8rem 0;font-weight:650}
+#cosmos .rail .enter{margin:0;background:transparent;color:#d4e6f8;padding:.6rem 0}
+.rail{border-block:1px solid #2c4055;padding:.6rem 0;justify-content:space-between}
+#identity,#evidence{border-top:1px solid #30465a;padding:1rem 0}
+#evidence dl{display:grid;grid-template-columns:6rem 1fr;font-size:.9rem;line-height:1.75;gap:.6rem;margin:1rem 0}
+#evidence dt{color:#84cdc8}
+#evidence dd{margin:0}
+#instruments iframe{display:block;width:100%;height:85vh;min-height:520px;border:none;border-radius:10px}
+.detector{padding:.8rem}
+.detector canvas{display:block;width:min(100%,650px);margin:0 auto;border:2px solid #799bae;border-radius:14px;background:#0b1927}
+.detector output{display:block;font: .85rem/1.8 monospace;color:#c6e1f3;max-width:46rem;margin:.7rem auto}
+.transport{margin:.7rem auto;max-width:46rem}
+.transport input{flex:1;min-width:90px;accent-color:#8fe3d3}
+#cosmos .physical-model{background:#f1f6f8;color:#1b3547;padding:clamp(.7rem,2vw,1.5rem)}
+#cosmos .physical-model :is(p,a){color:#344d60}
+#cosmos .physical-model button{background:#17425a;color:#fff}
+#cosmos .physical-model select{max-width:100%}
+#cosmos .physical-model .physical-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+#cosmos .physical-model .physical-metrics{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}
+@media(max-width:720px){
+  #cosmos{padding:0 3.4% 2rem}
+  #flight{gap:.5rem;justify-content:space-between;margin:.5rem 0}
+  #cosmos #flight>*{font-size:.76rem}
+  #cosmos #quality{padding:.35rem;margin:0}
+  #cosmos .scale-strip a{flex-direction:column;font-size:.74rem;gap:.3rem;padding:.6rem 0}
+  .realm{display:block;margin:.8rem 0}
+  #specimen{height:clamp(195px,29vh,300px)}
+  .readout{padding:1rem .3rem 0}
+  .rail{display:grid;gap:0}
+  #identity{padding:.35rem 0}
+  .references{gap:0 .6rem}
+  #cosmos .references>*{font-size:.77rem}
+  .top .brand small{display:none}
+  #universe-return{font-size:.72rem}
+  .detector{padding:.5rem}
+  .detector output{font-size:.76rem}
+}
+.universe-label{display:none}
+.observing .universe-label{display:block;color:#87cbbc;font: .72rem monospace;letter-spacing:.06em}
+#cosmos .physical-model .model-heading{display:block}
+#cosmos .physical-model .model-tag{display:none}
+#cosmos .physical-model{display:flex;flex-direction:column}
+#cosmos .physical-model .physical-controls{order:-2;margin-top:0}
+#cosmos .physical-model .physical-error{order:-1}
