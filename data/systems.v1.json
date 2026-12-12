@@ -3,11 +3,22 @@
   "realms": [
     {"name":"量子世界","title":"Quantum Realm","focus":"电子态 · 能级 · 概率密度","links":{"无限深势阱":"model.structure.well","类氢轨道":"model.structure.orbitals","双态耦合":"model.structure.coupling"}},
     {"name":"分子世界","title":"Molecular Realm","focus":"几何构型 · 对称操作 · 化学键","links":{"16 种构型":"lab.symmetry","光谱与跃迁":"model.structure.spectra"}},
-    {"name":"凝聚态世界","title":"Condensed Matter","focus":"规划中 · 晶胞、晶面、缺陷与能带计算尚未实现","links":{"已有知识 · 物相判定":"concept/analysis.xrd_phase_assignment"}},
+    {"name":"凝聚态世界","title":"Condensed Matter","focus":"局域轨道 → 耦合 → 有限链 → 热浴。晶体计算仍在规划。","links":{"哈密顿算符":"concept/qm.hamiltonian","已有知识 · 物相判定":"concept/analysis.xrd_phase_assignment"}},
     {"name":"界面世界","title":"Interfaces","focus":"电极与电解质 · 电势与极化 · 无界面微观模拟","links":{"丹尼尔电池":"model.daniell","电极电势":"pc.9.6","极化作用":"pc.10.2"}},
     {"name":"宏观体系","title":"Macroscopic Systems","focus":"封闭体系 · 平衡 · 反应时间","links":{"丹尼尔电池":"model.daniell","铅酸电池":"model.lead-acid","正则分布":"concept/stat.canonical"}}
   ],
   "systems": [
+    {
+      "id":"chain","name":"有限链","composition":"π","scales":[0,1,2,4],"view":"chain",
+      "boundary":"开边界，1–32 个等价位点，单粒子。","state":"第 k 个本征态与正则概率",
+      "controls":"位点数、近邻耦合与约化温度","constraints":"正交局域基、只取最近邻、无自旋。",
+      "interaction":"相邻位点间的跃迁矩阵元 β ≤ 0。","law":"Hückel 开链本征问题，弱热浴耦合下的正则系综",
+      "observables":"能谱、本征矢、占据概率、内能与 Helmholtz 自由能",
+      "concepts":{"哈密顿算符":"qm.hamiltonian","本征问题":"qm.eigenproblem","离域":"structure.huckel_pi","正则系综":"stat.canonical","配分函数":"stat.partition","自由能":"thermo.f_z"},
+      "lessons":{"量子态":"sc.1.2","共轭能级":"sc.5.4"},"models":{"双态耦合":"model.structure.coupling","原开链工作台":"model.structure.huckel"},
+      "source":"CHAIN","limit":"无多电子填充或真实晶体能带。",
+      "status":"数学模型 · 相位示意","verification":"本征残差与独立双位点热力学基准"
+    },
     {
       "id":"water","name":"水分子","composition":"H₂O","scales":[1],"view":"symmetry",
       "boundary":"孤立分子理想构型，固定键长和键角，长度为相对单位。",

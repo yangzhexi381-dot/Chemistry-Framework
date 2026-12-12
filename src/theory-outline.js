@@ -67,7 +67,7 @@
     copy.append(heading, element('p', '调节量子数、改变耦合强度、选择轨道对称性，观察能级、波函数和光谱响应如何随模型条件改变。'));
     const start = link('开始探索 →', targetHash('model.structure.well'));
     start.className = 'quantum-start';
-    copy.append(start);
+    copy.append(start,link('三维探索 · 从局域到耦合','#system/chain'));
     const legend = element('div', null, 'quantum-legend');
     for (const [name, kind] of [['数学推导','teal'],['空间相位','pink'],['光谱响应','amber']]) {
       const item = element('span', name);

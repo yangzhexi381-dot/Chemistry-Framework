@@ -14,20 +14,12 @@
 #cosmos h1{font-size:clamp(1.4rem,4vw,2.3rem);letter-spacing:.02em}
 #cosmos small{font:500 .82rem monospace;letter-spacing:.09em;color:#80daca}
 #cosmos p,.references span{font-size:.86rem;color:#a3bbcd;line-height:1.75;margin:.45rem 0}
-#flight,.lens,.rail,.references,.transport{display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
+#flight,.rail,.references,.transport{display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
 #flight{margin:1rem 0}
 #quality{margin-left:auto}
 .scale-strip{display:grid;grid-template-columns:repeat(5,1fr)}
 #cosmos .scale-strip a{border-block:1px solid #30445a;justify-content:center;padding:.85rem 0;gap:.55rem;color:#abbdd0}
 #cosmos .scale-strip [aria-current]{background:#173343;color:white;border-bottom:2px solid #7de5d0}
-.realm{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:48vh;margin:1.5rem 0}
-.reticle,.detector{border:1px solid #2b4055;border-radius:12px;background:radial-gradient(ellipse at center,#1b374a55,transparent 72%),linear-gradient(#263d523d 1px,transparent 1px),linear-gradient(90deg,#263d523d 1px,transparent 1px),#0e1d2e;background-size:auto,32px 32px,32px 32px,auto;overflow:hidden}
-#scope{cursor:move;touch-action:none;overflow:hidden}
-#specimen{width:100%;height:clamp(200px,42vh,430px);display:block}
-.low .reticle{background:#102033}
-.lens{font-size:.76rem;color:#a8bbcf;padding:.6rem;gap:.3rem}
-.lens span{margin-right:auto}
-.readout{padding:5% 0 5% 10%}
 #cosmos .enter,.system-links a{display:flex;width:fit-content;padding:.68rem 1rem;color:#0e2833;background:#9ee2d6;border-radius:6px;margin:.8rem 0;font-weight:650}
 #cosmos .rail .enter{margin:0;background:transparent;color:#d4e6f8;padding:.6rem 0}
 .rail{border-block:1px solid #2c4055;padding:.6rem 0;justify-content:space-between}
@@ -53,9 +45,6 @@
   #cosmos #flight>*{font-size:.76rem}
   #cosmos #quality{padding:.35rem;margin:0}
   #cosmos .scale-strip a{flex-direction:column;font-size:.74rem;gap:.3rem;padding:.6rem 0}
-  .realm{display:block;margin:.8rem 0}
-  #specimen{height:clamp(195px,29vh,300px)}
-  .readout{padding:1rem .3rem 0}
   .rail{display:grid;gap:0}
   #identity{padding:.35rem 0}
   .references{gap:0 .6rem}
@@ -72,3 +61,63 @@
 #cosmos .physical-model{display:flex;flex-direction:column}
 #cosmos .physical-model .physical-controls{order:-2;margin-top:0}
 #cosmos .physical-model .physical-error{order:-1}
+
+/* v0.8 spatial instrument */
+.world-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:1.4rem;margin:1rem 0;align-items:start}
+.world-layout>*{min-width:0}
+.console{background:#101e2d;padding:1rem;border:1px solid #243e50;border-radius:12px}
+.console .readout{padding:0}
+#cosmos .readout h1{font-size:clamp(1.3rem,2vw,1.8rem)}
+#cosmos .readout .enter{margin:.35rem 0;font-size:.85rem;padding:.4rem .85rem}
+#cosmos .readout .references a{font-size:.78rem}
+.volume{position:relative;background:radial-gradient(ellipse at 46% 42%,#193953 0%,#0c1a2a 51%,#07121d 90%);border:1px solid #2b485d;border-radius:12px;overflow:hidden}
+.space-window{position:relative;touch-action:none;overflow:hidden;cursor:grab}
+.space-window:active{cursor:grabbing}
+#cosmos .space-window canvas{display:block;width:100%;height:clamp(340px,56vh,650px);border:0;border-radius:0;background:transparent}
+#cosmos .detector .space-window canvas{height:clamp(320px,49vh,520px)}
+.space-window::before,.space-window::after{content:"";position:absolute;pointer-events:none;top:10%;bottom:10%;width:8px;left:10px;background:repeating-linear-gradient(#6e9eb666 0 1px,transparent 1px 16px)}
+.space-window::after{left:auto;right:10px}
+.markers{position:absolute;inset:0;pointer-events:none}
+#cosmos .markers a{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#071320cc;border:1px solid #527086;border-radius:16px;padding:3px 10px;min-height:30px;white-space:nowrap;font-size:.76rem}
+.orbit-tools,.chain-steps{display:flex;justify-content:center;gap:.32rem;padding:.55rem 0;flex-wrap:wrap}
+.orbit-tools{background:#0b1724;border-top:1px solid #23374a}
+#cosmos :is(.orbit-tools,.chain-steps) button{font-size:.78rem;padding:.36rem .65rem;min-height:36px}
+#cosmos .chain-steps button{padding:.25rem .4rem;flex:1;white-space:nowrap;justify-content:center}
+#cosmos .chain-steps button[aria-pressed=true]{color:#0a1923;background:#91e3d7}
+.world-key{font: .82rem/1.7 monospace;color:#bfdae7;padding:.7rem .35rem}
+.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.15rem;margin:.45rem 0}
+.knobs label{color:#bfd4e4;font-size:.78rem}
+.knobs b{float:right;color:#9be7db}
+.knobs input{width:100%;display:block;margin:.2rem 0;height:26px;accent-color:#89d9cb}
+.spectrum{height:80px;display:flex;background:linear-gradient(transparent 49%,#7fa5bb55 50%,transparent 51%),#08141e;margin:.4rem 0}
+#cosmos .spectrum button{position:relative;flex:1;border:0;border-radius:0;padding:0;min-width:0}
+.spectrum i,.spectrum em{position:absolute;inset: auto 6% 0 6%;pointer-events:none}
+.spectrum i{height:2px;background:#b5e5ff;z-index:1}
+.spectrum em{background:#57e8cc47}
+.spectrum [aria-pressed=true] i{background:#ffbd78;height:4px}
+#cosmos .energy,#cosmos .energy small{font: .8rem/1.8 monospace;color:#cae1ee;letter-spacing:0}
+#cosmos .energy small{font-size:.74rem}
+#cosmos .console details{color:#91decc;font-size:.84rem}
+#cosmos .console summary{cursor:pointer}
+@media(max-width:850px){
+  .world-layout{display:block;margin:.6rem 0}
+  #cosmos .space-window canvas,#cosmos .detector .space-window canvas{height:clamp(270px,39vh,420px)}
+  .console{padding:.68rem}
+  #cosmos .console p,.world-key{font-size:.78rem}
+  #cosmos .chain-steps button{font-size:.72rem;padding:.2rem .25rem}
+  #cosmos .readout h1{margin:.25rem 0}
+  .world-key{padding:.4rem 0}
+}
+@media(max-height:500px) and (min-width:650px){
+  .world-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:.6rem}
+  #cosmos .space-window canvas,#cosmos .detector .space-window canvas{height:68vh}
+}
+.detector{border:1px solid #32536b;border-radius:12px;background:#101e2d}
+#cosmos .slice summary{cursor:pointer;color:#afdce5;font-size:.86rem;padding:.8rem}
+#cosmos .console summary{padding:.55rem 0}
+.matrix-scroll{max-width:100%;max-height:19rem;overflow:auto}
+.matrix-scroll table{border-collapse:collapse;color:#bed5e2;font: .78rem monospace}
+.matrix-scroll :is(td,th){padding:.4rem;text-align:center;border:1px solid #2b4354}
+.matrix-scroll .hop{background:#1a585b;color:#bdfff0}
+.matrix-scroll th{background:#192d3f}
+.matrix-scroll th:last-child{position:sticky;right:0;color:#ffcc99}

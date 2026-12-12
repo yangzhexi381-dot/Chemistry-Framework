@@ -19,7 +19,7 @@ test('registry v1 resolves every system, course, model and evidence file',()=>{
   for(const s of systems){
     for(const k of 'id name composition view boundary state controls constraints interaction law observables status verification limit'.split(' '))assert.ok(s[k],k);
     assert.ok(s.scales.length&&s.scales.every(i=>realms[i]));
-    assert.ok(['symmetry','density','chamber'].includes(s.view));
+    assert.ok(['symmetry','density','chamber','chain'].includes(s.view));
     Object.values(s.concepts).forEach(id=>valid('concept/'+id));
     Object.values(s.lessons).forEach(valid);
     Object.values(s.models).forEach(valid);
