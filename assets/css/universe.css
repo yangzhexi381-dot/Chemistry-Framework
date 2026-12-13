@@ -121,3 +121,25 @@
 .matrix-scroll .hop{background:#1a585b;color:#bdfff0}
 .matrix-scroll th{background:#192d3f}
 .matrix-scroll th:last-child{position:sticky;right:0;color:#ffcc99}
+
+/* Quantum Walk preserves the standard inspector when the corridor is closed. */
+.h2-passage{border:1px solid #375568;border-radius:14px;background:#101e2d;padding:clamp(.65rem,2vw,1.15rem);margin:.7rem 0 1.1rem}
+.h2-passage [hidden]{display:none!important}
+.passage-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem;margin:.8rem 0}
+.passage-view{background:radial-gradient(ellipse at 50% 40%,#234959 0,#0c2335 37%,#081422 76%)}
+.passage-view .space-window{cursor:crosshair;touch-action:pan-y}
+#cosmos .passage-view canvas{height:clamp(260px,45vh,470px)}
+.passage-now,.passage-mode,.passage-stops,.passage-move{display:flex;flex-wrap:wrap;gap:.32rem .62rem;align-items:center;justify-content:space-between}
+.passage-move{justify-content:center;margin:.6rem 0}
+.passage-move button{touch-action:none;user-select:none}
+.passage-now span,.passage-mode label{font-size:.84rem;color:#c1dce6}
+#h2-walk-r{font:650 1.4rem monospace;color:#a3f5dd}
+#h2-walk-progress{width:100%;accent-color:#95e4d0;margin:.45rem 0;direction:ltr}
+.passage-stops{justify-content:flex-start;margin-bottom:.7rem}
+.passage-mode select{display:block;background:#0c1726;color:#daecec;border:1px solid #426377;padding:.28rem;border-radius:4px}
+.passage-plot{width:100%;height:auto;margin:.45rem 0;color:#b3cbd9}
+.passage-plot text{font:11px sans-serif;fill:currentColor}
+.passage-plot text:nth-last-child(2){fill:#8feede}
+.passage-plot text:last-child{fill:#ffbf83}
+#h2-walk-energy{display:block;font:.83rem/1.55 monospace;color:#bdeede}
+@media(max-width:800px){.passage-layout{display:block}.passage-layout .console{margin:.65rem 0}}

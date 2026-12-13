@@ -64,7 +64,7 @@ const base=process.env.CF_TEST_URL||'http://127.0.0.1:8765/';
       await p.click('.rail a[href="#system/h2plus"]');
       await p.fill('#h2-R','3');
       await p.selectOption('#h2-state','antibonding');
-      await p.waitForFunction(()=>document.querySelector('#inspector output')?.textContent.includes('σu'));
+      await p.waitForFunction(()=>document.querySelector('#inspector .detector > output')?.textContent.includes('σu'));
       assert.equal(await p.locator('#h2-Eg').innerText(),await p.evaluate(()=>CFModels.h2plus.solve(3).bonding.totalEnergy.toFixed(6)));
       await fits();
       await p.click('.slice summary');

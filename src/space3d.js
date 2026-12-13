@@ -74,7 +74,7 @@
       ctx.globalAlpha=1;
     };
   }
-  function viewer(host,wide=false){
+  function viewer(host,wide=false,{walking=false}={}){
     host.innerHTML=`<div class="space-window"><canvas tabindex="0" aria-label="三维空间，方向键旋转，加减缩放，Shift 加方向键平移"></canvas><div class="markers"></div></div>
       <div class="orbit-tools">${wide?'<button data-cmd="all">全景</button>':''}<button data-cmd="spin" aria-pressed="false">自转</button><button data-cmd="out" aria-label="缩小">−</button><button data-cmd="reset">复位</button><button data-cmd="in" aria-label="放大">＋</button></div>`;
     let canvas=host.querySelector('canvas'),paint;
@@ -82,6 +82,10 @@
     function fallback(){
       const next=canvas.cloneNode();canvas.replaceWith(next);canvas=next;
       paint=software(canvas);host.dataset.renderer='cpu';draw();
+    }
+    if(walking){
+      host.querySelector('.orbit-tools').hidden=true;
+      canvas.setAttribute('aria-label','核间距走廊，W 或向上靠近，S 或向下后退');
     }
     if(!paint){
       paint=software(canvas);host.dataset.renderer='cpu';
@@ -110,7 +114,7 @@
       for(const [x,y,z,r,c,a=1,group] of points){
         if(wide&&!panoramic&&!travel&&group!==home[4])continue;
         const [u,v,d]=project(x,y,z);
-        if(d<=.12||d>origin[3]+(panoramic||travel?30:4))continue;
+        if(d<=.12||d>(walking?35:origin[3]+(panoramic||travel?30:4)))continue;
         const size=Math.min(w*.28,Math.max(.8*dpr,r*f/d));
         if(u>=-size&&u<=w+size&&v>=-size&&v<=h+size)rows.push([u,v,d,size,c,a]);
       }
@@ -154,7 +158,7 @@
       zoom=clamp(zoom*z,.45,3);request();
     }
     panel.onpointerdown=e=>{
-      if(e.target!==canvas||pointer.size>=2)return;
+      if(walking||e.target!==canvas||pointer.size>=2)return;
       panel.setPointerCapture(e.pointerId);pointer.set(e.pointerId,e);
     };
     panel.onpointermove=e=>{
@@ -167,8 +171,9 @@
       pointer.set(e.pointerId,e);
     };
     panel.onlostpointercapture=panel.onpointerup=panel.onpointercancel=e=>pointer.delete(e.pointerId);
-    panel.onwheel=e=>{e.preventDefault();adjust(0,0,Math.exp(-e.deltaY*.001))};
+    panel.onwheel=e=>{if(walking)return;e.preventDefault();adjust(0,0,Math.exp(-e.deltaY*.001))};
     panel.onkeydown=e=>{
+      if(walking)return;
       const d={ArrowUp:[0,-16,1],ArrowDown:[0,16,1],ArrowLeft:[-16,0,1],ArrowRight:[16,0,1],'+':[0,0,1.2],'=':[0,0,1.2],'-':[0,0,1/1.2]}[e.key];
       if(d){e.preventDefault();adjust(...d,e.shiftKey)}
     };
@@ -181,7 +186,10 @@
     };
     let home=origin;
     new ResizeObserver(draw).observe(panel);
-    const api={pause,draw,panorama(animate){focus([0,0,0,20],animate)},
+    const api={pause,draw,walk(z,data){
+      if(!walking||!Number.isFinite(z))return;
+      yaw=0;pitch=.055;zoom=.82;dx=0;dy=0;origin=target=[0,1.56,z,0];points=data;draw();
+    },panorama(animate){focus([0,0,0,20],animate)},
       closeUp(){if(target[3]>14)focus(home)},
       quality(v){low=v;draw()},set(data){points=data;draw()},
       look(next,animate){home=next;focus(next,animate)},
