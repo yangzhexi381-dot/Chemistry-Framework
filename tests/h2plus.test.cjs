@@ -110,3 +110,23 @@ test('H2+ software: invalid distances, curve requests and density inputs fail ex
   assert.throws(()=>model.density({R:2,x:NaN}));
   assert.throws(()=>model.density({R:2,x:0,state:'unknown'}));
 });
+
+test('corridor position maps reversibly and monotonically to supported nuclear distances',()=>{
+  const walk=require('../src/h2plus-corridor.js');
+  close(walk.position(0),8);close(walk.position(walk.run),.45);
+  close(walk.position(walk.station(2.49)),2.49);
+  close(walk.position(-1),8);close(walk.position(walk.run+1),.45);
+  assert.ok(walk.position(8)>walk.position(16));
+  assert.ok(model.solve(walk.position(0)).bonding.totalEnergy>model.solve(2.49).bonding.totalEnergy);
+  assert.ok(model.solve(walk.position(walk.run)).bonding.totalEnergy>model.solve(2.49).bonding.totalEnergy);
+});
+
+test('signed corridor field matches density numerically and preserves parity',()=>{
+  for(const k of ['bonding','antibonding']){
+    const sample=model.orbital(2.49,k);
+    close(sample(.45,.4,.1)**2,model.density({R:2.49,state:k,x:.45,y:.4,z:.1}));
+    close(sample(.45,.4,.1),sample(-.45,.4,.1)*(k==='bonding'?1:-1));
+    assert.throws(()=>sample(Infinity));
+  }
+  close(model.orbital(2.49,'antibonding')(0,.4,.1),0);
+});

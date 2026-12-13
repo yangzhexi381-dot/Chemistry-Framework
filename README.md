@@ -14,6 +14,8 @@
 
 还可从五个尺度区域进入 [水分子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/water)、[氢分子离子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/h2plus) 和 [气相反应舱](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/gas)。选择学习模式或访问 #explore 返回原工作台。详见[体系注册和观察器](docs/CHEMICAL_UNIVERSE.md)。
 
+在 H₂⁺ 观察器可进入「核间距走廊」：向前走缩短 R，用同一 1s LCAO 模型对照总能量、概率密度和波函数相位。键盘 W/S、触屏按钮和滑条均可操作。
+
 学习模式提供知识图谱、知识体系、科学模型、科学问题与证据和 CF Literature。全局检索直接打开知识节点、课程小节或已有模型；学科和第一性原理导航共享同一批知识节点。最近学习记录只保存在当前浏览器。另可直接返回 [FE 研究所](https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute)。
 
 [工作台架构与数据协议](docs/WORKSPACE_V06.md) · [工程验收记录](docs/QA_REPORT.md)

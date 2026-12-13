@@ -165,6 +165,7 @@
     const card=byId(gas?'n2o4-physical-model':'h2plus-calculation');
     const slot=document.createComment(s.id);
     card.before(slot);
+    const corridor=gas?null:CFCorridor.mount(host,low);
     const stage=document.createElement('div');
     stage.className='detector';
     host.append(stage);
@@ -178,15 +179,19 @@
     });
     card.addEventListener('change',()=>clearTimeout(timer),true);
     return {...device,
+      pause(){device.pause();corridor?.pause()},
+      quality(v){device.quality(v);corridor?.quality(v)},
       show(value){
         host.hidden=false;
         host.append(card);
         device.quality(value);
+        corridor?.quality(value);
         byId(gas?'phys-run':'h2-run').click();
       },
       hide(){
         clearTimeout(timer);
         device.pause();
+        corridor?.pause();
         slot.after(card);
         host.hidden=true;
       }};
