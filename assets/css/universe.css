@@ -143,3 +143,23 @@
 .passage-plot text:last-child{fill:#ffbf83}
 #h2-walk-energy{display:block;font:.83rem/1.55 monospace;color:#bdeede}
 @media(max-width:800px){.passage-layout{display:block}.passage-layout .console{margin:.65rem 0}}
+
+/* Observation instruments retain a neutral surround for scientific colors. */
+.volume {
+  --instrument-light: #203e54;
+  --instrument-edge: #080f1a;
+  background: radial-gradient(ellipse at 41% 28%, var(--instrument-light), #102032 52%, var(--instrument-edge) 98%);
+  border-color: #365367;
+  box-shadow: inset 0 1px #90b9d02b, 0 14px 36px #0309104d;
+}
+.volume[data-setting="1"], .volume[data-setting="4"] { --instrument-light: #1c414a; }
+.volume[data-setting="2"] { --instrument-light: #283957; }
+.volume[data-setting="3"] { --instrument-light: #274458; }
+.volume[data-setting="atlas"] { --instrument-light: #254157; }
+.passage-view { --instrument-light: #244957; }
+.space-window::before, .space-window::after { z-index: 1; opacity: .62; }
+#cosmos .markers a {
+  border-color: #678fa0;
+  background: #0b1c29e8;
+  box-shadow: 0 3px 12px #040c16a1, inset 0 1px #bae5f32a;
+}

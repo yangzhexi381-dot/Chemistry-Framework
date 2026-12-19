@@ -2,7 +2,7 @@ import {
   apply,bases,character,characterTable,decisionPath,describe,determinant,equal,frame,generateGroup,identity,
   molecules,multiply,order,rotation,permutation,representationMatrix,residual,symmetryElements,transpose
 } from '../src/models/molecular-symmetry.mjs?v=phase-b';
-import {createView} from './view.mjs?v=070';
+import {createView} from './view.mjs?v=spatial-uhd';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);

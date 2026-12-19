@@ -19,6 +19,9 @@
 
   // These positions are navigation anchors, independent of physical coordinates.
   const sites=[[-5,2.45,-2],[4.65,2.45,1],[0,0,0],[-4.6,-2.85,1.3],[5.15,-3.2,-.6]];
+  const atlasMesh=sites.flatMap(([a,b,c],group)=>CFSpace.setting(group).map(face=>({
+    ...face,group,vertices:face.vertices.map(([x,y,z])=>[x+a,y+b,z+c])
+  })));
   let world,refreshChain,water,volume,vessel,previous;
   function scene(){
     if(!world||atlas.hidden||main.hidden)return;
@@ -29,7 +32,7 @@
       const [a,b,c]=sites[i];
       for(const [x,y,z,...tail] of group)points.push([x+a,y+b,z+c,tail[0],tail[1],tail[2]??1,i]);
     });
-    world.set(points);
+    world.set(points,atlasMesh);
   }
   function overview(i) {
     const {realms,systems}=registry;
@@ -73,6 +76,7 @@
     const panorama=!location.hash||location.hash==='#universe';
     if(previous!==i||!panorama)world.look([...sites[i],i===1?4.4:5.75,i],previous!==undefined&&!panorama);
     world.onFocus=wide=>{
+      byId('scope').dataset.setting=wide?'atlas':String(i);
       atlas.querySelector('.world-key').textContent=wide?'全景 · 点击对象标签靠近，或直接调节位点数。青 + 与橙 − 表示 π 链轨道相位。':key;
     };
     if(panorama)world.panorama(previous!==undefined);
@@ -138,9 +142,9 @@
     const host=document.createElement('div');
     byId('instruments').append(host);
     if(s.view==='chain'){
-      host.innerHTML='<div class="world-layout"><div><div class="volume"></div><p>青 + · 橙 − · 白点为位点。拖动旋转，捏合缩放。</p></div><div class="console"></div></div>';
+      host.innerHTML='<div class="world-layout"><div><div class="volume" data-setting="2"></div><p>青 + · 橙 − · 白点为位点。拖动旋转，捏合缩放。</p></div><div class="console"></div></div>';
       const view=CFSpace.viewer(host.querySelector('.volume'));
-      const refresh=CFSpace.controls(host.querySelector('.console'),()=>view.set(CFSpace.glyph(low)));
+      const refresh=CFSpace.controls(host.querySelector('.console'),()=>view.set(CFSpace.glyph(low),CFSpace.setting(2)));
       return {pause:view.pause,quality(v){view.quality(v);refresh()},show(v){host.hidden=false;view.quality(v);refresh()},hide(){view.pause();host.hidden=true}};
     }
     if(s.view==='symmetry'){
@@ -158,7 +162,7 @@
         quality(low);
         if(host.hidden)pause();
       };
-      frame.src='symmetry/?molecule=water&embedded=1';
+      frame.src='symmetry/?molecule=water&embedded=1&quality='+(CFSpatialResolution.isUhd()?'4k':'auto');
       return {pause,quality,show(value){host.hidden=false;quality(value)},hide(){pause();host.hidden=true}};
     }
     const gas=s.view==='chamber';
@@ -197,7 +201,7 @@
       }};
   }
   function density(stage,card) {
-    stage.innerHTML='<div class="volume"></div><details class="slice"><summary>定量对照 · z = 0 截面</summary><canvas aria-label="核间轴平面"></canvas><p></p></details><output></output>';
+    stage.innerHTML='<div class="volume" data-setting="0"></div><details class="slice"><summary>定量对照 · z = 0 截面</summary><canvas aria-label="核间轴平面"></canvas><p></p></details><output></output>';
     const slice=stage.querySelector('.slice');
     function section(R,state){
       const canvas=slice.querySelector('canvas');
@@ -234,7 +238,7 @@
       if(stage.hidden||!stage.offsetWidth)return;
       if(slice.open)section(R,state);
       volume=CFSpace.density(R,state,low);
-      view.set(volume);
+      view.set(volume,CFSpace.setting(0));
       const center=CFModels.h2plus.density({R,state,x:0});
       stage.lastChild.textContent=`R = ${R} a₀ · ${state==='bonding'?'σg':'σu'} · 中点 ρ = ${center.toPrecision(4)} a₀⁻³。金色为核，青点按三维 |ψ|² 网格权重抽样。有限窗口与像素会模糊节点，点不表示轨迹。定量截面见下方。`;
     }
@@ -242,7 +246,7 @@
     return {pause:view.pause,quality(v){view.quality(v);draw()}};
   }
   function chamber(stage,card){
-    stage.innerHTML=`<div class="volume"></div>
+    stage.innerHTML=`<div class="volume" data-setting="4"></div>
       <div class="transport"><button>播放</button><button>归零</button><input aria-label="模拟时间" type="range" min="0" value="0"></div>
       <output></output><p>按当前摩尔分数取整抽样，双点 N₂O₄，单点 NO₂。固定图标总数，位置与容器尺寸仅作示意。全程约 15 秒播放。</p>`;
     const [play,reset]=stage.querySelectorAll('.transport button'),slider=stage.querySelector('input');
@@ -254,7 +258,7 @@
       const r=data.rows[+slider.value],eq=data.equilibrium;
       const count=low?40:80,n=Math.round(count*r.n4Mol/(r.n4Mol+r.n2Mol));
       vessel=CFSpace.gas(n,count);
-      view.set(vessel);
+      view.set(vessel,CFSpace.setting(4));
       const f=v=>Number(v.toPrecision(5)).toString();
       stage.querySelector('output').innerText=`t = ${f(r.timeSec)} s　ξ = ${f(r.extentMol*1000)} mmol　Q = ${f(r.Q)}　ΔᵣG = ${f(r.deltaGJMol/1000)} kJ/mol
 N₂O₄　${f(r.n4Mol*1000)} mmol　${f(r.p4Pa/1e5)} bar　平衡 ${f(eq.n4Mol*1000)} mmol

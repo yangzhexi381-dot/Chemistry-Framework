@@ -13,6 +13,7 @@ const scale=(a,s)=>a.map(x=>x*s);
 const sum=(a,b)=>a.map((x,i)=>x+b[i]);
 export function createView(canvas,{select,redraw,rotateView,zoomView}) {
   const ctx=canvas.getContext('2d');
+  const uhd=globalThis.CFSpatialResolution.isUhd();
   let w=1,h=1,points=[];
   let skipTap=false;
   const pointers=new Map();
@@ -21,9 +22,13 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
   function resize(){
     const size=canvas.getBoundingClientRect();
     w=size.width; h=size.height;
-    const dpr=Math.min(document.body.classList.contains("economy")?1:2,window.devicePixelRatio||1);
-    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);redraw();
+    if(!w||!h)return;
+    const economy=document.body.classList.contains('economy');
+    const {width,height}=globalThis.CFSpatialResolution.bufferSize(w,h,window.devicePixelRatio,economy,uhd);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    canvas.dataset.quality=economy?'economy':uhd?'4k':'auto';
+    ctx.setTransform(width/w,0,0,height/h,0,0);
+    redraw();
   }
   new ResizeObserver(resize).observe(canvas);
   window.addEventListener("labquality",resize);
@@ -79,11 +84,13 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
       ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
     };
-    const glow=ctx.createRadialGradient(w*.48,h*.44,0,w*.48,h*.44,Math.max(w,h)*.72);
-    glow.addColorStop(0,'#25493f');glow.addColorStop(1,'#102620');
+    const glow=ctx.createRadialGradient(w*.39,h*.28,0,w*.48,h*.44,Math.max(w,h)*.68);
+    glow.addColorStop(0,'#315e52');
+    glow.addColorStop(.53,'#1a3833');
+    glow.addColorStop(1,'#0b211d');
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-    ctx.fillStyle='#e6f2df13';
-    for(let x=16;x<w;x+=23)for(let y=16;y<h;y+=23)ctx.fillRect(x,y,1,1);
+    ctx.fillStyle='#e5f5e21a';
+    for(let x=12;x<w;x+=24)for(let y=12;y<h;y+=24)ctx.fillRect(x,y,1,1);
 
     if(state.guides){
       const {op}=state;
@@ -92,7 +99,9 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
         const b=unit(cross(op.axis,a));
         const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>project(sum(scale(a,x*radius*.94),scale(b,y*radius*.94))));
         ctx.beginPath();corners.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
-        ctx.fillStyle='#9fd9aa29';ctx.fill();ctx.strokeStyle='#99d1ad90';ctx.lineWidth=1;ctx.stroke();
+        const glass=ctx.createLinearGradient(corners[0].x,corners[0].y,corners[2].x,corners[2].y);
+        glass.addColorStop(0,'#abefd43d');glass.addColorStop(1,'#6cb08d17');
+        ctx.fillStyle=glass;ctx.fill();ctx.strokeStyle='#a8d9bd9a';ctx.lineWidth=1;ctx.stroke();
       }
       if(op.axis&&op.type!=='sigma'){
         const top=project(scale(op.axis,radius*1.32)),bottom=project(scale(op.axis,-radius*1.32));
@@ -117,13 +126,26 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
       layers.push({kind:'bond',z:(a.z+mid.z)/2,a,b:mid},{kind:'bond',z:(b.z+mid.z)/2,a:mid,b});
     }
     for(const item of layers.sort((a,b)=>a.z-b.z)){
-      if(item.kind==='bond'){line(item.a,item.b,'#0e2824',6);line(item.a,item.b,'#91b6a5',3.6);continue;}
+      if(item.kind==='bond'){
+        const {a,b}=item;
+        const span=Math.max(1,gap(a,b)),width=Math.max(4,(a.r??b.r)*.18);
+        const nx=(b.y-a.y)*width/span,ny=(a.x-b.x)*width/span;
+        const alloy=ctx.createLinearGradient(a.x-nx,a.y-ny,a.x+nx,a.y+ny);
+        alloy.addColorStop(0,'#153733');alloy.addColorStop(.36,'#c8e3d5');
+        alloy.addColorStop(.64,'#719d91');alloy.addColorStop(1,'#234943');
+        ctx.lineCap='round';line(a,b,alloy,width*2);ctx.lineCap='butt';
+        continue;
+      }
       const {p}=item;
       const [light,tone,shade]=colors[model.atoms[p.index].element];
-      const gradient=ctx.createRadialGradient(p.x-p.r*.35,p.y-p.r*.43,p.r*.08,p.x,p.y,p.r);
-      gradient.addColorStop(0,light);gradient.addColorStop(.58,tone);gradient.addColorStop(1,shade);
+      const gradient=ctx.createRadialGradient(p.x-p.r*.37,p.y-p.r*.42,p.r*.035,p.x,p.y,p.r);
+      gradient.addColorStop(0,'#fbfff6');gradient.addColorStop(.22,light);
+      gradient.addColorStop(.52,tone);gradient.addColorStop(.89,shade);gradient.addColorStop(1,'#1a3935');
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fillStyle=gradient;ctx.fill();
-      if(p.index===state.atom){ctx.strokeStyle='#f9ee94';ctx.lineWidth=2;ctx.stroke();}
+      if(p.index===state.atom){
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r+2.4,0,2*Math.PI);
+        ctx.strokeStyle='#f9ee94';ctx.lineWidth=1.6;ctx.stroke();
+      }
     }
     if(state.overlay){
       // Show only the tracked atom on dense cages to keep the endpoint legible.

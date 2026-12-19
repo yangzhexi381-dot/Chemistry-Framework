@@ -280,3 +280,9 @@ Tools: GitHub connector (repository/branch/commit/Actions reads and PR creation)
 - 83 项 Node 测试和 JavaScript 语法检查通过。新增回归检查从目录可达全部六章、已有七个结构模型，以及每个教材链接的真实小节 ID。
 - Chromium 完成首页到目录、势阱模型和教材来回导航，原有条目、图谱和物理化学课程的浏览器回归通过。响应式 harness 在 390、768 和 1280 px 无横向溢出。
 - 主分支 push 使用检出的提交执行浏览器验收，Pages 工作流成功后再检查线上地址。
+
+## 三维渲染与 UHD
+
+- 基线 main 为 `ece3938781e7a337c16c97cf127830c432cb36a2`。五区全景、体系观察器、核间距走廊、原子轨道及分子对称性实验室使用共享 UHD 画布预算。绘制层整理受光、几何边缘和深度遮挡。
+- 105 项 Node 测试、JavaScript 语法检查和 `git diff --check` 通过。Chromium 的空间、观察器、走廊、分子对称性、课程和 Literature 回归均通过。响应式 harness 在 390、768 和 1280 px 宽度通过，观察器另验 844 × 390 px 横屏。
+- 浏览器验收测量各路由内 16:9 画布的 3840 × 2160 实际像素及 WebGL 绘图缓冲，检查水分子嵌入画质、FE 同源画质偏好、低画质切换和移动端 Canvas 回退。触摸、键盘移动、气相播放、轨道选态和原有模型读数通过。真机图形性能仍待测量。
