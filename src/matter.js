@@ -9,15 +9,57 @@
   function line(points,a,b,r=.013,c='6199ae',steps=32){
     for(let i=0;i<=steps;i++)points.push([...a.map((x,j)=>x+(b[j]-x)*i/steps),r,c,.8]);
   }
-  function box(points,lo,hi){
-    for(let k=0;k<8;k++)for(let j=0;j<3;j++)if(!(k>>j&1)){
-      const a=lo.map((v,i)=>k>>i&1?hi[i]:v),b=a.slice();b[j]=hi[j];
-      line(points,a,b,.008,'8aaebd',46);
+  function quad(mesh,a,b,c,d,color,alpha=1){
+    mesh.push({vertices:[a,b,c,d],color,alpha});
+  }
+  function block(mesh,[x,y,z],[u,v,w],[top,front,side]){
+    quad(mesh,[x,v,z],[u,v,z],[u,v,w],[x,v,w],top);
+    quad(mesh,[x,y,z],[u,y,z],[u,y,w],[x,y,w],side);
+    quad(mesh,[x,y,w],[u,y,w],[u,v,w],[x,v,w],front);
+    quad(mesh,[x,y,z],[u,y,z],[u,v,z],[x,v,z],side);
+    quad(mesh,[x,y,z],[x,y,w],[x,v,w],[x,v,z],front);
+    quad(mesh,[u,y,z],[u,y,w],[u,v,w],[u,v,z],side);
+  }
+  function floorGrid(mesh,y,x,z,step,appearance){
+    const [base,edge,wall,grid,accent]=appearance;
+    block(mesh,[-x,y-.08,-z],[x,y,z],[base,edge,wall]);
+    const yGrid=y+.001;
+    for(let i=-x+step;i<x-.02;i+=step)
+      quad(mesh,[i,yGrid,-z],[i+.009,yGrid,-z],[i+.009,yGrid,z],[i,yGrid,z],grid);
+    for(let i=-z+step;i<z-.02;i+=step)
+      quad(mesh,[-x,yGrid,i],[x,yGrid,i],[x,yGrid,i+.009],[-x,yGrid,i+.009],grid);
+    for(const side of [-1,1]){
+      const near=side*(z-.025),far=side*(z-.045);
+      quad(mesh,[-x,yGrid,near],[x,yGrid,near],[x,yGrid,far],[-x,yGrid,far],accent);
     }
   }
+  const settings=[
+    ['142f48','28465d','102238','26445b','55939d'],
+    ['1a353c','395a5b','102a33','36535a','689d97'],
+    ['182c40','304760','0f2034','2b4661','638cab'],
+    ['243b4d','4a6272','172639','3b5564','92a8b1'],
+    ['19323b','345666','122537','304b58','6eaba5']
+  ].map((appearance,id)=>{
+    const mesh=[];
+    if(id===4){
+      const rails=['759ba9','3e606d','253f55'];
+      for(const y of [-.91,.91]){
+        for(const x of [-1.44,1.44])
+          block(mesh,[x-.018,y-.016,-.91],[x+.018,y+.016,.91],rails);
+        for(const z of [-.91,.91])
+          block(mesh,[-1.44,y-.016,z-.018],[1.44,y+.016,z+.018],rails);
+      }
+      for(const x of [-1.44,1.44])for(const z of [-.91,.91])
+        block(mesh,[x-.02,-.91,z-.02],[x+.02,.91,z+.02],rails);
+      floorGrid(mesh,-.94,1.51,.98,.29,appearance);
+    }else{
+      const halfWidth=id===2?1.86:1.58,halfDepth=id===0?1.18:1.34;
+      floorGrid(mesh,id===3?-1:-1.25,halfWidth,halfDepth,.28,appearance);
+    }
+    return mesh;
+  });
   function gas(n,count){
     const pts=[],rand=random();
-    box(pts,[-1.44,-.91,-.91],[1.44,.91,.91]);
     for(let i=0;i<count;i++){
       const k=i*37%count,x=(k%5-2)*.54+(rand()-.5)*.18,
         y=(Math.floor(k/5)%4-1.5)*.42+(rand()-.5)*.18,
@@ -86,9 +128,9 @@
   function surface(){
     const pts=[];
     for(let j=0;j<2;j++)for(let i=-3;i<=3;i++)for(let k=-2;k<=2;k++)
-      pts.push([i*.4,-.3-j*.4,k*.4,.193,'8096ae']);
+      pts.push([i*.4,-.3-j*.4,k*.4,.193,j?'5d778b':'9cb3c7']);
     for(let i=0;i<9;i++)pts.push([i%3-1,.21+(i*7%9)*.105,Math.sin(i*4)*.78,.105,'b1efff']);
     return pts;
   }
-  Object.assign(CFSpace,{gas,chain,density,water,surface});
+  Object.assign(CFSpace,{gas,chain,density,water,surface,quad,block,setting:id=>settings[id]});
 })();

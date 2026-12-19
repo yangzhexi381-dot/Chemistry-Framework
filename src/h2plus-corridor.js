@@ -59,20 +59,26 @@
       <text x="113" y="147" fill="#8feede">σg</text><text x="159" y="147" fill="#ffbf83">σu*</text>`;
     }
     drawAxes();
-    const geometry=[];
-    // Floor rails and overhead ribs are fixed in the walker's XYZ world.
-    for(let z=5;z>=-41;z-=.22)for(const x of [-2.55,-1.66,1.66,2.55]){
-      geometry.push([x,-.06,z,Math.abs(x)<2?.022:.035,Math.abs(x)<2?'57a3a4':'3e5b78',.9]);
-    }
-    for(let z=2;z>=-40;z-=2) {
-      const mark=Math.round((2-z)/2)%4===0;
-      for(let i=0;i<=22;i++){
-        const x=-2.55+i*5.1/22;
-        geometry.push([x,-.065,z,mark?.026:.015,mark?'90bebc':'465e73',mark?.89:.65]);
-        if(mark)geometry.push([x,2.65+.28*(1-x*x/6.5025),z,.028,'527789',.9]);
+    const geometry=[],mesh=[];
+    const frameMaterial=['8299a1','264454','385b68'];
+    const ledMaterial=['74bebb','285966','3f6c76'];
+    // Fixed exhibition geometry on the path through parameter space.
+    for(let z=6;z>=-42;z-=2){
+      const major=Math.round((6-z)/2)%4===2;
+      const panel=major?'1b3749':z%4===2?'112a3e':'122c40';
+      CFSpace.quad(mesh,[-2.55,-.09,z],[2.55,-.09,z],[2.55,-.09,z-2],[-2.55,-.09,z-2],panel);
+      CFSpace.quad(mesh,[-2.55,-.085,z],[2.55,-.085,z],[2.55,-.085,z-.024],[-2.55,-.085,z-.024],major?'7eaaad':'38546a');
+      if(!major)continue;
+      for(const side of [-1,1]){
+        const x=side*2.55;
+        CFSpace.block(mesh,[x-.055,-.09,z-.067],[x+.055,2.76,z+.067],frameMaterial);
+        CFSpace.block(mesh,[x-.065,2.73,z-.08],[x+.065,2.79,z+.08],ledMaterial);
       }
-      if(mark)for(let y=.14;y<2.72;y+=.17)for(const x of [-2.55,2.55])
-        geometry.push([x,y,z,.038,'56838e',.9]);
+      CFSpace.block(mesh,[-2.55,2.75,z-.057],[2.55,2.83,z+.057],frameMaterial);
+      CFSpace.quad(mesh,[-1.4,2.744,z-.033],[1.4,2.744,z-.033],[1.4,2.744,z+.033],[-1.4,2.744,z+.033],'8ac6c5');
+    }
+    for(const x of [-2.55,-1.66,1.66,2.55]){
+      CFSpace.block(mesh,[x-.025,-.08,-44],[x+.025,-.035,6],Math.abs(x)<2?ledMaterial:frameMaterial);
     }
     for(const row of curve)for(const k of ['bonding','antibonding']){
       geometry.push([k==='bonding'?-2.18:2.18,.16+2.04*(row[k].totalEnergy-eMin)/(eMax-eMin),
@@ -96,7 +102,7 @@
             asPhase&&psi<0?'ff9b66':asPhase?'89eade':'91cfe9',.19+visible*.75]);
         }
       coords.push([-R*scale/2,1.25,z,.105,'ffcb6f'],[R*scale/2,1.25,z,.105,'ffcb6f']);
-      view.walk(-s,[...geometry,...coords]);
+      view.walk(-s,[...geometry,...coords],mesh);
       slider.value=s; slider.setAttribute('aria-valuetext',R.toFixed(2)+' a₀');
       stage.dataset.R=R.toFixed(2);stage.dataset.orbital=k;stage.dataset.field=field.value;
       ROut.value=R.toFixed(2)+' a₀';

@@ -23,7 +23,18 @@ const n=(page-1+(e.key==='ArrowRight'?1:6))%7;
 location.hash='#model.structure.'+M.catalog[n].id;go(n+1);$$('.sc-mode-tabs button')[n].focus();
 }));
 function seg(id,callback){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');callback(b.dataset.val)})}
-function cv(id){let c=$('#'+id),rect=c.getBoundingClientRect(),w=Math.max(60,rect.width),h=Math.max(60,rect.height),d=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}let x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w,h}}
+const spatialUhd=CFSpatialResolution.isUhd();
+function cv(id){
+  const canvas=$('#'+id),rect=canvas.getBoundingClientRect();
+  const w=Math.max(60,rect.width),h=Math.max(60,rect.height);
+  const uhd=id==='orbitalCanvas'&&spatialUhd;
+  const {width,height}=CFSpatialResolution.bufferSize(w,h,window.devicePixelRatio,false,uhd);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  if(id==='orbitalCanvas')canvas.dataset.quality=uhd?'4k':'auto';
+  const x=canvas.getContext('2d');
+  x.setTransform(width/w,0,0,height/h,0,0);
+  return {x,w,h};
+}
 function grid(ctx,w,h,pad=30){ctx.strokeStyle='rgba(110,148,185,.12)';ctx.lineWidth=1;for(let i=0;i<7;i++){let yy=pad+i*(h-2*pad)/6;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(w-pad,yy);ctx.stroke()}for(let i=0;i<11;i++){let xx=pad+i*(w-2*pad)/10;ctx.beginPath();ctx.moveTo(xx,pad);ctx.lineTo(xx,h-pad);ctx.stroke()}}
 function line(ctx,pts,color,width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}
 function textAt(ctx,txt,x,y,color=C.muted,size=12,align='left'){ctx.fillStyle=color;ctx.font=`${size}px Inter,system-ui,"Microsoft YaHei"`;ctx.textAlign=align;ctx.fillText(txt,x,y);ctx.textAlign='left'}
@@ -41,7 +52,38 @@ function radialCDF(type){let max=orbSpec[type].max,arr=[0],sum=0,N=900;for(let i
 let orbit='2p',cloud={},orbYaw=-.73,orbPitch=-.68,autoOrb=true;$('#orbSelect').onchange=e=>{orbit=e.target.value;let s=orbSpec[orbit];$('#orbQuantum').textContent=`n=${s.n}, l=${s.l}, m=${s.m}`;$('#rNodes').textContent=s.rnode;$('#aNodes').textContent=s.anode;drawOrbital();drawRadial()};$('#orbSpin').onclick=()=>{autoOrb=!autoOrb;$('#orbSpin').classList.toggle('on',autoOrb);$('#orbSpin').textContent=autoOrb?'⟳ 自动旋转':'▶ 开启旋转'};$('#orbReset').onclick=()=>{orbYaw=-.73;orbPitch=-.68;drawOrbital()};
 let drag=false,oldx=0,oldy=0;$('#orbitalCanvas').addEventListener('pointerdown',e=>{drag=true;oldx=e.clientX;oldy=e.clientY;e.target.setPointerCapture(e.pointerId)});$('#orbitalCanvas').addEventListener('pointerup',()=>drag=false);$('#orbitalCanvas').addEventListener('pointermove',e=>{if(!drag)return;orbYaw+=(e.clientX-oldx)*.009;orbPitch=Math.max(-1.5,Math.min(1.5,orbPitch+(e.clientY-oldy)*.008));oldx=e.clientX;oldy=e.clientY;drawOrbital()});
 function sampleCloud(type){if(cloud[type])return cloud[type];let cdf=radialCDF(type),max=orbSpec[type].max,points=[];for(let k=0;k<2600;k++){let rr=Math.random(),lo=0,hi=cdf.length-1;while(lo<hi){let mid=(lo+hi)>>1;if(cdf[mid]<rr)lo=mid+1;else hi=mid}let r=max*(lo+.5)/(cdf.length-1);let u,phi,angular;do{u=2*Math.random()-1;angular=Yang(type,u)}while(Math.random()>angular*angular);phi=Math.random()*Math.PI*2;let st=Math.sqrt(1-u*u);points.push([r*st*Math.cos(phi),r*st*Math.sin(phi),r*u,Math.sign(Rrad(type,r)*angular)||1,r])}return cloud[type]=points}
-function drawOrbital(){if(page!==2)return;let{x:c,w,h}=cv('orbitalCanvas');c.clearRect(0,0,w,h);let pts=sampleCloud(orbit),m=orbSpec[orbit].max,scale=Math.min(w,h)*.37/(m*.62),cy=Math.cos(orbYaw),sy=Math.sin(orbYaw),cp=Math.cos(orbPitch),sp=Math.sin(orbPitch);let pp=pts.map(([x,y,z,sign,r])=>{let xx=x*cy-z*sy,zz=x*sy+z*cy,yy=y*cp-zz*sp,depth=y*sp+zz*cp;let p=1/(1+depth/m*.35);return [w/2+xx*scale*p,h/2-yy*scale*p,depth,sign,r,p]}).sort((a,b)=>b[2]-a[2]);c.strokeStyle='#a3c1dc30';c.lineWidth=1;[[1,0,0],[0,1,0],[0,0,1]].forEach((axis,j)=>{let [x,y,z]=axis;let xx=x*cy-z*sy,zz=x*sy+z*cy,yy=y*cp-zz*sp;line(c,[[w/2,h/2],[w/2+xx*48,h/2-yy*48]],'#8aa9bf7b',1);textAt(c,['x','y','z'][j],w/2+xx*55,h/2-yy*55,C.muted,11)});for(let [x,y,z,s,r,p]of pp){dot(c,x,y,1.1*p*(w<360?.78:1),s>0?'#55e0c5':'#ef92df',Math.max(.15,Math.min(.85,.62+(z/m)*.2)))}c.shadowBlur=16;c.shadowColor=C.amber;dot(c,w/2,h/2,3,C.amber);c.shadowBlur=0;textAt(c,'|ψ|² · 概率采样',14,23,C.muted,11);textAt(c,'a₀ 作为距离单位',14,h-14,C.muted,11)}
+function drawOrbital(){
+  if(page!==2)return;
+  const {x:c,w,h}=cv('orbitalCanvas');
+  const m=orbSpec[orbit].max,scale=Math.min(w,h)*.37/(m*.62);
+  const cy=Math.cos(orbYaw),sy=Math.sin(orbYaw),cp=Math.cos(orbPitch),sp=Math.sin(orbPitch);
+  const project=([x,y,z])=>{
+    const xx=x*cy-z*sy,zz=x*sy+z*cy,yy=y*cp-zz*sp,depth=y*sp+zz*cp;
+    const p=1/(1+depth/m*.35);
+    return [w/2+xx*scale*p,h/2-yy*scale*p,depth,p];
+  };
+  const light=c.createRadialGradient(w*.42,h*.4,0,w*.5,h*.48,Math.max(w,h)*.66);
+  light.addColorStop(0,'#20394d');light.addColorStop(.58,'#13263a');light.addColorStop(1,'#091423');
+  c.fillStyle=light;c.fillRect(0,0,w,h);
+  grid(c,w,h,32);
+  for(const [axis,label] of [[0,'x'],[1,'y'],[2,'z']]){
+    const to=[0,0,0];to[axis]=m*.58;
+    const from=to.map(value=>-value);
+    line(c,[project(from),project(to)],'#8eb0cb60',.9);
+    const [x,y]=project(to);
+    textAt(c,label,x+4,y-4,'#b0cbdf',11);
+  }
+  const projected=sampleCloud(orbit).map(point=>[...project(point),point[3]]).sort((a,b)=>b[2]-a[2]);
+  for(const [x,y,depth,p,sign] of projected){
+    const near=.5-depth/(2*m);
+    dot(c,x,y,(.72+near*.52)*p*(w<360?.82:1),sign>0?'#65ecd8':'#f49ae2',.28+near*.55);
+  }
+  const core=c.createRadialGradient(w/2,h/2,.7,w/2,h/2,10);
+  core.addColorStop(0,'#fffbd5');core.addColorStop(.32,'#fac677');core.addColorStop(1,'#edb66000');
+  dot(c,w/2,h/2,10,core);
+  textAt(c,'|ψ|² · 概率采样',14,23,'#bed4e2',11);
+  textAt(c,'a₀ 作为距离单位',14,h-14,'#bed4e2',11);
+}
 function drawRadial(){if(page!==2)return;let{x:c,w,h}=cv('radialCanvas');c.clearRect(0,0,w,h);grid(c,w,h,30);let left=37,right=w-13,top=20,bottom=h-30,max=orbSpec[orbit].max;let values=[];for(let i=0;i<=400;i++){let r=max*i/400,R=Rrad(orbit,r);values.push([r,r*r*R*R])}let vmax=Math.max(...values.map(v=>v[1]))*1.16;line(c,values.map(v=>[left+v[0]/max*(right-left),bottom-v[1]/vmax*(bottom-top)]),C.blue,2.6);textAt(c,'P(r)',12,18,C.blue,12);textAt(c,'r / a₀',right,h-8,C.muted,11,'right');if(orbSpec[orbit].rnode){let nr=orbit==='2s'?2:6,x=left+nr/max*(right-left);c.setLineDash([5,3]);line(c,[[x,top],[x,bottom]],C.amber,1);c.setLineDash([]);textAt(c,`r=${nr} (径向节点)`,Math.min(right-105,x+5),top+11,C.amber,10)}for(let i=0;i<=4;i++)textAt(c,(max*i/4).toFixed(0),left+(right-left)*i/4,bottom+14,C.muted,10,'center')}
 // multi-electron spectra
 let config='pd',chosen=0,terms=[];const Lname=['S','P','D','F','G'];seg('termConfig',v=>{config=v;chosen=0;renderTerms()});function renderTerms(){terms=M.allowedTerms(config);let grid=$('#termGrid');grid.innerHTML='';terms.forEach((t,i)=>{let b=document.createElement('button');b.innerHTML=`<sup>${2*t.S+1}</sup>${Lname[t.L]}`;b.className=i===chosen?'on':'';b.onclick=()=>{chosen=i;renderTerms()};grid.append(b)});let t=terms[chosen],js=[];for(let j=Math.abs(t.L-t.S);j<=t.L+t.S;j++)js.push(j);$('#Lval').textContent='L = '+t.L;$('#Sval').textContent='S = '+t.S;$('#Jval').textContent=js.join(', ');drawTerms()}
@@ -75,6 +117,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(entries=>activate(
 else activate(true);
 window.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else if(active&&!raf)raf=requestAnimationFrame(frame)});
 window.addEventListener('resize',()=>{if(active)requestAnimationFrame(drawAll)});
+new ResizeObserver(()=>{if(active)drawOrbital()}).observe($('#orbitalCanvas'));
 window.addEventListener('hashchange',applyHash);
 $('#orbQuantum').textContent='n=2, l=1, m=0';
 renderTerms();go(1);applyHash();
