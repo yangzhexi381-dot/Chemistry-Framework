@@ -286,3 +286,8 @@ Tools: GitHub connector (repository/branch/commit/Actions reads and PR creation)
 - 基线 main 为 `ece3938781e7a337c16c97cf127830c432cb36a2`。五区全景、体系观察器、核间距走廊、原子轨道及分子对称性实验室使用共享 UHD 画布预算。绘制层整理受光、几何边缘和深度遮挡。
 - 105 项 Node 测试、JavaScript 语法检查和 `git diff --check` 通过。Chromium 的空间、观察器、走廊、分子对称性、课程和 Literature 回归均通过。响应式 harness 在 390、768 和 1280 px 宽度通过，观察器另验 844 × 390 px 横屏。
 - 浏览器验收测量各路由内 16:9 画布的 3840 × 2160 实际像素及 WebGL 绘图缓冲，检查水分子嵌入画质、FE 同源画质偏好、低画质切换和移动端 Canvas 回退。触摸、键盘移动、气相播放、轨道选态和原有模型读数通过。真机图形性能仍待测量。
+
+## 空间材质与照明复验
+
+- 基线 main 为 `eafa0a11fc2d99eecaa27c140f050bb006336b7e`。更新化学空间材质、背景照明、走廊透视和分子轮廓。
+- 105 项 Node 测试、JavaScript 语法和 Git 差异检查通过。Chromium 的空间、观察器、走廊和分子对称性回归通过，覆盖 3840 × 2160 的 WebGL 绘图缓冲、Canvas 回退、触屏操作、原有模型读数和 390 px 手机布局。图形性能在实体设备上待测。

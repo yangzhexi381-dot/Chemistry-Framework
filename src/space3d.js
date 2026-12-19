@@ -3,6 +3,7 @@
 (() => {
   const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
   const mix=(a,b,t)=>a+(b-a)*t;
+  const materials=Object.freeze({plain:0,ceramic:1,alloy:2,glass:3,light:4});
   const colors=new Map();
   function rgb(c){
     if(!colors.has(c))colors.set(c,c.match(/../g).map(x=>parseInt(x,16)/255));
@@ -21,20 +22,23 @@
       if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
       gl.attachShader(program,sh);
     }
-    shader(gl.VERTEX_SHADER,`attribute vec3 point; attribute vec4 tint; attribute vec3 shape;
+    shader(gl.VERTEX_SHADER,`attribute vec3 point; attribute vec4 tint; attribute vec3 shape; attribute vec4 finish;
       varying mediump vec4 color;
       varying mediump vec3 surface;
+      varying ${depthPrecision} vec4 material;
       varying ${depthPrecision} float depth;
       void main(){
         depth=point.z;
         gl_Position=vec4(point.xy*depth,depth-.2,depth);
-        color=tint; surface=shape;
+        color=tint; surface=shape; material=finish;
       }`);
     shader(gl.FRAGMENT_SHADER,`${fragmentDepth?'#extension GL_EXT_frag_depth : enable':''}
       precision ${depthPrecision} float;
       varying mediump vec4 color;
       varying mediump vec3 surface;
+      varying ${depthPrecision} vec4 material;
       varying ${depthPrecision} float depth;
+      uniform bool passage;
       void main(){
         float fragDepth=gl_FragCoord.z;
         vec4 shaded=color;
@@ -47,11 +51,35 @@
           }else{
             float key=max(0.,dot(n,normalize(vec3(-.52,-.66,.82))));
             float fill=max(0.,dot(n,normalize(vec3(.76,.26,.49))));
-            float sheen=pow(max(0.,dot(n,normalize(vec3(-.31,-.41,1.)))),33.);
+            float lobe=max(0.,dot(n,normalize(vec3(-.31,-.41,1.))));
+            float sheen=.26*pow(lobe,12.)+.31*pow(lobe,57.);
             float rim=pow(1.-n.z,2.8);
-            shaded.rgb=color.rgb*(.23+.68*key+.22*fill)
-              +vec3(.85,.94,1.)*sheen*.55 + vec3(.13,.23,.32)*rim*(.5+.5*fill);
+            shaded.rgb=color.rgb*(.22+.76*key+.16*fill)
+              +vec3(.85,.94,1.)*sheen + vec3(.19,.29,.37)*rim*fill;
             fragDepth=1.-.1/max(.105,depth-surface.z*n.z);
+          }
+        }else if(material.w>0.){
+          vec3 p=material.xyz;
+          float footprint=max(1.,depth*.09);
+          float falloff=1./footprint;
+          if(material.w<1.5){
+            float grain=sin(p.x*37.+sin(p.z*13.))*sin(p.z*43.+sin(p.y*9.));
+            float glaze=.94+.13*sin(p.x*.74+p.z*.92)+.028*grain*falloff;
+            shaded.rgb*=glaze;
+          }else if(material.w<2.5){
+            float brushes=sin(p.x*49.+p.y*77.+p.z*28.);
+            float band=pow(.5+.5*sin(p.x*2.1+p.y*3.7+p.z*1.44),7.);
+            shaded.rgb=color.rgb*(.93+.041*brushes*falloff)+vec3(.075,.106,.123)*band;
+          }else if(material.w<3.5){
+            float reflection=pow(max(0.,sin(p.x*3.+p.y*4.5-p.z*2.7)),9.);
+            shaded.rgb=mix(color.rgb,vec3(.53,.83,.87),reflection*.52);
+            shaded.a*=.46+.75*reflection;
+          }else{
+            shaded.rgb=color.rgb*(.95+.11*sin(p.x*10.+p.z*5.));
+          }
+          if(passage){
+            float mist=smoothstep(7.,30.,depth);
+            shaded.rgb=mix(shaded.rgb,vec3(.078,.133,.171),mist*.68);
           }
         }
         ${fragmentDepth?'gl_FragDepthEXT=fragDepth;':''}
@@ -60,11 +88,12 @@
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
+    const passage=gl.getUniformLocation(program,'passage');
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    for(const [name,size,offset] of [['point',3,0],['tint',4,12],['shape',3,28]]){
+    for(const [name,size,offset] of [['point',3,0],['tint',4,12],['shape',3,28],['finish',4,40]]){
       const attribute=gl.getAttribLocation(program,name);
       gl.enableVertexAttribArray(attribute);
-      gl.vertexAttribPointer(attribute,size,gl.FLOAT,false,40,offset);
+      gl.vertexAttribPointer(attribute,size,gl.FLOAT,false,56,offset);
     }
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -72,22 +101,23 @@
     gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     const corners=[[-1,-1],[1,-1],[-1,1],[-1,1],[1,-1],[1,1]];
     let data=new Float32Array(0);
-    return rows=>{
-      if(data.length<rows.length*90)data=new Float32Array(Math.ceil(rows.length*1.12)*90);
+    return (rows,_scale,walking)=>{
+      if(data.length<rows.length*126)data=new Float32Array(Math.ceil(rows.length*1.12)*126);
       let offset=0;
-      function vertex(x,y,d,color,a,u,v,r){
+      function vertex(x,y,d,color,a,u,v,r,worldX=0,worldY=0,worldZ=0,material=0){
         data[offset++]=2*x/canvas.width-1;
         data[offset++]=1-2*y/canvas.height;
         data[offset++]=d;
         data[offset++]=color[0]; data[offset++]=color[1]; data[offset++]=color[2];
         data[offset++]=a;
         data[offset++]=u; data[offset++]=v; data[offset++]=r;
+        data[offset++]=worldX; data[offset++]=worldY; data[offset++]=worldZ; data[offset++]=material;
       }
-      for(const [x,y,d,size,c,a,r] of rows){
+      for(const [x,y,d,size,c,a,r,material] of rows){
         const color=rgb(c);
         if(Array.isArray(x)){
           for(let i=1;i<x.length-1;i++){
-            for(const [px,py,pd] of [x[0],x[i],x[i+1]])vertex(px,py,pd,color,a,0,0,0);
+            for(const [px,py,pd,wx,wy,wz] of [x[0],x[i],x[i+1]])vertex(px,py,pd,color,a,0,0,0,wx,wy,wz,material);
           }
         }else{
           for(const [u,v] of corners)vertex(x+u*size,y+v*size,d,color,a,u,v,r);
@@ -96,18 +126,28 @@
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,offset),gl.DYNAMIC_DRAW);
-      gl.drawArrays(gl.TRIANGLES,0,offset/10);
+      gl.uniform1i(passage,Number(walking));
+      gl.drawArrays(gl.TRIANGLES,0,offset/14);
     };
   }
   function software(canvas){
     const ctx=canvas.getContext('2d');
-    return (rows,scale)=>{
+    return (rows,scale,walking)=>{
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      for(const [x,y,,r,c,a] of rows){
+      for(const [x,y,d,r,c,a,,material] of rows){
         ctx.globalAlpha=a;
         ctx.beginPath();
         if(Array.isArray(x)){
           ctx.fillStyle='#'+c;
+          if(material){
+            const [u,v]=x[0], [endX,endY]=x[2];
+            const light=ctx.createLinearGradient(u,v,endX,endY);
+            light.addColorStop(0,'#'+c);
+            light.addColorStop(.42,material===materials.alloy?'#789393':'#'+c);
+            light.addColorStop(1,material===materials.light?'#'+c:'#101f2b');
+            ctx.fillStyle=light;
+            if(walking)ctx.globalAlpha=a*(1-.50*clamp((d-7)/23,0,1));
+          }
           for(const [i,[u,v]] of x.entries())i?ctx.lineTo(u,v):ctx.moveTo(u,v);
           ctx.closePath();
         }else{
@@ -130,7 +170,7 @@
     for(const b of vertices){
       if((a[2]>=near)!==(b[2]>=near)){
         const fraction=(near-a[2])/(b[2]-a[2]);
-        clipped.push([mix(a[0],b[0],fraction),mix(a[1],b[1],fraction),near]);
+        clipped.push(a.map((value,i)=>i===2?near:mix(value,b[i],fraction)));
       }
       if(b[2]>=near)clipped.push(b);
       a=b;
@@ -174,8 +214,8 @@
         const b=cy*z-sy*x;
         return [cy*x+sy*z,cp*y-sp*b,origin[3]-(sp*y+cp*b)];
       }
-      function project([x,y,d]){
-        return [w*(.5+dx)+x*f/d,h*(.5+dy)-y*f/d,d];
+      function project([x,y,d,...world]){
+        return [w*(.5+dx)+x*f/d,h*(.5+dy)-y*f/d,d,...world];
       }
       const rows=[];
       canvas.dataset.samples=points.length;
@@ -189,15 +229,15 @@
         const size=Math.min(w*.28,Math.max(.73*rasterScale,r*f/d));
         if(u>=-size&&u<=w+size&&v>=-size&&v<=h+size)rows.push([u,v,d,size,c,a,r]);
       }
-      for(const {vertices,color,alpha,group} of faces){
+      for(const {vertices,color,alpha,group,material=materials.plain} of faces){
         if(!visible(group))continue;
-        const clipped=clipNear(vertices.map(p=>camera(...p)));
+        const clipped=clipNear(vertices.map(p=>[...camera(...p),...p]));
         if(clipped.length<3||clipped.every(p=>p[2]>far))continue;
         const projected=clipped.map(project);
         const depth=clipped.reduce((sum,p)=>sum+p[2],0)/clipped.length;
-        rows.push([projected,null,depth,0,color,alpha,0]);
+        rows.push([projected,null,depth,0,color,alpha,0,material]);
       }
-      paint(rows.sort((a,b)=>b[2]-a[2]),rasterScale);
+      paint(rows.sort((a,b)=>b[2]-a[2]),rasterScale,walking);
       for(const [x,y,z,el] of labels){
         const [u,v,d]=project(camera(x,y,z));
         el.hidden=!panoramic||!!travel||d<.2||u<0||v<0||u>w||v>h;
@@ -285,5 +325,5 @@
       }};
     return api;
   }
-  window.CFSpace={viewer};
+  window.CFSpace={viewer,materials};
 })();

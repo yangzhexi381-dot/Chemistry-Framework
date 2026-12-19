@@ -60,25 +60,35 @@
     }
     drawAxes();
     const geometry=[],mesh=[];
-    const frameMaterial=['8299a1','264454','385b68'];
-    const ledMaterial=['74bebb','285966','3f6c76'];
+    const {ceramic,alloy,light}=CFSpace.materials;
+    const frameMaterial=['879d9e','3b5a67','597981'];
+    const ledMaterial=['9adecf','4d9b9c','4e7e8a'];
     // Fixed exhibition geometry on the path through parameter space.
-    for(let z=6;z>=-42;z-=2){
+    for(let z=6;z>=-44;z-=2){
       const major=Math.round((6-z)/2)%4===2;
-      const panel=major?'1b3749':z%4===2?'112a3e':'122c40';
-      CFSpace.quad(mesh,[-2.55,-.09,z],[2.55,-.09,z],[2.55,-.09,z-2],[-2.55,-.09,z-2],panel);
-      CFSpace.quad(mesh,[-2.55,-.085,z],[2.55,-.085,z],[2.55,-.085,z-.024],[-2.55,-.085,z-.024],major?'7eaaad':'38546a');
-      if(!major)continue;
+      const panel=major?'274152':z%4===2?'172d43':'1e374d';
+      CFSpace.quad(mesh,[-2.55,-.09,z],[2.55,-.09,z],[2.55,-.09,z-2],[-2.55,-.09,z-2],panel,1,ceramic);
+      CFSpace.quad(mesh,[-2.55,-.085,z],[2.55,-.085,z],[2.55,-.085,z-.024],[-2.55,-.085,z-.024],major?'789c9d':'38546a',1,alloy);
+      CFSpace.quad(mesh,[-2.55,2.89,z],[2.55,2.89,z],[2.55,2.89,z-2],[-2.55,2.89,z-2],'223b4d',1,ceramic);
       for(const side of [-1,1]){
-        const x=side*2.55;
-        CFSpace.block(mesh,[x-.055,-.09,z-.067],[x+.055,2.76,z+.067],frameMaterial);
-        CFSpace.block(mesh,[x-.065,2.73,z-.08],[x+.065,2.79,z+.08],ledMaterial);
+        const x=side*2.55,baseX=side*1.83;
+        CFSpace.quad(mesh,[x,-.09,z],[x,.53,z],[x,.53,z-2],[x,-.09,z-2],'294757',1,ceramic);
+        CFSpace.quad(mesh,[x,.53,z],[baseX,-.085,z],[baseX,-.085,z-2],[x,.53,z-2],'243c4d',1,alloy);
+        const edge=side*2.25,lip=side*2.28;
+        CFSpace.quad(mesh,[edge,.26,z-.14],[lip,.29,z-.14],[lip,.29,z-1.68],[edge,.26,z-1.68],'6eafaa',1,light);
+        if(major){
+          CFSpace.block(mesh,[x-.06,.53,z-.075],[x+.06,2.82,z+.075],frameMaterial);
+          CFSpace.block(mesh,[x-.075,2.69,z-.086],[x+.075,2.76,z+.086],ledMaterial,light);
+        }
       }
-      CFSpace.block(mesh,[-2.55,2.75,z-.057],[2.55,2.83,z+.057],frameMaterial);
-      CFSpace.quad(mesh,[-1.4,2.744,z-.033],[1.4,2.744,z-.033],[1.4,2.744,z+.033],[-1.4,2.744,z+.033],'8ac6c5');
+      if(major){
+        CFSpace.block(mesh,[-2.55,2.75,z-.071],[2.55,2.83,z+.071],frameMaterial);
+        CFSpace.quad(mesh,[-1.52,2.746,z-.042],[1.52,2.746,z-.042],
+          [1.52,2.746,z+.042],[-1.52,2.746,z+.042],'bce4d4',1,light);
+      }
     }
-    for(const x of [-2.55,-1.66,1.66,2.55]){
-      CFSpace.block(mesh,[x-.025,-.08,-44],[x+.025,-.035,6],Math.abs(x)<2?ledMaterial:frameMaterial);
+    for(const x of [-1.66,1.66]){
+      CFSpace.block(mesh,[x-.028,-.08,-46],[x+.028,-.037,6],ledMaterial,light);
     }
     for(const row of curve)for(const k of ['bonding','antibonding']){
       geometry.push([k==='bonding'?-2.18:2.18,.16+2.04*(row[k].totalEnergy-eMin)/(eMax-eMin),
