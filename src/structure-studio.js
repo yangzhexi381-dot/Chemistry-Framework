@@ -63,8 +63,11 @@ function drawOrbital(){
     return [w/2+xx*scale*p,h/2-yy*scale*p,depth,p];
   };
   const light=c.createRadialGradient(w*.42,h*.4,0,w*.5,h*.48,Math.max(w,h)*.66);
-  light.addColorStop(0,'#20394d');light.addColorStop(.58,'#13263a');light.addColorStop(1,'#091423');
+  light.addColorStop(0,'#2c455c');light.addColorStop(.56,'#182d43');light.addColorStop(1,'#091423');
   c.fillStyle=light;c.fillRect(0,0,w,h);
+  const bounce=c.createRadialGradient(w*.67,h*.7,0,w*.67,h*.7,Math.min(w,h)*.47);
+  bounce.addColorStop(0,'#36727a4d');bounce.addColorStop(1,'#36727a00');
+  c.fillStyle=bounce;c.fillRect(0,0,w,h);
   grid(c,w,h,32);
   for(const [axis,label] of [[0,'x'],[1,'y'],[2,'z']]){
     const to=[0,0,0];to[axis]=m*.58;

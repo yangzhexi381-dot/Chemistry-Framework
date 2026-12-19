@@ -85,10 +85,14 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
     };
     const glow=ctx.createRadialGradient(w*.39,h*.28,0,w*.48,h*.44,Math.max(w,h)*.68);
-    glow.addColorStop(0,'#315e52');
-    glow.addColorStop(.53,'#1a3833');
-    glow.addColorStop(1,'#0b211d');
+    glow.addColorStop(0,'#396b60');
+    glow.addColorStop(.53,'#21443d');
+    glow.addColorStop(1,'#091e1b');
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    const bounce=ctx.createRadialGradient(w*.66,h*.68,0,w*.66,h*.68,Math.min(w,h)*.43);
+    bounce.addColorStop(0,'#5a77743d');
+    bounce.addColorStop(1,'#5a777400');
+    ctx.fillStyle=bounce;ctx.fillRect(0,0,w,h);
     ctx.fillStyle='#e5f5e21a';
     for(let x=12;x<w;x+=24)for(let y=12;y<h;y+=24)ctx.fillRect(x,y,1,1);
 
@@ -138,8 +142,9 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
         const span=Math.max(1,gap(a,b));
         const nx=(b.y-a.y)*width/span,ny=(a.x-b.x)*width/span;
         const alloy=ctx.createLinearGradient(a.x-nx,a.y-ny,a.x+nx,a.y+ny);
-        alloy.addColorStop(0,'#153733');alloy.addColorStop(.36,'#c8e3d5');
-        alloy.addColorStop(.64,'#719d91');alloy.addColorStop(1,'#234943');
+        alloy.addColorStop(0,'#18332e');alloy.addColorStop(.31,'#7eae9e');
+        alloy.addColorStop(.45,'#d4eadd');alloy.addColorStop(.58,'#7ea599');
+        alloy.addColorStop(.83,'#406e66');alloy.addColorStop(1,'#536c64');
         ctx.lineCap='round';line(a,b,alloy,width*2);ctx.lineCap='butt';
         continue;
       }
@@ -147,7 +152,8 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
       const [light,tone,shade]=colors[model.atoms[p.index].element];
       const gradient=ctx.createRadialGradient(p.x-p.r*.37,p.y-p.r*.42,p.r*.035,p.x,p.y,p.r);
       gradient.addColorStop(0,'#fbfff6');gradient.addColorStop(.22,light);
-      gradient.addColorStop(.52,tone);gradient.addColorStop(.89,shade);gradient.addColorStop(1,'#1a3935');
+      gradient.addColorStop(.51,tone);gradient.addColorStop(.86,shade);
+      gradient.addColorStop(.97,'#244843');gradient.addColorStop(1,'#112d2a');
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fillStyle=gradient;ctx.fill();
       if(p.index===state.atom){
         ctx.beginPath();ctx.arc(p.x,p.y,p.r+2.4,0,2*Math.PI);
