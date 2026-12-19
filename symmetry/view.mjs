@@ -122,13 +122,20 @@ export function createView(canvas,{select,redraw,rotateView,zoomView}) {
     const layers=points.map(p=>({kind:'atom',z:p.z,p}));
     if(!state.space)for(const [from,to] of model.bonds){
       const a=points[from], b=points[to];
-      const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2,z:(a.z+b.z)/2};
-      layers.push({kind:'bond',z:(a.z+mid.z)/2,a,b:mid},{kind:'bond',z:(b.z+mid.z)/2,a:mid,b});
+      const length=gap(a,b);
+      const start=a.r*.91/length,end=1-b.r*.91/length;
+      if(start>=end)continue;
+      const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
+      const left=at(start),mid=at((start+end)/2),right=at(end);
+      layers.push(
+        {kind:'bond',z:(left.z+mid.z)/2,a:left,b:mid,width:Math.max(3,a.r*.15)},
+        {kind:'bond',z:(right.z+mid.z)/2,a:mid,b:right,width:Math.max(3,b.r*.15)}
+      );
     }
     for(const item of layers.sort((a,b)=>a.z-b.z)){
       if(item.kind==='bond'){
-        const {a,b}=item;
-        const span=Math.max(1,gap(a,b)),width=Math.max(4,(a.r??b.r)*.18);
+        const {a,b,width}=item;
+        const span=Math.max(1,gap(a,b));
         const nx=(b.y-a.y)*width/span,ny=(a.x-b.x)*width/span;
         const alloy=ctx.createLinearGradient(a.x-nx,a.y-ny,a.x+nx,a.y+ny);
         alloy.addColorStop(0,'#153733');alloy.addColorStop(.36,'#c8e3d5');
