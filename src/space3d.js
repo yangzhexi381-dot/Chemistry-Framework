@@ -64,12 +64,12 @@
           float falloff=1./footprint;
           if(material.w<1.5){
             float grain=sin(p.x*37.+sin(p.z*13.))*sin(p.z*43.+sin(p.y*9.));
-            float glaze=.91+.16*sin(p.x*.74+p.z*.92)+.065*grain*falloff;
+            float glaze=.94+.13*sin(p.x*.74+p.z*.92)+.028*grain*falloff;
             shaded.rgb*=glaze;
           }else if(material.w<2.5){
             float brushes=sin(p.x*49.+p.y*77.+p.z*28.);
             float band=pow(.5+.5*sin(p.x*2.1+p.y*3.7+p.z*1.44),7.);
-            shaded.rgb=color.rgb*(.79+.12*brushes*falloff)+vec3(.19,.24,.26)*band;
+            shaded.rgb=color.rgb*(.93+.041*brushes*falloff)+vec3(.075,.106,.123)*band;
           }else if(material.w<3.5){
             float reflection=pow(max(0.,sin(p.x*3.+p.y*4.5-p.z*2.7)),9.);
             shaded.rgb=mix(color.rgb,vec3(.53,.83,.87),reflection*.52);
