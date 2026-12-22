@@ -1,15 +1,30 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>化学宇宙 · Animation vs. Chemistry</title>
-<link rel="stylesheet" href="assets/css/odyssey.css"></head>
-<body>
-<canvas tabindex="0" aria-label="探索"></canvas>
-<header><a href="index.html#universe">CF ↗</a><b>CHEMICAL UNIVERSE</b><button id="map">☷</button><button id="lang">EN</button><button id="notes"></button></header>
+<meta name="application-version" content="0.9.0"><title>物质的语言 · Chemistry Framework</title>
+<link rel="stylesheet" href="assets/css/odyssey.css"><link rel="stylesheet" href="assets/css/origin.css"></head>
+<body class="starting">
+<canvas id="stage" tabindex="0" aria-label="探索"></canvas>
+<canvas id="volume" hidden tabindex="0" aria-label="3D"></canvas>
+<div id="instrument" hidden></div>
+<header><button id="home" aria-label="The Origin"><svg width="32" height="32" viewBox="-18 -18 36 36" fill="none" stroke="currentColor"><ellipse rx="16" ry="7" transform="rotate(35)"/><ellipse rx="16" ry="7" transform="rotate(-35)"/><circle r="2" fill="currentColor"/></svg><b>CHEMISTRY FRAMEWORK</b></button>
+<div id="modes"><button data-mode="chapter">Odyssey</button><button data-mode="world">Universe</button><button data-mode="lab">Laboratory</button></div>
+<button id="objects"></button><button id="map">☷</button><button id="lang">EN</button><button id="notes"></button></header>
+<div id="origin" hidden>
+<div id="opening">
+<div id="kicker"></div>
+<div id="headline"></div>
+<div id="ethos"></div>
+<div id="paths"></div>
+</div>
+<div id="signature"></div>
+<div id="originLinks"><a href="index.html#universe" id="atlasLink"></a><a href="literature/read.html">CF Literature</a></div>
+</div>
 <section><small></small><h1></h1><p id="hint"></p></section>
-<footer><output></output><div id="actions"></div>
+<aside id="inspect" hidden></aside>
+<footer><div id="layers" hidden></div><output></output><div id="actions"></div>
 <nav><button id="back">←</button><button id="reset">↺</button><button id="trail"></button><button id="next"></button></nav></footer>
-<dialog><form method="dialog"><button>×</button></form><article></article></dialog>
+<dialog id="archive"><form method="dialog"><button>×</button></form><article></article></dialog>
 <script src="src/spatial-resolution.js"></script>
 <script src="src/models/structure-chemistry.js"></script>
 <script src="src/models/odyssey.js"></script>
@@ -22,5 +37,9 @@
 <script src="src/assembly.js"></script>
 <script src="src/observer.js"></script>
 <script src="src/odyssey-art.js"></script>
+<script src="src/matter-registry.js"></script>
+<script src="src/matter-view.js"></script>
+<script src="src/observation-record.js"></script>
+<script src="src/origin.js"></script>
 <script src="src/odyssey.js"></script>
 </body></html>

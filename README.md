@@ -1,27 +1,28 @@
-# Chemistry Framework (CF)
+# Chemistry Framework · The Language of Matter
 
-[化学宇宙 00–11 · Animation vs. Chemistry](odyssey.html)　[科学边界与验证](docs/models/ODYSSEY.md)
-用右上角地图回访十二章。第 04 章的自旋能级传给第 05 章，温度传给第 06 章。第 11 章可先留样，再回访 03、08、09 改变设计并复测。刷新会清空样品。参见 [04–07](docs/models/ENSEMBLE.md)、[08–09](docs/models/ASSEMBLY.md)、[润湿与 10–11](docs/models/OBSERVER.md)。
+[The Origin｜起源](https://yangzhexi381-dot.github.io/Chemistry-Framework/) · [体系协议、依赖与验证](docs/RECONSTITUTION.md)
 
+探索物质，发现规律，在规律之中创造。
 
+## v0.9.0 · Reconstitution
 
-**Chemistry-first · Evidence-aware · Interactive Models**
+同一体系可从引导探索、自由探索和实验室进入。点击「档案」查看当前读数、理论假设、模型边界和验证记录。用「体系」选择对象或按 L0–L4 筛选。切换模式保留会话状态，刷新会重置当前实验。
 
-以化学问题为入口的知识网络与科学模型可视化项目。本仓库将原有 **Chemistry Framework v0.3.1 Mobile** 单文件 HTML 拆分成可维护的网页、知识数据和模型代码。当前为**可运行的静态网站 MVP**，并非已完成全部学科内容或真实体系求解器。
+- [Odyssey](odyssey.html#chapter-00) 沿十二章探索，右上角打开地图。第 04 章能级传给 05 章，第 05 章温度传给 06 章，第 11 章可先留样再回访 03、08、09 复测。
+- [Universe](odyssey.html#world/pair) 在双位点体系拖动旋转，切换系数、位点和占据。图形表示离散基上的数值。
+- [Laboratory](odyssey.html#lab/pair) 修改 Δ、g 和电子数，核对矩阵、本征值与位点占据。可切回引导探索继续同一体系。
 
-## 在线预览
+模型说明见 [00–03](docs/models/ODYSSEY.md)、[04–07](docs/models/ENSEMBLE.md)、[08–09](docs/models/ASSEMBLY.md)、[润湿与 10–11](docs/models/OBSERVER.md)。保留原课程、科学模型、知识网络、文献阅读器与独立仪器路由。
 
-在线演示：[Chemistry Framework](https://yangzhexi381-dot.github.io/Chemistry-Framework/)（GitHub Pages）。
+## 兼容入口 · v0.8.0 三维化学世界
 
-## 当前版本 v0.8.0 · 三维化学世界
-
-在[三维全景](https://yangzhexi381-dot.github.io/Chemistry-Framework/)点选空间标签，或直接进入[从一个哈密顿算符出发](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/chain)。先增加位点，再把耦合降为零并重新打开，观察能级分裂。改变 k 检查相位，改变约化温度检查热平衡概率。可展开当前矩阵与本征矢。[推导与边界](docs/models/CHAIN.md)
+在[三维全景](https://yangzhexi381-dot.github.io/Chemistry-Framework/#universe)点选空间标签，或直接进入[从一个哈密顿算符出发](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/chain)。先增加位点，再把耦合降为零并重新打开，观察能级分裂。改变 k 检查相位，改变约化温度检查热平衡概率。可展开当前矩阵与本征矢。[推导与边界](docs/models/CHAIN.md)
 
 还可从五个尺度区域进入 [水分子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/water)、[氢分子离子](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/h2plus) 和 [气相反应舱](https://yangzhexi381-dot.github.io/Chemistry-Framework/#system/gas)。选择学习模式或访问 #explore 返回原工作台。详见[体系注册和观察器](docs/CHEMICAL_UNIVERSE.md)。
 
 在 H₂⁺ 观察器可进入「核间距走廊」：向前走缩短 R，用同一 1s LCAO 模型对照总能量、概率密度和波函数相位。键盘 W/S、触屏按钮和滑条均可操作。
 
-三维视口默认按设备像素比渲染。访问 [4K 三维全景](https://yangzhexi381-dot.github.io/Chemistry-Framework/?quality=4k) 可在 3840 × 2160 像素范围内按画面比例渲染，竖屏对应旋转的尺寸范围。全景、体系观察器、走廊、[原子轨道](https://yangzhexi381-dot.github.io/Chemistry-Framework/?quality=4k#model.structure.orbitals) 和[独立分子对称性实验室](https://yangzhexi381-dot.github.io/Chemistry-Framework/symmetry/?quality=4k) 均支持 4K。磨砂陶瓷台面、拉丝金属、反应舱玻璃和走廊灯带提供观察参照。化学宇宙中的「低画质」可临时降低负载。
+三维视口默认按设备像素比渲染。访问 [4K 三维全景](https://yangzhexi381-dot.github.io/Chemistry-Framework/?quality=4k#universe) 可在 3840 × 2160 像素范围内按画面比例渲染，竖屏对应旋转的尺寸范围。全景、体系观察器、走廊、[原子轨道](https://yangzhexi381-dot.github.io/Chemistry-Framework/?quality=4k#model.structure.orbitals) 和[独立分子对称性实验室](https://yangzhexi381-dot.github.io/Chemistry-Framework/symmetry/?quality=4k) 均支持 4K。磨砂陶瓷台面、拉丝金属、反应舱玻璃和走廊灯带提供观察参照。化学宇宙中的「低画质」可临时降低负载。
 
 学习模式提供知识图谱、知识体系、科学模型、科学问题与证据和 CF Literature。全局检索直接打开知识节点、课程小节或已有模型；学科和第一性原理导航共享同一批知识节点。最近学习记录只保存在当前浏览器。另可直接返回 [FE 研究所](https://yangzhexi381-dot.github.io/Framework-Engine/#space=institute)。
 

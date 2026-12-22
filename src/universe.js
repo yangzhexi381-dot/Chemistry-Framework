@@ -15,7 +15,7 @@
     const html = registry.systems.filter(s => Object.values(s.concepts).includes(id)).map(entry).join('');
     if (html) byId('detail').querySelector('h3')?.insertAdjacentHTML('afterend',`<div class="system-links">${html}</div>`);
   }
-  window.CFUniverse = {linkNode};
+  window.CFUniverse = {linkNode,suspend(){world?.pause();if(active)panels.get(active.id)?.pause()}};
 
   // These positions are navigation anchors, independent of physical coordinates.
   const sites=[[-5,2.45,-2],[4.65,2.45,1],[0,0,0],[-4.6,-2.85,1.3],[5.15,-3.2,-.6]];

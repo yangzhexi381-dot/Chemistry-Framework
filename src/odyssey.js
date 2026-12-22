@@ -1,15 +1,25 @@
-(()=>{
+(async()=>{
 const m=CFOdyssey,$=s=>document.querySelector(s),canvas=$('canvas');
 const art=CFJourneyArt(canvas),english=['The Void','The State','The Symmetry','The Bond','The Competition','The Many','The Landscape','The Time','The Chain','The Material','The Observer','The Chemical Universe'],zh=['虚无','状态','对称','成键','竞争','众生','自由能地形','时间','无限延伸','物质之城','观察者','化学宇宙'];
-let en=false,i=0,clock=0,previous=0,transition=0,probe=.5,drag=false;
+const systems=await CFMatterRegistry.load();
+let mode='chapter',en=false,i=0,clock=0,previous=0,transition=0,probe=.5,drag=false;
 const tr=(a,b)=>en?b:a;
 const fresh=()=>({prepared:45,flip:false,theta:45,t:0,play:false,shots:[],op:'P',group:0,parity:-1,odd:false,d:0,g:1,n:2,upper:false});
 let s=fresh(),done=[0,0,0,0];
+const probes=new Map();
+let cachedPair,signature;
+function pairResult(){
+ const args=[s.d,s.g,s.n,allowed()];
+ const key=args.join(',');
+ if(key!==signature){cachedPair=m.bond(...args);signature=key}
+ return cachedPair;
+}
+const shell=CFOrigin({systems,go,translate:tr});
 const allowed=()=>m.channel(s.parity,s.odd);
 function frame(){
  const angle=(s.flip?-1:1)*s.theta*Math.PI/180;
  return {...s,i,en,probe,clock,transition,psi:m.state(angle,s.t),comparison:m.compare(angle,s.op),
- gate:allowed(),pair:m.bond(s.d,s.g,s.n,allowed())};
+ gate:allowed(),pair:pairResult()};
 }
 const chapters={...CFEnsembleChapters,...CFAssemblyChapters,...CFObserverChapters};
 const all=Object.fromEntries(Object.entries(chapters).map(([k,c])=>[k,c.init()]));
@@ -35,6 +45,7 @@ function hint(){
  ][i];
 }
 function status(){
+ if(mode!=='chapter')return;
  if(i>=4){
    const a=api(),hint=chapters[i].hint(a);
    if($('#hint').textContent!==hint)$('#hint').textContent=hint;
@@ -56,6 +67,10 @@ function measure(n){
 function render(){
  document.documentElement.lang=en?'en':'zh-CN';
  canvas.setAttribute('aria-label',tr('拖动观察者，方向键移动，空格操作','Drag observer or use arrow keys and Space'));
+ if(i>=12||mode==='origin'){
+   $('#lang').textContent=en?'中':'EN';
+   shell.render(mode,i);return;
+ }
  $('small').textContent=num(i)+'   /   '+english[i].toUpperCase();
  $('h1').textContent=en?english[i]:zh[i];
  $('#lang').textContent=en?'中':'EN';$('#notes').textContent=tr('科学手记','Field notes');
@@ -71,12 +86,17 @@ function render(){
  function range(key,label,min,max,step,fn){
    const l=document.createElement('label'),r=document.createElement('input');
    const state=i<4?s:all[i];
-   l.append(label,r);r.type='range';Object.assign(r,{min,max,step,value:state[key]});
+   const numeric=mode==='lab';
+   l.append(label,r);r.type=numeric?'number':'range';
+   if(numeric)l.className='numeric';
+   Object.assign(r,{min,max,step,value:state[key]});
+   r.dataset.parameter=key;
+   r.onchange=()=>{if(!r.checkValidity()||r.value==='')r.value=state[key]};
    const value=document.createElement('span');
-   if(i>=4&&i<=9){
+   if(!numeric&&i>=4&&i<=9){
      value.className='reading';value.textContent=r.value;l.append(value);
    }
-   r.oninput=()=>{state[key]=+r.value;value.textContent=r.value;fn?.();status()};actions.append(l);
+   r.oninput=()=>{if(!r.checkValidity()||r.value==='')return;state[key]=+r.value;value.textContent=r.value;fn?.();status()};actions.append(l);
  }
  if(i>=4){
    chapters[i].controls({...api(),get probe(){return probe},range,button:(name,fn,on)=>button(name,()=>{fn();render()},on)});
@@ -116,6 +136,7 @@ function render(){
    range('n','e⁻',0,4,1,()=>done[3]|=4);
    button(s.upper?'ψ₊':'ψ₋',()=>{s.upper=!s.upper;render()});
  }
+ shell.render(mode,i);
  status();
 }
 function map(){
@@ -130,25 +151,36 @@ function map(){
  $('dialog').showModal();
 }
 $('#map').onclick=$('#trail').onclick=map;
-function go(k){
- if(k===3&&!done[2])s.parity=1;
- history.replaceState(null,'','#chapter-'+num(k));
-
- if(k===0){s.theta=s.prepared;s.flip=false}
- art.depart();
- i=k;s.play=false;s.t=0;transition=1;probe=.5;render();
+function go(k,next='chapter',record=true){
+ if(!systems[k])return;
+ const change=i!==k;
+ const target=next==='origin'?'#origin':next==='chapter'?'#chapter-'+num(k):'#'+next+'/'+systems[k].id;
+ if(record&&location.hash!==target)history.replaceState(null,'',target);
+ if(change){
+   probes.set(i,probe);
+   probe=probes.get(k)??.5;
+   if(k===0){s.theta=s.prepared;s.flip=false;s.t=0;s.play=false}
+   if(k===3&&!done[2]&&!s.odd)s.parity=1;
+   if(!canvas.hidden&&mode==='chapter'&&next==='chapter')art.depart();
+ }
+ mode=next;i=k;transition=change&&next==='chapter'?1:0;
+ render();
 }
 $('#next').onclick=()=>{if(i===11)map();else go(i+1)};
 $('#back').onclick=()=>go(i-1);
 $('#reset').onclick=()=>{
- if(i>=4){all[i]=chapters[i].init();go(i);return}
+ if(i>=4){all[i]=chapters[i].init();probe=.5;go(i);return}
  const defaults=fresh();
  for(const k of [['theta','shots','prepared'],['theta','op','flip'],['group','parity','odd'],['d','g','n','upper']][i])s[k]=defaults[k];
- done[i]=0;go(i);
+ done[i]=0;probe=.5;if(i===1){s.t=0;s.play=false}go(i);
 };
 $('#lang').onclick=()=>{en=!en;render()};
 $('#notes').onclick=()=>{
- s.play=false;render();
+ if(i>=12){
+   const obj=systems[i];
+   shell.evidence([obj.name[en?1:0],...(!en?[obj.law,obj.observables]:[])]);
+   return;
+ }
  const entries=i>=4?chapters[i].notes(api()):[
  tr(['一维无限深势阱 · 解析','ξ=x/L，uₙ=√2 sin(nπξ)；ψ=cosθ u₁+sinθ u₂。|+〉取 θ=45°。','正交性消去交叉项的积分，故 ∫₀¹|ψ|²dξ=1。金线为每单位 ξ 的概率密度，浅色柱（12 次起）为独立制备后位置测量的频率密度。青线为实部，紫线为虚部。','有限抽样会波动。位置的展宽来自量子态，ΔxΔp≥ℏ/2；这里没有测量动量或追踪轨迹。'],
  ['Infinite well · analytic','ξ=x/L, uₙ=√2 sin(nπξ). ψ=cosθ u₁+sinθ u₂. |+〉 uses θ=45°.','Orthogonality removes the integrated cross term, so ∫₀¹|ψ|²dξ=1. Gold is probability density per ξ. After 12 trials bars estimate it from fresh preparations. Cyan and violet trace real and imaginary parts.','Spread is intrinsic to the state. ΔxΔp≥ℏ/2. No momentum measurement or trajectory is simulated.']),
@@ -159,8 +191,7 @@ $('#notes').onclick=()=>{
  tr(['正交双位点 · 独立电子近似','H/E*=[[Δ/2,−gΠ],[−gΠ,−Δ/2]]。Δ 为位点能差，g 为耦合幅度，E* 为任选正能量单位。','令 det(H/E*−εI)=0 得 ε±=±√((Δ/2)²+(gΠ)²)。环半径按系数绝对值，青/橙示相对正负，金柱示位点电子数 Σnᵢ|cᵢ|²。','每级容纳两个自旋，零温依序填充。简并时等权混合，基底不唯一。这里没有连续电子云、核排斥或真实键能；观察者与地景是隐喻。'],
  ['Orthogonal pair · independent electrons','H/E*=[[Δ/2,−gΠ],[−gΠ,−Δ/2]]. Δ is detuning, g coupling magnitude. E* is a positive energy scale.','det(H/E*−εI)=0 gives ε±=±√((Δ/2)²+(gΠ)²). Ring radius tracks coefficient magnitude. Cyan/orange encode signs. Gold bars show Σnᵢ|cᵢ|² per site.','Fill two spins per level at zero temperature. Equal mixture at degeneracy with nonunique basis. No spatial charge cloud, nuclear repulsion or binding energy. Observer and landscape are metaphors.'])
  ][i];
- $('article').replaceChildren(...entries.map((v,j)=>{const e=document.createElement(j?'p':'strong');e.textContent=v;return e}));
- $('dialog').showModal();
+ shell.evidence(entries,CFReadings(i,api(),frame()));
 };
 function move(e){probe=Math.max(0,Math.min(1,(e.clientX/innerWidth-.12)/.76))}
 canvas.onpointerdown=e=>{drag=true;canvas.setPointerCapture(e.pointerId);move(e)};
@@ -172,10 +203,13 @@ canvas.onkeydown=e=>{
  if(e.key.startsWith('Arrow'))probe=Math.max(0,Math.min(1,probe+(e.key==='ArrowLeft'?-.04:.04)));
 };
 function tick(time){
- const dt=Math.min(.05,(time-previous)/1000);previous=time;clock+=dt;
+ const dt=Math.min(.05,(time-previous)/1000);previous=time;
+ if(i>=12||document.hidden||$('dialog').open){requestAnimationFrame(tick);return}
+ clock+=dt;
+ if(mode==='origin'){shell.draw(frame());requestAnimationFrame(tick);return}
  transition=Math.max(0,transition-dt*1.4);
  if(!$('dialog').open){
-   if(s.play)s.t+=dt*.65;
+   if(i===1&&s.play)s.t+=dt*.65;
    if(i>=4)chapters[i].update(api(),dt);
  }
  if(i>=4)status();
@@ -188,15 +222,29 @@ function tick(time){
  'Δ '+s.d.toFixed(1)+'   ·   g '+s.g.toFixed(2)+'   ·   '+s.n+' e⁻   ·   '+tr('能隙 ','Gap ')+b.gap.toFixed(2)+' E*   ·   Π '+f.gate
  ][i];
  if($('output').textContent!==info)$('output').textContent=info;
- art(f,$('footer').offsetTop,$('section').getBoundingClientRect().bottom);
+ if(i===3&&mode!=='chapter')shell.draw(f);
+ else art(f,$('footer').offsetTop,$('section').getBoundingClientRect().bottom);
  requestAnimationFrame(tick);
 }
 function route(){
- const value=Number(location.hash.match(/^#chapter-(\d{1,2})$/)?.[1]);
- if(value>=0&&value<=11)i=value;
- if(i===3&&!done[2])s.parity=1;
- transition=0;render();
+ const hash=location.hash;
+ const chapter=hash.match(/^#chapter-(\d{1,2})$/);
+ const direct=hash.match(/^#(world|lab)\/([a-z0-9-]+)$/);
+ const key=direct?systems.findIndex(system=>system.id===direct[2]):-1;
+ if($('dialog').open)$('dialog').close();
+ if(hash==='#origin')go(3,'origin',false);
+ else if(key>=0)go(key,direct[1],false);
+ else go(chapter&&+chapter[1]<12?+chapter[1]:0,'chapter',false);
 }
 window.addEventListener('hashchange',route);
-route();requestAnimationFrame(tick);
-})();
+if(location.hash==='#origin')s.upper=true;
+route();document.body.classList.remove('starting');requestAnimationFrame(tick);
+})().catch(error=>{
+ document.body.classList.remove('starting');
+ console.error(error);
+ const message=document.createElement('a');
+ message.href='index.html#universe';
+ message.textContent='无法加载体系 · 返回全景 / Return to atlas';
+ message.style.cssText='position:fixed;z-index:10;left:10%;top:40%;background:#091a25;padding:18px';
+ document.body.append(message);
+});
