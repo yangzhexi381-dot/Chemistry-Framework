@@ -27,7 +27,7 @@ async function checkUhd(browser,errors){
     });
     if(buffer)assert.deepEqual(buffer,[3840,2160,false]);
   }
-  await page.goto(root.href);
+  await page.goto(root.href+'#universe');
   await page.waitForSelector('#scope canvas[data-camera]');
   const atlas=page.locator('#scope canvas');
   await checkView(atlas);
@@ -75,7 +75,9 @@ async function checkUhd(browser,errors){
       return kind==='webgl'?null:acquire.call(this,kind,...args);
     };
   });
-  await page.goto(root.href);
+  await page.goto(root.href+'#universe');
+  // Changing fragments alone preserves the existing WebGL context. Apply the init script on a new document.
+  await page.reload();
   await checkView(atlas);
   assert.equal(await page.locator('#scope').getAttribute('data-renderer'),'cpu');
   await page.setViewportSize({width:390,height:844});
@@ -87,7 +89,7 @@ async function checkUhd(browser,errors){
   });
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.evaluate(()=>localStorage.setItem('fe.cinema.uhd','on'));
-  await page.goto(base);
+  await page.goto(base+'#universe');
   await page.waitForSelector('#scope canvas[data-quality="4k"]');
   await page.evaluate(()=>sessionStorage.setItem('fe.cinema.uhd','off'));
   await page.reload();
@@ -107,7 +109,7 @@ async function checkUhd(browser,errors){
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
     p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
-    await p.goto(base);
+    await p.goto(base+'#universe');
     await p.waitForSelector('#scope canvas[data-camera]');
     const renderer=await p.locator('#scope').getAttribute('data-renderer');
     assert.equal(renderer,'webgl');

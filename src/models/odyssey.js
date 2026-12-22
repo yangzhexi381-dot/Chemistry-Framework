@@ -51,7 +51,7 @@
     const l=Math.min(n,2),u=n-l;
     // Equal ensemble over degenerate orbitals
     const A=gap?l*a*a+u*b*b:n/2;
-    return {low,high,gap,v,lower:[a,b],upper:[-b,a],pop:[A,n-A],
+    return {matrix:[d/2,v,v,-d/2],low,high,gap,v,lower:[a,b],upper:[-b,a],pop:[A,n-A],
       filling:gap?[l,u]:[n/2,n/2],coherence:gap?(l-u)*a*b:0};
   }
   const api={state,field,sample,apply,compare,transform,channel,bond};

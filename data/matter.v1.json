@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "tags": ["State", "Interaction", "Symmetry", "Constraint", "Energy", "Statistics", "Stability", "Evolution", "Transport", "Response", "Observation", "Evidence"],
+  "grades": {
+    "A": ["给定模型内的严格计算", "Rigorous calculation within the stated model"],
+    "B": ["具明确假设的近似", "Approximation with stated assumptions"],
+    "C": ["结构示意", "Structural schematic"],
+    "D": ["视觉隐喻", "Visual metaphor"],
+    "E": ["未验证假设", "Unvalidated hypothesis"]
+  },
+  "chapters": [
+    {
+      "id": "well", "chapter": 0, "name": ["势阱与位置抽样", "Well and position sampling"],
+      "composition": "1 particle · 1D box", "scales": [0], "tags": ["State", "Constraint", "Statistics", "Observation"], "grade": "AD",
+      "model": "src/models/odyssey.js", "source": "docs/models/ODYSSEY.md", "tests": ["tests/odyssey.test.cjs"],
+      "scope": ["一维无限深势阱的前两个本征态", "First two eigenstates of a one-dimensional infinite well"],
+      "assumptions": ["硬壁边界，重复制备同一纯态后各测一次", "Hard-wall boundaries and independently prepared copies of a pure state"],
+      "verification": ["归一化、节点和 Born 抽样的解析积分回归", "Normalization, boundary nodes and an analytic Born-sampling benchmark"],
+      "limit": ["频率柱有有限抽样波动。亮点位置不构成轨迹。", "Finite sampling gives fluctuating histograms. Sampled positions form no trajectory."],
+      "mapping": ["抽样点是位置；金线为概率密度；角色与地景用于叙事。", "Samples mark positions. The gold line is probability density. The explorer and landscape carry the narrative."]
+    },
+    {
+      "id": "operators", "chapter": 1, "name": ["双模态与算符", "Two modes and operators"],
+      "composition": "ψ = c₁u₁ + c₂u₂", "scales": [0], "tags": ["State", "Symmetry", "Energy", "Evolution"], "grade": "AD",
+      "model": "src/models/odyssey.js", "source": "docs/models/ODYSSEY.md", "tests": ["tests/odyssey.test.cjs"],
+      "scope": ["势阱的二维态空间", "Two-dimensional state space of the well"],
+      "assumptions": ["略去公共相位，比较 H、P 与 X 的有序作用", "Remove the common phase and compare ordered actions of H, P and X"],
+      "verification": ["相位复现、本征残差和对易关系", "Phase revival, eigenvector residuals and commutator identities"],
+      "limit": ["两模截断限制了可制备的波函数。算符乘积描述代数作用。", "The two-mode truncation limits state preparation. Operator products represent algebraic action."],
+      "mapping": ["箭头是态向量与算符的像；纵深重复线用于空间提示。", "Arrows encode the state vector and its image under an operator. Receding traces provide depth cues."]
+    },
+    {
+      "id": "mirror", "chapter": 2, "name": ["镜面对称与耦合", "Mirror symmetry and coupling"],
+      "composition": "C₂ᵥ · σyz", "scales": [0, 1], "tags": ["Symmetry", "Constraint", "Interaction"], "grade": "AC",
+      "model": "src/models/odyssey.js", "source": "docs/models/ODYSSEY.md", "tests": ["tests/odyssey.test.cjs"],
+      "scope": ["矩形上的平面群作用与单镜面的相互作用选择条件", "Planar group action on a rectangle and a single-mirror coupling condition"],
+      "assumptions": ["位点 A 取偶宇称；可选位点 B 和扰动的宇称", "Site A is even. Site B and the perturbation have selectable parities."],
+      "verification": ["运算闭合、重复反映恒等和奇偶积筛选", "Operation closure, reflection squared and parity-product checks"],
+      "limit": ["通过单镜面检验只说明允许耦合，实际矩阵元仍需计算。", "Passing the single-mirror test permits coupling. Its matrix element still requires calculation."],
+      "mapping": ["矩形角标追踪变换；光斑符号给出相对宇称。", "The corner marker traces the transformation. Lobe signs represent relative parity."]
+    },
+    {
+      "id": "pair", "chapter": 3, "name": ["双位点成键", "Two-site bonding"],
+      "composition": "A ↔ B · 0–4 e⁻", "scales": [0, 1], "tags": ["State", "Interaction", "Symmetry", "Energy", "Response"], "grade": "ABC",
+      "model": "src/models/odyssey.js", "source": "docs/models/ODYSSEY.md", "tests": ["tests/odyssey.test.cjs"],
+      "scope": ["正交双位点的零温独立电子模型", "Zero-temperature independent electrons on two orthogonal sites"],
+      "assumptions": ["实对称二阶哈密顿量，耦合受镜面对称门控", "Real symmetric two-by-two Hamiltonian with mirror-gated coupling"],
+      "verification": ["特征根、矩阵残差、占据守恒和简并极限", "Eigenvalues, residuals, occupancy conservation and the degenerate limit"],
+      "limit": ["无连续空间电子密度、核排斥或真实键能预测。", "The model omits continuous-space density, nuclear repulsion and real bond energies."],
+      "mapping": ["能级与占据来自同一哈密顿量；光斑大小和颜色示意系数幅值与符号。", "Levels and occupations come from one Hamiltonian. Lobe sizes and colors represent coefficient magnitude and sign."]
+    },
+    {
+      "id": "ligand", "chapter": 4, "name": ["d⁶ 配体场的自旋竞争", "Spin competition in a d⁶ ligand field"],
+      "composition": "d⁶ · Oₕ / Tᵈ", "scales": [0, 1], "tags": ["State", "Interaction", "Symmetry", "Energy", "Stability"], "grade": "ABC",
+      "model": "src/models/ensemble.js", "source": "docs/models/ENSEMBLE.md", "tests": ["tests/ensemble.test.cjs"],
+      "scope": ["理想八面体或四面体的两组自旋态", "Two spin manifolds of an ideal octahedral or tetrahedral field"],
+      "assumptions": ["每对电子采用固定成对代价，轨道只分两组", "A fixed energy cost per electron pair and two orbital groups"],
+      "verification": ["能级重心、电子数和 Δ=P 交叉核对", "Orbital barycenter, electron count and crossing at Δ=P"],
+      "limit": ["仅比较选定的两组占据，忽略其他电子项、共价性和自旋轨道耦合。", "Only two chosen occupations enter. Other terms, covalency and spin–orbit coupling are omitted."],
+      "mapping": ["配位多面体示意几何；轨道和电子箭头表示实际输入下的模型占据。", "The polyhedron illustrates geometry. Orbital lines and arrows represent model occupations."]
+    },
+    {
+      "id": "ensemble", "chapter": 5, "name": ["正则系综与布居", "Canonical ensemble and populations"],
+      "composition": "d⁶ · two spin manifolds", "scales": [0, 2, 4], "tags": ["State", "Energy", "Statistics", "Stability", "Response"], "grade": "AB",
+      "model": "src/models/ensemble.js", "source": "docs/models/ENSEMBLE.md", "tests": ["tests/ensemble.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["以配体场两组自旋态为输入的热平衡", "Thermal equilibrium over the ligand-field model’s two spin manifolds"],
+      "assumptions": ["固定能级与简并度；同一流形内微观状态等概率", "Fixed levels and degeneracies, with equal microstate weights within each manifold"],
+      "verification": ["简并极限、Boltzmann 概率比和熵的热力学恒等式", "Degeneracy limit, Boltzmann odds and the thermodynamic entropy identity"],
+      "limit": ["振动、构象及其他电子态未计入熵。", "The entropy excludes vibrations, conformations and other electronic states."],
+      "mapping": ["读取 04 的能量和简并度。柱为布居，曲线随温度标出布居或熵。", "Uses energies and degeneracies from 04. Bars show populations. Curves show populations or entropy versus temperature."]
+    },
+    {
+      "id": "nucleation", "chapter": 6, "name": ["自由能与成核", "Free energy and nucleation"],
+      "composition": "metastable phase · nucleus · substrate", "scales": [2, 3, 4], "tags": ["Interaction", "Constraint", "Energy", "Stability", "Evolution"], "grade": "ABCD",
+      "model": "src/models/ensemble.js", "source": "docs/models/ENSEMBLE.md",
+      "related": ["src/models/wetting.js", "docs/models/OBSERVER.md"], "tests": ["tests/ensemble.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["示意双阱、球形成核和平面基底上的球冠润湿近似", "Schematic double well, spherical nucleation and a spherical cap on a planar substrate"],
+      "assumptions": ["正体相驱动力，各向同性界面能，润湿角服从 Young 关系", "Positive bulk driving, isotropic interface energy and Young contact angle"],
+      "verification": ["鞍点、临界半径和势垒的解析基准，球冠体积守恒", "Analytic saddle, critical radius and barrier, and spherical-cap volume conservation"],
+      "limit": ["左侧摩尔自由能面与微观成核曲线是两个模型。未拟合真实的成核时间。", "The molar landscape and microscopic nucleation curve are separate models. Nucleation times are uncalibrated."],
+      "mapping": ["05 温度用于 kBT 换算；右图金点为制备晶核。左图越阱为生长示意。", "Temperature from 05 sets kBT units. The gold point on the right marks the prepared nucleus. The basin crossing illustrates growth."]
+    },
+    {
+      "id": "kinetics", "chapter": 7, "name": ["竞争路径与动力学", "Competing paths and kinetics"],
+      "composition": "B ⇌ A ⇌ C", "scales": [3, 4], "tags": ["Interaction", "Energy", "Stability", "Evolution", "Response"], "grade": "ABC",
+      "model": "src/models/ensemble.js", "source": "docs/models/ENSEMBLE.md", "tests": ["tests/ensemble.test.cjs"],
+      "scope": ["均匀混合的一阶三态网络", "Well-mixed first-order three-state network"],
+      "assumptions": ["共同尝试频率和固定端点能；催化只改 A ⇌ B 跃迁态能量", "Shared prefactor and fixed endpoint energies. Catalysis changes the A ⇌ B barrier."],
+      "verification": ["详细平衡、初始通量、概率守恒和时间推进的组合检验", "Detailed balance, initial flux, probability conservation and composition of time steps"],
+      "limit": ["分支比例取纯 A 出发的初始通量。反应路径形状为示意。", "Branching fractions use initial flux from pure A. Path profiles are schematic."],
+      "mapping": ["势垒改变速率；轨迹随时间趋近由能量确定的平衡布居。", "Barriers change rates. Time traces approach equilibrium populations fixed by the energies."]
+    },
+    {
+      "id": "polymer", "chapter": 8, "name": ["自由基聚合与链统计", "Radical polymerization and chain statistics"],
+      "composition": "M → polymer chains", "scales": [1, 2, 4], "tags": ["Interaction", "Statistics", "Evolution", "Response"], "grade": "ABC",
+      "model": "src/models/assembly.js", "source": "docs/models/ASSEMBLY.md", "tests": ["tests/assembly.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["简化自由基随机事件、理想链和独立的桥连图", "Simplified stochastic radical events, ideal chains and a separate bridge graph"],
+      "assumptions": ["等重复单元质量、恒定有效反应物浓度及独立各向同性链节", "Equal repeat-unit masses, fixed effective reactant concentrations and independent isotropic links"],
+      "verification": ["纯引发的 Poisson 极限、重复单元守恒及理想链均方端到端距离", "Poisson initiation limit, repeat-unit accounting and freely jointed mean-square end-to-end distance"],
+      "limit": ["无单体耗尽、排斥体积或真实交联动力学。", "The models omit monomer depletion, excluded volume and real crosslink kinetics."],
+      "mapping": ["柱为终止链长度分布，线为理想构象，连线表示独立连通图。", "Bars show the dead-chain length distribution. The coil is idealized. Bridges belong to the independent graph."]
+    },
+    {
+      "id": "defects", "chapter": 9, "name": ["晶体缺陷、输运与强度", "Crystal defects, transport and strength"],
+      "composition": "vacancies · solutes · grain boundaries", "scales": [2, 3, 4], "tags": ["State", "Interaction", "Transport", "Response", "Stability"], "grade": "BCE",
+      "model": "src/models/assembly.js", "source": "docs/models/ASSEMBLY.md", "tests": ["tests/assembly.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["固定温度下的归一化扩散和强度响应", "Normalized diffusivity and strength at fixed temperature"],
+      "assumptions": ["平行扩散通道，稀缺陷与近似晶粒细化趋势", "Parallel diffusion paths, dilute defects and an approximate grain refinement trend"],
+      "verification": ["参考状态、无空位极限和公式趋势回归", "Reference states, vacancy-free limit and regression of assumed trends"],
+      "limit": ["系数为示例。无具体材料拟合，也不含织构和缺陷热力学。", "Coefficients are illustrative. The model lacks material calibration, texture and defect thermodynamics."],
+      "mapping": ["晶格示意不同缺陷；输运与强度数值来自独立的归一化公式。", "The lattice illustrates defect types. Transport and strength values come from separate normalized expressions."]
+    },
+    {
+      "id": "observer", "chapter": 10, "name": ["合成样品与实验判别", "Synthetic sample and model discrimination"],
+      "composition": "A / B / C / D", "scales": [2, 3, 4], "tags": ["State", "Constraint", "Response", "Observation", "Evidence"], "grade": "ABE",
+      "model": "src/models/observer.js", "source": "docs/models/OBSERVER.md", "tests": ["tests/observer.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["四个候选与六种无噪声合成观测", "Four candidates and six noiseless synthetic measurements"],
+      "assumptions": ["候选性质由两组标签人为配对；判别按归一化曲线残差", "Candidate properties are assigned using two artificial labels. Models are compared by normalized curve residuals."],
+      "verification": ["合成信号基准和交叉仪器的候选排除测试", "Synthetic signal benchmarks and candidate elimination across instruments"],
+      "limit": ["唯一性仅适用于给定的候选表和无噪声条件。标签配对不能建立材料因果。", "Uniqueness is confined to the noiseless candidate table. Assigned labels establish no material causation."],
+      "mapping": ["青线为当前假设，金点为虚拟观测；独立响应可交叉排除候选。", "The cyan curve is a hypothesis. Gold points are synthetic observations. Independent responses can distinguish candidates."]
+    },
+    {
+      "id": "composite", "chapter": 11, "name": ["双层膜与开放设计", "Bilayer film and open design"],
+      "composition": "polymer layer · solid layer", "scales": [2, 3, 4], "tags": ["Interaction", "Energy", "Transport", "Response", "Observation", "Evidence"], "grade": "BCE",
+      "model": "src/models/observer.js", "source": "docs/models/OBSERVER.md", "tests": ["tests/observer.test.cjs", "tests/continuity.test.cjs"],
+      "scope": ["串联双层导电膜与等效电路", "Bilayer series conducting film and equivalent circuit"],
+      "assumptions": ["固定比电容、忽略接触电阻；层电导率采用可探索的假设式", "Fixed capacitance per area, negligible contact resistance and hypothetical conductivity laws"],
+      "verification": ["串联电阻极限、复阻抗与冻结样品的回归", "Series-resistance limits, complex impedance and frozen-sample regression"],
+      "limit": ["来自其他章节的三个指标只通过未校准关系连接，不能预测真实材料。", "Three other stage outputs enter through uncalibrated laws and provide no real material prediction."],
+      "mapping": ["03 的相干、08 的聚合度与 09 的扩散进入模型；曲线对比冻结样品与现有参数。", "Coherence from 03, chain length from 08 and diffusivity from 09 enter the model. Curves compare frozen specimens and current parameters."]
+    }
+  ],
+  "legacy": [
+    {
+      "id": "chain", "nameEn": "Finite chain", "tags": ["State", "Interaction", "Energy", "Statistics", "Stability"], "grade": "ABC",
+      "model": "src/models/coupled-chain.js", "tests": ["tests/coupled-chain.test.cjs"],
+      "scopeEn": "Open boundary, 1–32 identical sites and one particle", "assumptionsEn": "Orthogonal local basis, nearest-neighbor coupling and no spin",
+      "verificationEn": "Eigenvector residuals and an independent two-site thermodynamic benchmark",
+      "limitEn": "The model excludes multi-electron filling and real crystal bands.",
+      "mapping": ["原观察器展示开链本征谱和正则布居；双位点仅在匹配近似下可作解析对照。", "The legacy observer displays the open-chain spectrum and canonical populations. The two-site model is a benchmark under matching assumptions."]
+    },
+    {
+      "id": "water", "nameEn": "Water molecule", "tags": ["State", "Symmetry", "Constraint", "Observation"], "grade": "AC",
+      "model": "src/models/molecular-symmetry.mjs", "tests": ["tests/molecular-symmetry-browser.cjs"],
+      "scopeEn": "Fixed ideal geometry of isolated water, in relative length units", "assumptionsEn": "Rigid geometry and a pedagogical animation clock",
+      "verificationEn": "Group closure and permutation checks. Browser regression requires the standalone lab route.",
+      "limitEn": "The model omits electron density, vibrational frequencies and measured spectra.",
+      "mapping": ["复用原 H₂O 入口；与 02 共享对称概念，原子坐标和置换由水分子模型计算。", "Reuses the H₂O route. It shares symmetry concepts with 02 and computes molecular coordinates and permutations in its own model."]
+    },
+    {
+      "id": "h2plus", "nameEn": "Hydrogen molecular ion", "tags": ["State", "Interaction", "Symmetry", "Energy", "Stability", "Observation"], "grade": "AB",
+      "model": "src/models/h2plus.js", "tests": ["tests/h2plus.test.cjs"],
+      "scopeEn": "One electron and two fixed protons in atomic units", "assumptionsEn": "Nonrelativistic, frozen-exponent hydrogen 1s minimal basis",
+      "verificationEn": "Analytic-integral, independent quadrature and energy benchmarks",
+      "limitEn": "The cross section is static. The minimal basis loses accuracy in the united-atom limit.",
+      "mapping": ["原工作台提供重叠、能量与密度。这是非正交最小基组，和 03 的正交位点参数各有定义。", "The original workbench supplies overlap, energy and density. Its nonorthogonal basis has a separate parameterization from the orthogonal sites of 03."]
+    },
+    {
+      "id": "gas", "nameEn": "Gas reaction chamber", "tags": ["Interaction", "Constraint", "Energy", "Stability", "Evolution", "Response"], "grade": "BC",
+      "model": "src/models/n2o4-ideal-gas.js", "tests": ["tests/smoke.test.cjs"],
+      "scopeEn": "Closed rigid vessel exchanging heat with a bath", "assumptionsEn": "Isothermal, isochoric run with user-specified K° and phenomenological κ",
+      "verificationEn": "Material conservation and analytic equilibrium checks",
+      "limitEn": "This composition model applies to a closed, thermostatted, ideal gas.",
+      "mapping": ["观察器播放原工作台的组成轨迹；粒子符号表示摩尔分数，和 07 的抽象三态网络仅共享可逆动力学概念。", "The observer plays back the original workbench trajectory. Symbols display mole fractions. The abstract stage 07 network shares reversible-kinetics concepts."]
+    }
+  ]
+}

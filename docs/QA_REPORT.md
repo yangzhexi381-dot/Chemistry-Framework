@@ -1,3 +1,11 @@
+# v0.9.0 · Reconstitution I
+
+基线 8ae15cf。局部工作副本的 Node 测试通过 80/80，src 与 src/models 下的 .js 通过 node --check。完整站点回归另见 PR 的 Actions 记录。
+
+- Chromium 引导路径通过 390、768、844、1280 CSS px，修复数据加载前可点击章节但未响应的问题。
+- 起源测试覆盖 390、768、1280 CSS px。切换模式、打开与关闭档案、修改语言、越界输入恢复、原有限链工作台均通过。双位点解析对照见 RECONSTITUTION.md。
+- 原图谱通过 WebGL 与禁用 WebGL 回退检查。视口模拟未覆盖真机 GPU、长时发热或全部手势。
+
 # Unreleased · H₂⁺ 核间距走廊
 
 基线 `33e7e14973059fdf13aee64ac7cfce5360391007`。复用固定核 1s LCAO 体系和 CFSpace 透视渲染器；不变更课程、文献数据或模型公式。
