@@ -40,3 +40,21 @@ h1{font-size:22px}footer{bottom:4px;left:1%;right:1%}
 nav{position:absolute;right:0;bottom:100%;flex-direction:column;border:none;gap:4px}
 #actions{margin:3px}button{min-height:32px}input{height:26px}
 }
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.grid button{font-size:14px;text-align:left;justify-content:start;white-space:pre-wrap}
+#trail{border-color:transparent;background:none;color:#e5c494;padding:0 4px;white-space:nowrap}
+#map{font:20px system-ui;padding:0 11px}
+header b{min-width:0}
+@media(max-width:480px){
+header{gap:6px}header b{max-width:88px}
+output{font-size:12px}#next{max-width:42%;padding:0 9px}
+.grid button{font-size:12px;padding:4px 8px}
+nav{gap:5px}
+}
+@media(max-height:520px){
+#actions{padding-right:70px}
+section{max-width:29%}
+section p{font-size:11px}
+}
+.reading{min-width:3.2em;color:var(--gold);font-variant-numeric:tabular-nums;text-align:left}
+@media(max-width:680px){label:has(.reading){display:grid;grid-template-columns:1fr auto;gap:1px 6px;text-align:left}label:has(.reading) input{grid-row:2;grid-column:1/3;width:100%;height:27px}label:has(.reading) .reading{text-align:right;min-width:2.1em}}

@@ -16,6 +16,6 @@ H/E₁=diag(1,4)，阱中心反射 P=diag(1,−1)，交换 X=σx。在制备时�
 
 ## 实现和验收
 
-计算调用 CFStructureModels.wellWave 和 twoState，新增接口位于 src/models/odyssey.js。控制器保存制备、操作、镜映和占据，动画按 dt 推进，慢帧限制单步，非实验时钟。Canvas 采用 CFSpatialResolution，连续慢帧后降至 CSS 分辨率。山谷、角色、光晕与过场是隐喻。独立手记列明公式边界。后续先验证配体场占据、统计极限与自由能，再接动力学，当前无未实现入口。
+计算调用 CFStructureModels.wellWave 和 twoState，新增接口位于 src/models/odyssey.js。控制器保存制备、操作、镜映和占据，动画按 dt 推进，慢帧限制单步，非实验时钟。Canvas 采用 CFSpatialResolution，连续慢帧后降至 CSS 分辨率。山谷、角色、光晕与过场是隐喻。独立手记列明公式边界。后续章节的模型参见 ENSEMBLE、ASSEMBLY、OBSERVER 文档。
 
 数值基准由上述解析推导和 tests/odyssey.test.cjs 的独立积分、抽样累积概率、矩阵残差和极限检验给出。抽样基准 ∫₀¹ᐟ⁴ 2sin²(πξ)dξ=1/4−1/(2π)。

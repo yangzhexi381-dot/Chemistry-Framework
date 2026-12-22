@@ -1,6 +1,6 @@
 (()=>{
 const m=CFOdyssey,$=s=>document.querySelector(s),canvas=$('canvas');
-const art=CFJourneyArt(canvas),english=['The Void','The State','The Symmetry','The Bond'],zh=['虚无','状态','对称','成键'];
+const art=CFJourneyArt(canvas),english=['The Void','The State','The Symmetry','The Bond','The Competition','The Many','The Landscape','The Time','The Chain','The Material','The Observer','The Chemical Universe'],zh=['虚无','状态','对称','成键','竞争','众生','自由能地形','时间','无限延伸','物质之城','观察者','化学宇宙'];
 let en=false,i=0,clock=0,previous=0,transition=0,probe=.5,drag=false;
 const tr=(a,b)=>en?b:a;
 const fresh=()=>({prepared:45,flip:false,theta:45,t:0,play:false,shots:[],op:'P',group:0,parity:-1,odd:false,d:0,g:1,n:2,upper:false});
@@ -11,7 +11,14 @@ function frame(){
  return {...s,i,en,probe,clock,transition,psi:m.state(angle,s.t),comparison:m.compare(angle,s.op),
  gate:allowed(),pair:m.bond(s.d,s.g,s.n,allowed())};
 }
-const goal=()=>[s.shots.length>=12,done[1]===7,done[2]===7,done[3]===7&&!!allowed()][i];
+const chapters={...CFEnsembleChapters,...CFAssemblyChapters,...CFObserverChapters};
+const all=Object.fromEntries(Object.entries(chapters).map(([k,c])=>[k,c.init()]));
+const num=k=>String(k).padStart(2,'0');
+function api(){
+ all[3]=frame();
+ return {s:all[i],all,tr,probe,t:clock};
+}
+const goal=()=>i>=4?chapters[i].complete(api()):[s.shots.length>=12,done[1]===7,done[2]===7,done[3]===7&&!!allowed()][i];
 function hint(){
  return [
  tr('轻触光点，重复测量同样制备的状态。','Tap the light. Repeat on fresh copies.'),
@@ -28,9 +35,17 @@ function hint(){
  ][i];
 }
 function status(){
+ if(i>=4){
+   const a=api(),hint=chapters[i].hint(a);
+   if($('#hint').textContent!==hint)$('#hint').textContent=hint;
+   $('#next').disabled=!chapters[i].complete(a);
+   const title=i===11?tr('探索地图','Explore'):tr(zh[i+1],english[i+1])+' →';
+   if($('#next').textContent!==title)$('#next').textContent=title;
+   return;
+ }
  $('#hint').textContent=goal()&&(i!==2||allowed())?[tr('每次只留下一个位置。它们一起描出了什么？','One position each. What shape emerges?'),tr('镜映与 H 对易。交换两个模式与 H 不对易。','Reflection commutes with H. Mode exchange does not.'),tr('通道已打开。把这个条件带入双位点。','Channel open. Carry it to the two sites.'),tr('回到对称，试试关闭通道后再来。','Return to symmetry and try the blocked channel.')][i]:hint();
  $('#next').disabled=!goal();
- $('#next').textContent=i===3?tr('再次探索 ↺','Restart ↺'):tr(zh[i+1],english[i+1])+'  →';
+ $('#next').textContent=tr(zh[i+1],english[i+1])+'  →';
 }
 function measure(n){
  const psi=frame().psi;
@@ -41,10 +56,12 @@ function measure(n){
 function render(){
  document.documentElement.lang=en?'en':'zh-CN';
  canvas.setAttribute('aria-label',tr('拖动观察者，方向键移动，空格操作','Drag observer or use arrow keys and Space'));
- $('small').textContent='0'+i+'   /   '+english[i].toUpperCase();
+ $('small').textContent=num(i)+'   /   '+english[i].toUpperCase();
  $('h1').textContent=en?english[i]:zh[i];
  $('#lang').textContent=en?'中':'EN';$('#notes').textContent=tr('科学手记','Field notes');
- $('#back').disabled=!i;$('#trail').textContent='0'+i+'  ──  03';
+ $('#back').disabled=!i;$('#trail').textContent=num(i)+' / 11';
+ $('#map').title=$('#trail').title=tr('章节地图','Chapter map');
+ $('#map').setAttribute('aria-label',$('#map').title);
  $('#reset').title=tr('重置本章','Reset chapter');
  const actions=$('#actions');actions.replaceChildren();
  function button(name,fn,on=false){
@@ -53,8 +70,16 @@ function render(){
  }
  function range(key,label,min,max,step,fn){
    const l=document.createElement('label'),r=document.createElement('input');
-   l.append(label,r);r.type='range';Object.assign(r,{min,max,step,value:s[key]});
-   r.oninput=()=>{s[key]=+r.value;fn();status()};actions.append(l);
+   const state=i<4?s:all[i];
+   l.append(label,r);r.type='range';Object.assign(r,{min,max,step,value:state[key]});
+   const value=document.createElement('span');
+   if(i>=4&&i<=9){
+     value.className='reading';value.textContent=r.value;l.append(value);
+   }
+   r.oninput=()=>{state[key]=+r.value;value.textContent=r.value;fn?.();status()};actions.append(l);
+ }
+ if(i>=4){
+   chapters[i].controls({...api(),get probe(){return probe},range,button:(name,fn,on)=>button(name,()=>{fn();render()},on)});
  }
  if(!i){
    button(tr('测量','Measure'),()=>measure(1));button('+ 64',()=>measure(64));
@@ -93,14 +118,30 @@ function render(){
  }
  status();
 }
+function map(){
+ const article=$('article');article.replaceChildren();
+ const grid=document.createElement('div');grid.className='grid';
+ const title=document.createElement('strong');title.textContent=tr('化学宇宙 · 章节地图','Chemical Universe · Map');
+ article.append(title,grid);
+ english.forEach((name,k)=>{
+   const b=document.createElement('button');b.textContent=num(k)+'  '+tr(zh[k],name);b.classList.toggle('on',i===k);
+   b.onclick=()=>{$('dialog').close();go(k)};grid.append(b);
+ });
+ $('dialog').showModal();
+}
+$('#map').onclick=$('#trail').onclick=map;
 function go(k){
+ if(k===3&&!done[2])s.parity=1;
+ history.replaceState(null,'','#chapter-'+num(k));
+
  if(k===0){s.theta=s.prepared;s.flip=false}
  art.depart();
  i=k;s.play=false;s.t=0;transition=1;probe=.5;render();
 }
-$('#next').onclick=()=>{if(i===3){s=fresh();done.fill(0);go(0)}else go(i+1)};
+$('#next').onclick=()=>{if(i===11)map();else go(i+1)};
 $('#back').onclick=()=>go(i-1);
 $('#reset').onclick=()=>{
+ if(i>=4){all[i]=chapters[i].init();go(i);return}
  const defaults=fresh();
  for(const k of [['theta','shots','prepared'],['theta','op','flip'],['group','parity','odd'],['d','g','n','upper']][i])s[k]=defaults[k];
  done[i]=0;go(i);
@@ -108,7 +149,7 @@ $('#reset').onclick=()=>{
 $('#lang').onclick=()=>{en=!en;render()};
 $('#notes').onclick=()=>{
  s.play=false;render();
- const entries=[
+ const entries=i>=4?chapters[i].notes(api()):[
  tr(['一维无限深势阱 · 解析','ξ=x/L，uₙ=√2 sin(nπξ)；ψ=cosθ u₁+sinθ u₂。|+〉取 θ=45°。','正交性消去交叉项的积分，故 ∫₀¹|ψ|²dξ=1。金线为每单位 ξ 的概率密度，浅色柱（12 次起）为独立制备后位置测量的频率密度。青线为实部，紫线为虚部。','有限抽样会波动。位置的展宽来自量子态，ΔxΔp≥ℏ/2；这里没有测量动量或追踪轨迹。'],
  ['Infinite well · analytic','ξ=x/L, uₙ=√2 sin(nπξ). ψ=cosθ u₁+sinθ u₂. |+〉 uses θ=45°.','Orthogonality removes the integrated cross term, so ∫₀¹|ψ|²dξ=1. Gold is probability density per ξ. After 12 trials bars estimate it from fresh preparations. Cyan and violet trace real and imaginary parts.','Spread is intrinsic to the state. ΔxΔp≥ℏ/2. No momentum measurement or trajectory is simulated.']),
  tr(['两模子空间 · 解析','边界条件给出 Eₙ=n²π²ℏ²/(2mL²)。以 E₁ 为单位，H=diag(1,4)，P=diag(1,−1)，X 交换分量。','箭头比较初始 v=(cosθ,sinθ) 与 Hv。共线时 Hv=λv。两行数字按箭头顺序作用于 v；[H,X]v 的范数非零。作用键对 τ=0 的制备态作变换，略去整体符号。算符乘法不代表连续测量。','场按 τ=tE₁/ℏ 演化，去整体相位后第二分量乘 exp(−3iτ)。本征态密度不动；调回 45° 看干涉。'],
@@ -125,17 +166,22 @@ function move(e){probe=Math.max(0,Math.min(1,(e.clientX/innerWidth-.12)/.76))}
 canvas.onpointerdown=e=>{drag=true;canvas.setPointerCapture(e.pointerId);move(e)};
 canvas.onpointermove=e=>{if(drag)move(e)};
 canvas.onpointercancel=()=>drag=false;
-canvas.onpointerup=()=>{drag=false;if(!i)measure(1);else if(i===1){s.flip=false;s.theta=Math.round(probe*90);s.t=0;if(frame().comparison.eigen!==null)done[1]|=1;render()}else $('#actions button').click()};
+canvas.onpointerup=e=>{drag=false;if(i>=4){move(e);return}if(!i)measure(1);else if(i===1){s.flip=false;s.theta=Math.round(probe*90);s.t=0;if(frame().comparison.eigen!==null)done[1]|=1;render()}else $('#actions button')?.click()};
 canvas.onkeydown=e=>{
- if(e.key===' ') {e.preventDefault();$('#actions button').click()}
+ if(e.key===' ') {e.preventDefault();$('#actions button')?.click()}
  if(e.key.startsWith('Arrow'))probe=Math.max(0,Math.min(1,probe+(e.key==='ArrowLeft'?-.04:.04)));
 };
 function tick(time){
  const dt=Math.min(.05,(time-previous)/1000);previous=time;clock+=dt;
  transition=Math.max(0,transition-dt*1.4);
- if(s.play)s.t+=dt*.65;
+ if(!$('dialog').open){
+   if(s.play)s.t+=dt*.65;
+   if(i>=4)chapters[i].update(api(),dt);
+ }
+ if(i>=4)status();
  const f=frame(),b=f.pair,c=f.comparison;
- const info=[
+ if(i>=4)f.stage=extra=>chapters[i].draw({...api(),...extra});
+ const info=i>=4?chapters[i].info(api()):[
  'N = '+s.shots.length+'    ·    ξ '+probe.toFixed(2)+'    ·    |ψ|² '+m.field(f.psi,probe).rho.toFixed(2),
  'θ '+(s.flip?-s.theta:s.theta)+'°   ·   '+((c.eigen?'λ='+c.eigen+' · ':'')+'‖[H,'+s.op+']v‖='+c.difference.toFixed(1))+'   ·   τ '+s.t.toFixed(2),
  ['E','σyz','σxz','C₂'][s.group]+'    ·    Π = '+f.gate+'    '+(f.gate?tr('允许','Allowed'):tr('禁止','Forbidden')),
@@ -145,5 +191,12 @@ function tick(time){
  art(f,$('footer').offsetTop,$('section').getBoundingClientRect().bottom);
  requestAnimationFrame(tick);
 }
-render();requestAnimationFrame(tick);
+function route(){
+ const value=Number(location.hash.match(/^#chapter-(\d{1,2})$/)?.[1]);
+ if(value>=0&&value<=11)i=value;
+ if(i===3&&!done[2])s.parity=1;
+ transition=0;render();
+}
+window.addEventListener('hashchange',route);
+route();requestAnimationFrame(tick);
 })();

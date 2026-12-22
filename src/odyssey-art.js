@@ -34,7 +34,7 @@ function CFJourneyArt(canvas){
  }
  function landscape(t,stage,depth){
    const g=ctx.createLinearGradient(0,0,0,h);
-   const sky=['#235467','#33456b','#215653','#6b483e'][stage];
+   const sky=['#235467','#33456b','#215653','#6b483e','#473760','#22526d','#17574e','#63403a','#3a4f67','#365259','#233556','#473752'][stage];
    g.addColorStop(0,'#030d19');g.addColorStop(.58,sky);g.addColorStop(.85,'#061623');g.addColorStop(1,'#030d17');
    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
    for(const [a,b,r] of stars)oval(a*w,b*h*.69,r,r,'#dcf4ff88',true);
@@ -75,7 +75,7 @@ function CFJourneyArt(canvas){
    const {i,clock:t,transition:d}=f;
    px+=(f.probe-px)*.12;
    landscape(t,i,d);
-   const short=h<=520,lo=short?90:top+12;
+   const short=h<=520,lo=short?78:top+12;
    const x=w/2,y=(lo+bottom)*.5,R=Math.min(w*.38,480),H=Math.max(44,Math.min((bottom-lo)*.38,170));
    ctx.save();ctx.translate(x,y);ctx.scale(1-.65*d,1-.65*d);ctx.translate(-x,-y);
    ctx.globalAlpha=1-.88*d;
@@ -146,7 +146,7 @@ function CFJourneyArt(canvas){
      }
      label(x,y-b-27,'σyz  ·  '+(f.odd?'V −':'V +'),warm);
      pilotX=mx;pilotY=my-30;
-   }else{
+   }else if(i===3){
      const p=f.pair,coeff=f.upper?p.upper:p.lower;
      const a=R*.48,r=Math.min(R*.4,H*.62);
      for(let j=0;j<2;j++){
@@ -162,8 +162,16 @@ function CFJourneyArt(canvas){
        label(x,Y+(j?-9:19),E.toFixed(2)+'  ·  '+p.filling[j]+'e',paper,12);
      }
      pilotX=x+R*(.83+.18*(px-.5));pilotY=y+H*.35;
+   }else{
+     ctx.save();ctx.translate(x,y);
+     f.stage({ctx,R,H,line,oval,glow,label});
+     ctx.restore();
+     pilotY=y+H*1.12;pilotX=x+R*(px-.5)*1.7;
    }
-   pilot(pilotX,pilotY,t);
+   ctx.save();
+   if(i>=4){ctx.translate(pilotX,pilotY);ctx.scale(.62,.62);pilot(0,0,t)}
+   else pilot(pilotX,pilotY,t);
+   ctx.restore();
    ctx.restore();
    if(d>0&&previous.width){
      ctx.save();ctx.globalAlpha=d;

@@ -1,6 +1,8 @@
 # Chemistry Framework (CF)
 
-[从虚无出发 · Animation vs. Chemistry](odyssey.html)　[科学边界与验证](docs/models/ODYSSEY.md)
+[化学宇宙 00–11 · Animation vs. Chemistry](odyssey.html)　[科学边界与验证](docs/models/ODYSSEY.md)
+用右上角地图回访十二章。第 04 章的自旋能级传给第 05 章，温度传给第 06 章。第 11 章可先留样，再回访 03、08、09 改变设计并复测。刷新会清空样品。参见 [04–07](docs/models/ENSEMBLE.md)、[08–09](docs/models/ASSEMBLY.md)、[润湿与 10–11](docs/models/OBSERVER.md)。
+
 
 
 **Chemistry-first · Evidence-aware · Interactive Models**
