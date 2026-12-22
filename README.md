@@ -1,5 +1,8 @@
 # Chemistry Framework (CF)
 
+[从虚无出发 · Animation vs. Chemistry](odyssey.html)　[科学边界与验证](docs/models/ODYSSEY.md)
+
+
 **Chemistry-first · Evidence-aware · Interactive Models**
 
 以化学问题为入口的知识网络与科学模型可视化项目。本仓库将原有 **Chemistry Framework v0.3.1 Mobile** 单文件 HTML 拆分成可维护的网页、知识数据和模型代码。当前为**可运行的静态网站 MVP**，并非已完成全部学科内容或真实体系求解器。

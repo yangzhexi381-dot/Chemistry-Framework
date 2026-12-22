@@ -291,3 +291,9 @@ Tools: GitHub connector (repository/branch/commit/Actions reads and PR creation)
 
 - 基线 main 为 `eafa0a11fc2d99eecaa27c140f050bb006336b7e`。更新化学空间材质、背景照明、走廊透视和分子轮廓。
 - 105 项 Node 测试、JavaScript 语法和 Git 差异检查通过。Chromium 的空间、观察器、走廊和分子对称性回归通过，覆盖 3840 × 2160 的 WebGL 绘图缓冲、Canvas 回退、触屏操作、原有模型读数和 390 px 手机布局。图形性能在实体设备上待测。
+
+## Animation vs. Chemistry · Phase I
+
+基线 fecf99b。通过 GitHub 按路径提取，非完整克隆。本地 Node 原有 41 项及新增 6 项通过。模型检查覆盖非有限输入、越界、恢复、抽样、时间相位、算符、群操作和填充。未把本地子集计作全库 CI。
+
+Chromium 经 HTTP 使用 tests/browser-harness.html，390、768、1280 CSS px 均从全景进入、返回、切换科学模型、知识体系、图谱，内容宽度等于视口宽度。独立旅程另以 390×844、768×1024、1280×800、844×390 逐章操作。复核触控、键盘滑条、抽样、演化、对称通道、耦合归零与恢复、占据、切换英文、手记和重开。画面复核后修正稀疏直方图截断、角色遮挡和返回时制备态一致性。离线构建在 1280×720 加 ?quality=4k 得到 3840×2160 缓冲区。未测实体手机、Safari、持续 4K 帧率或外部用户理解效果。
