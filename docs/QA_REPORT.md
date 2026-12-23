@@ -1,3 +1,7 @@
+# v0.10.0 · Continuity I
+
+Base 70d71ee. Local mirror: 82/82 Node tests, JS syntax and diff checks. Added independent heat capacity and site density checks. Chromium tested the 390 px chapter journey, WebGL and CPU fallback, and legacy atlas interactions. The new browser regression in tests/universe-browser.cjs checks navigation history, system arrows, embedded guidance, the dimer heat capacity and readout retention across modes. See PR checks for the full checkout. Mobile viewport simulation does not certify physical devices.
+
 # v0.9.0 · Reconstitution I
 
 基线 8ae15cf。局部工作副本的 Node 测试通过 80/80，src 与 src/models 下的 .js 通过 node --check。完整站点回归另见 PR 的 Actions 记录。

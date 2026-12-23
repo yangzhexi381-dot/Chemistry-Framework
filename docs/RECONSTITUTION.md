@@ -64,3 +64,9 @@ For the two-site example the public matrix and eigenvectors share the call to CF
 No inference across unconnected scales is licensed by the index. Only the two-site view adds a new shared 3D renderer. Other chapters retain their original projections. Archived lesson and legacy instrument content retains its original language. Standalone pages do not share in-memory progress across reloads. The project uses static JavaScript without a compilation or static type-check step.
 
 Run tests/origin-browser.cjs against a local HTTP server using CF_TEST_URL and optionally CF_CHROMIUM. The regression exercises the real viewport harness at 390, 768 and 1280 pixels, out-of-range recovery, cross-mode parameter and layer retention, the archive, language switching and a six-site legacy instrument.
+
+## Continuity I · 0.10.0
+
+The shell owns browser history. Previous and next traverse all 16 entries without changing mode. Guided instruments use #guide/ID and keep the same iframe. The chapter map remains available for direct selection independently of progress. Navigation revisits the latest state of each object in this session. It does not undo experiments. The four instrument prompts supersede the earlier Resume Odyssey shortcut. Native instrument controls still have Chinese labels.
+
+The finite open chain is the first Phase II mapping. CFChain returns pure and canonical site probabilities, partial energy variance terms and the fixed-Hamiltonian heat capacity. CFSpace uses the same result for the camera, instrument and archive. See docs/models/CHAIN.md. No fitted transfer from the two-site model or bulk material prediction is assumed.

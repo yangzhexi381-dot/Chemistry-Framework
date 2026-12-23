@@ -7,6 +7,7 @@ const tr=(a,b)=>en?b:a;
 const fresh=()=>({prepared:45,flip:false,theta:45,t:0,play:false,shots:[],op:'P',group:0,parity:-1,odd:false,d:0,g:1,n:2,upper:false});
 let s=fresh(),done=[0,0,0,0];
 const probes=new Map();
+let wellState;
 let cachedPair,signature;
 function pairResult(){
  const args=[s.d,s.g,s.n,allowed()];
@@ -154,12 +155,14 @@ $('#map').onclick=$('#trail').onclick=map;
 function go(k,next='chapter',record=true){
  if(!systems[k])return;
  const change=i!==k;
- const target=next==='origin'?'#origin':next==='chapter'?'#chapter-'+num(k):'#'+next+'/'+systems[k].id;
- if(record&&location.hash!==target)history.replaceState(null,'',target);
+ const target=next==='origin'?'#origin':next==='chapter'?(k>=12?'#guide/'+systems[k].id:'#chapter-'+num(k)):'#'+next+'/'+systems[k].id;
+ if(record&&location.hash!==target)history.pushState(null,'',target);
  if(change){
    probes.set(i,probe);
    probe=probes.get(k)??.5;
+   if(i===1)wellState={theta:s.theta,flip:s.flip,t:s.t,play:s.play,prepared:s.prepared};
    if(k===0){s.theta=s.prepared;s.flip=false;s.t=0;s.play=false}
+   if(k===1&&wellState?.prepared===s.prepared)Object.assign(s,wellState);
    if(k===3&&!done[2]&&!s.odd)s.parity=1;
    if(!canvas.hidden&&mode==='chapter'&&next==='chapter')art.depart();
  }
@@ -169,10 +172,10 @@ function go(k,next='chapter',record=true){
 $('#next').onclick=()=>{if(i===11)map();else go(i+1)};
 $('#back').onclick=()=>go(i-1);
 $('#reset').onclick=()=>{
- if(i>=4){all[i]=chapters[i].init();probe=.5;go(i);return}
+ if(i>=4){all[i]=chapters[i].init();probe=.5;go(i,mode);return}
  const defaults=fresh();
  for(const k of [['theta','shots','prepared'],['theta','op','flip'],['group','parity','odd'],['d','g','n','upper']][i])s[k]=defaults[k];
- done[i]=0;probe=.5;if(i===1){s.t=0;s.play=false}go(i);
+ done[i]=0;probe=.5;if(i===1){s.t=0;s.play=false}go(i,mode);
 };
 $('#lang').onclick=()=>{en=!en;render()};
 $('#notes').onclick=()=>{
@@ -229,11 +232,11 @@ function tick(time){
 function route(){
  const hash=location.hash;
  const chapter=hash.match(/^#chapter-(\d{1,2})$/);
- const direct=hash.match(/^#(world|lab)\/([a-z0-9-]+)$/);
+ const direct=hash.match(/^#(world|lab|guide)\/([a-z0-9-]+)$/);
  const key=direct?systems.findIndex(system=>system.id===direct[2]):-1;
  if($('dialog').open)$('dialog').close();
  if(hash==='#origin')go(3,'origin',false);
- else if(key>=0)go(key,direct[1],false);
+ else if(key>=0)go(key,direct[1]==='guide'?'chapter':direct[1],false);
  else go(chapter&&+chapter[1]<12?+chapter[1]:0,'chapter',false);
 }
 window.addEventListener('hashchange',route);

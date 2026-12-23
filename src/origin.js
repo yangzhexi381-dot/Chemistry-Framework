@@ -19,10 +19,16 @@ function CFOrigin({systems,go,translate:tr}){
     const n=node('a',title+' ↗',host);n.href=href;n.target='_blank';n.rel='noopener';return n;
   }
   function launch(next){
-    if(next==='chapter'&&(mode==='origin'||current.chapter===null))go(resume,next);
+    if(next==='chapter'&&mode==='origin')go(resume,next);
     else go(mode==='origin'?lastObject:systems.indexOf(current),next);
   }
   modes.forEach(b=>b.onclick=()=>launch(b.dataset.mode));
+  function step(delta){
+    const k=(systems.indexOf(current)+delta+systems.length)%systems.length;
+    go(k,mode);
+  }
+  $('#prevSystem').onclick=()=>step(-1);
+  $('#nextSystem').onclick=()=>step(1);
   $('#home').onclick=()=>go(3,'origin');
   $('#objects').onclick=()=>index();
   function index(scale=-1){
@@ -39,7 +45,7 @@ function CFOrigin({systems,go,translate:tr}){
       if(scale>=0&&!entry.scales.includes(scale))return;
       button(grid,lang(entry.name),()=>{
         dialog.close();
-        go(k,mode==='lab'?'lab':mode==='chapter'&&entry.chapter!==null?'chapter':'world');
+        go(k,mode==='origin'?'world':mode);
       },entry===current);
     });
     node('hr','',article);
@@ -62,6 +68,12 @@ function CFOrigin({systems,go,translate:tr}){
         node('pre',rows.join('\n'),details);
         details.open=mode==='lab';
       }
+    }
+    if(current.id==='chain'){
+      const readings=device?.contentWindow.CFSpace?.chainReadings?.();
+      if(readings)node('pre',readings,article);
+      node('p',tr('紫色是位点测量概率，金色是能级热布居。热容只计此单粒子自由度。','Violet shows site probabilities, gold shows thermal level populations. Heat capacity covers this single particle only.'),article);
+      node('pre','Pⱼ = Σₖ pₖ |cⱼₖ|²\nC / k_B = Var(ε) / τ²   ·   τ = k_B T / E*',article);
     }
     for(const [j,line] of entries.entries())node(j?'p':'h3',line,article);
     const legend=CFMatterRegistry.grades;
@@ -101,7 +113,12 @@ function CFOrigin({systems,go,translate:tr}){
   }
   function focus(){
     if(!device?.contentDocument?.body)return;
-    device.contentDocument.body.dataset.focus=mode;
+    if(current.chapter!==null)return;
+    const body=device.contentDocument.body;
+    body.dataset.focus=mode;
+    body.dataset.language=tr('zh','en');
+    device.contentWindow.CFUniverse?.select?.(current.id);
+    device.contentWindow.dispatchEvent(new Event('cf-mode'));
     device.contentWindow.dispatchEvent(new Event('resize'));
   }
   function instrument(hosted){
@@ -114,7 +131,7 @@ function CFOrigin({systems,go,translate:tr}){
     if(!device){
       device=node('iframe','',host);device.onload=focus;
       device.src='index.html?context=system'+(CFSpatialResolution.isUhd()?'&quality=4k':'')+hash;
-    }else if(device.contentWindow.location.hash!==hash)device.contentWindow.location.replace(hash);
+    }
     device.title=lang(current.name);focus();
   }
   function render(next,k){
@@ -134,8 +151,13 @@ function CFOrigin({systems,go,translate:tr}){
     modes.forEach((b,j)=>{
       b.setAttribute('aria-pressed',String(mode===modeNames[j]));
       b.textContent=tr(['引导','宇宙','实验室'][j],captions[j]);
-      if(hosted&&j===0)b.textContent=tr('续行引导','Resume Odyssey');
+
     });
+    for(const [id,delta] of [['prevSystem',-1],['nextSystem',1]]){
+      const btn=$('#'+id);
+      btn.title=(delta<0?tr('上一体系','Previous'):tr('下一体系','Next'))+' · '+lang(systems[(k+delta+systems.length)%systems.length].name);
+      btn.setAttribute('aria-label',btn.title);
+    }
     instrument(hosted);
     $('#inspect').hidden=!(mode==='lab'&&spatial);
     $('#layers').hidden=!spatial||landing;
