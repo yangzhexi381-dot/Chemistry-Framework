@@ -15,7 +15,13 @@
     const html = registry.systems.filter(s => Object.values(s.concepts).includes(id)).map(entry).join('');
     if (html) byId('detail').querySelector('h3')?.insertAdjacentHTML('afterend',`<div class="system-links">${html}</div>`);
   }
-  window.CFUniverse = {linkNode,suspend(){world?.pause();if(active)panels.get(active.id)?.pause()}};
+  window.CFUniverse = {linkNode,select(id){
+    if(!document.body.classList.contains('in-world'))return;
+    const hash='#system/'+id;
+    if(location.hash===hash)return;
+    history.replaceState(null,'',hash);
+    if(registry)route();
+  },suspend(){world?.pause();if(active)panels.get(active.id)?.pause()}};
 
   // These positions are navigation anchors, independent of physical coordinates.
   const sites=[[-5,2.45,-2],[4.65,2.45,1],[0,0,0],[-4.6,-2.85,1.3],[5.15,-3.2,-.6]];
@@ -86,6 +92,17 @@
   function inspect(s) {
     byId('identity').innerHTML=`<div class="references">${s.scales.map(i=>`<a href="#universe/${i}">L${i} ${registry.realms[i].name}</a>`).join('')}<span>${s.status}</span><a href="#evidence" id="jump">理论与证据 ↓</a></div>
       <h1>${s.composition}　${s.name}</h1><p>${s.boundary} ${s.limit}</p>`;
+    const prompts={
+      water:['旋转或镜映后，哪些原子交换了位置？','Rotate or reflect. Which atoms exchanged places?'],
+      gas:['播放反应，对照 Q 和 ΔᵣG 随时间的变化。','Play the reaction. Compare Q and ΔᵣG over time.'],
+      h2plus:['切换成键与反键态，观察两核中点的密度。','Switch bonding and antibonding states. Check the midpoint density.'],
+      chain:['从双中心开始，拉长链，再升温。比较选态与热平均的位点概率。','Start with two sites. Extend the chain and warm it. Compare pure and thermal site probabilities.']
+    };
+    const guide=document.createElement('p');guide.className='guided-question';
+    for(const line of prompts[s.id]){
+      const span=document.createElement('span');span.textContent=line;guide.append(span);
+    }
+    byId('identity').prepend(guide);
     byId('jump').onclick=e=>{e.preventDefault();byId('evidence').scrollIntoView()};
     byId('evidence').innerHTML=`<h2>理论与证据</h2><div class="references">${links(s.concepts,'concept/')}${links({...s.lessons,...s.models})}
       <a href="https://github.com/yangzhexi381-dot/Chemistry-Framework/blob/main/docs/models/${s.source}.md" target="_blank" rel="noopener">模型来源与验证 ↗</a><a href="#inquire">科学问题与证据</a></div>
@@ -144,7 +161,12 @@
     if(s.view==='chain'){
       host.innerHTML='<div class="world-layout"><div><div class="volume" data-setting="2"></div><p>青 + · 橙 − · 白点为位点。拖动旋转，捏合缩放。</p></div><div class="console"></div></div>';
       const view=CFSpace.viewer(host.querySelector('.volume'));
-      const refresh=CFSpace.controls(host.querySelector('.console'),()=>view.set(CFSpace.glyph(low),CFSpace.setting(2)));
+      const consolePanel=host.querySelector('.console');
+      consolePanel.classList.add('chain-console');
+      const diagram=document.createElement('div');
+      diagram.className='chain-scales';
+      host.querySelector('.volume').before(diagram);
+      const refresh=CFSpace.controls(consolePanel,layer=>view.set(CFSpace.glyph(low,layer),CFSpace.setting(2)),diagram);
       return {pause:view.pause,quality(v){view.quality(v);refresh()},show(v){host.hidden=false;view.quality(v);refresh()},hide(){view.pause();host.hidden=true}};
     }
     if(s.view==='symmetry'){

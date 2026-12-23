@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-version" content="0.8.0"><script>
 /* Leave established #system, #universe and knowledge deep links intact. */
-const cfEntry=()=>!location.hash || /^#(origin|chapter-\d{2}|lab\/.+|world\/.+)$/.test(location.hash);
+const cfEntry=()=>!location.hash || /^#(origin|chapter-\d{2}|guide\/.+|lab\/.+|world\/.+)$/.test(location.hash);
 function enterCF(){
  if(!cfEntry())return;
   location.replace('odyssey.html'+location.search+(location.hash||'#origin'));
@@ -14,10 +14,10 @@ if(!cfEntry())document.head.append(document.getElementById('legacyStyles').conte
 .in-world #cosmos{margin-top:0}
 .in-world[data-focus="lab"] #identity p{display:none}
 .in-world[data-focus="lab"] #instruments .console{border-top:2px solid #c6a466}
-.in-world[data-focus="world"] #instruments .console,.in-world[data-focus="world"] #instruments #n2o4-physical-model,.in-world[data-focus="world"] #instruments #h2plus-calculation{display:none}
+.in-world[data-focus="world"] #instruments .console:not(.chain-console),.in-world[data-focus="world"] #instruments #n2o4-physical-model,.in-world[data-focus="world"] #instruments #h2plus-calculation{display:none}
 .in-world[data-focus="world"] .world-layout{display:block}
 .in-world[data-focus="world"] .volume{min-height:52vh}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/continuity.css"></head>
 <body>
 <template id="legacyWorkspace">
 <script>if(window.parent!==window && location.search.includes('context=system'))document.body.classList.add('in-world')</script>
@@ -184,12 +184,12 @@ if(!cfEntry())document.head.append(document.getElementById('legacyStyles').conte
 <script src="src/daniell-workbench.js"></script>
 <script src="src/spatial-resolution.js?v=1"></script>
 <script src="src/structure-studio.js?v=spatial-light"></script>
-<script src="src/models/coupled-chain.js?v=080"></script>
+<script src="src/models/coupled-chain.js?v=10"></script>
 <script src="src/space3d.js?v=spatial-light"></script>
-<script src="src/matter.js?v=spatial-light"></script>
-<script src="src/coupling.js?v=080"></script>
+<script src="src/matter.js?v=10-spatial-light"></script>
+<script src="src/coupling.js?v=10"></script>
 <script src="src/h2plus-corridor.js?v=spatial-light"></script>
-<script src="src/universe.js?v=spatial-light"></script>
+<script src="src/universe.js?v=10"></script>
 
 </template>
 <script>

@@ -13,8 +13,13 @@
     const probabilities=weights.map(x=>x/sum);
     const logZ=Math.log(sum)-energies[0]/tau;
     const matrix=sites.map(i=>sites.map(j=>Math.abs(i-j)===1?-b:0));
-    return {matrix,energies,coefficients,probabilities,logZ,free:-tau*logZ,
-      mean:energies.reduce((u,e,i)=>u+e*probabilities[i],0)};
+    const mean=energies.reduce((u,e,i)=>u+e*probabilities[i],0);
+    const response=energies.map((e,i)=>probabilities[i]*((e-mean)/tau)**2);
+    // Diagonal of the canonical density matrix in the site basis.
+    const thermal=sites.map(j=>n===1?1:probabilities.reduce((p,w,i)=>
+      p+w*api.huckelCoefficient(n,j,i+1)**2,0));
+    return {matrix,energies,coefficients,probabilities,logZ,free:-tau*logZ,mean,
+      pure:coefficients.map(c=>c*c),thermal,response,capacity:response.reduce((a,b)=>a+b,0)};
   }
   root.CFChain=chain;
   if(typeof module!=='undefined')module.exports=chain;

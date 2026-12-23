@@ -1,0 +1,14 @@
+#identity .guided-question{display:none}
+.in-world[data-focus=chapter] #identity .guided-question{display:block;color:#ffe2a7;border-left:2px solid;padding-left:1em}
+body[data-language=en] .guided-question span:first-child,body:not([data-language=en]) .guided-question span:last-child{display:none}
+.chain-scales{background:linear-gradient(105deg,#162b41,#101b2c);padding:12px;border-radius:14px;margin-bottom:8px}
+.chain-scales>div{display:flex;flex-wrap:wrap;gap:5px}
+#cosmos .chain-scales button{border:1px solid #7990b645;color:#afccde;min-height:36px;padding:5px 10px;font-size:13px;flex:auto}
+#cosmos .chain-scales button[aria-pressed=true]{background:#244359;color:#fff2c9;border-color:#a2c5dc}
+#cosmos .chain-scales output{display:block;font:13px/1.65 monospace;padding:6px 0 0;color:#d1e7f3;overflow-wrap:anywhere}
+#cosmos .chain-scales input{width:100%;accent-color:#c5abe8;margin:6px 0}
+#cosmos .chain-scales small{color:#d4c0f8;line-height:1.5;display:block}
+.chain-console .spectrum em{background:#ffc46966}
+.in-world[data-focus=world] .chain-console :is(details,.interpretation){display:none}
+.in-world[data-focus=world] .chain-console{margin-top:10px}
+#cosmos .chain-console .chain-steps{flex-wrap:wrap}

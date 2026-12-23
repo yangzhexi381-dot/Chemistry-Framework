@@ -1,9 +1,65 @@
 /* One shared chain state for the world and the detailed inspector. */
 (() => {
   const state={n:1,k:1,b:1,tau:.5};
-  const solve=()=>CFChain(state.n,state.k,state.b,state.tau);
-  const glyph=low=>CFSpace.chain(solve().coefficients,state.b,low);
-  function controls(host,onChange){
+  let cache,key;
+  function solve(){
+    const signature=Object.values(state).join('/');
+    if(key!==signature){cache=CFChain(state.n,state.k,state.b,state.tau);key=signature}
+    return cache;
+  }
+  function glyph(low,layer=0){
+    const m=solve();
+    return CFSpace.chain(m.coefficients,state.b,low,layer===1?m.pure:layer>=2?m.thermal:null);
+  }
+  function chainReadings(){
+    const m=solve(),{n,k,b,tau}=state;
+    const row=v=>v.map(x=>x.toFixed(4)).join('  ');
+    return 'N = '+n+'   k = '+k+'   |β|/E* = '+b+'   τ = '+tau+
+      '\nU/E* = '+m.mean.toFixed(5)+'   C/k_B = '+m.capacity.toFixed(5)+
+      '\n|cⱼₖ|²   '+row(m.pure)+'\nPⱼ(T)   '+row(m.thermal)+'\npₖ(T)   '+row(m.probabilities);
+  }
+  function controls(host,onChange,diagram){
+    let layer=0,probe,bars,readout,caption;
+    const en=()=>document.body.dataset.language==='en';
+    if(diagram){
+      diagram.innerHTML='<div></div><output></output><input type="range" min="1" value="1" aria-label="位点或能级 / Site or level"><small></small>';
+      [bars,readout,probe,caption]=diagram.children;
+      for(const j of [0,1,2,4]){
+        const b=document.createElement('button');
+        b.dataset.scale=j;
+        b.onclick=()=>{layer=j;refresh()};
+        bars.append(b);
+      }
+      probe.oninput=describe;
+      window.addEventListener('cf-mode',describe);
+    }
+    function describe(){
+      if(!diagram)return;
+      const m=solve(),{n,k,tau}=state;
+      const names=en()?['Orbitals','Sites','Bath','Response']:['轨道','位点','热浴','响应'];
+      [...bars.children].forEach((b,i)=>{
+        b.textContent='L'+b.dataset.scale+' '+names[i];
+        b.setAttribute('aria-pressed',+b.dataset.scale===layer);
+      });
+      probe.max=n;probe.disabled=n===1;
+      const j=probe.value-1;
+      const value=[m.coefficients,m.pure,m.thermal,null,m.response][layer][j];
+      const quantity=['cⱼₖ','|cⱼₖ|²','Pⱼ(T)',null,'pᵢ(εᵢ−⟨ε⟩)²/τ²'][layer];
+      readout.textContent='N '+n+' · k '+k+' · τ '+tau+'   /   '+(layer===4?'i':'j')+' '+(j+1)+'   '+quantity+' = '+value.toFixed(5)+
+        (layer===4?'   ·   C/k_B = '+m.capacity.toFixed(5):'');
+      caption.textContent=(en()?[
+        'Signed coefficients · cyan +, amber −. Select a site with the slider.',
+        'Violet height = site probability in the selected eigenstate.',
+        'Violet height = thermal site probability. Changing k alone leaves it unchanged.',null,
+        'Violet = thermal site probabilities. Probe each energy level’s contribution to the single-particle heat capacity.'
+      ]:[
+        '青正、橙负为系数符号。滑动读取位点，图形不代表空间密度。',
+        '紫柱高度为选定本征态的位点概率。滑动读取各位点。',
+        '紫柱高度为热平均位点概率。只改变所选 k，热平均不变。',null,
+        '紫柱仍为热平均位点概率。滑动读取各能级对单粒子热容的贡献。'
+      ])[layer];
+      diagram.parentElement.querySelector('p').hidden=layer!==0;
+    }
     host.innerHTML=`<div class="chain-steps"><button data-n="1">局域</button><button data-n="2">双中心</button><button data-n="4">四中心</button><button data-n="12">长链</button><button data-n="32">32 位点</button></div>
       <div class="knobs">${[['n','位点数 N',1,32,1],['k','本征态 k',1,32,1],['b','耦合 |β| / E*',0,2,.05],['tau','热浴 k<sub>B</sub>T / E*',.05,4,.05]].map(([field,label,min,max,step])=>`<label>${label} <b></b><input data-field="${field}" type="range" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div>
       <div class="spectrum" aria-label="各本征态能量及正则概率"></div>
@@ -40,7 +96,8 @@
       host.querySelector('.interpretation').textContent=n===1?'只有一个局域态，尚无近邻。':!b?'耦合为零，能级简并。图中正弦基只是可选基底之一。':
         `${n} 个位点 · ${n} 个能级 · 第 ${k} 态有 ${k-1} 个内部节点。带宽 ${fixed(model.energies.at(-1)-model.energies[0])} E*。`;
       matrix(model);
-      onChange();
+      describe();
+      onChange(layer);
     }
     host.oninput=e=>{
       state[e.target.dataset.field]=+e.target.value;
@@ -57,5 +114,5 @@
     refresh();
     return refresh;
   }
-  Object.assign(CFSpace,{controls,glyph});
+  Object.assign(CFSpace,{controls,glyph,chainReadings});
 })();

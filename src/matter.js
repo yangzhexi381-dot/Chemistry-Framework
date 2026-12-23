@@ -129,7 +129,7 @@
     }
     return points;
   }
-  function chain(c,b,low){
+  function chain(c,b,low,distribution){
     const pts=[],rand=random(),n=c.length;
     const step=Math.min(1.07,2.95/Math.max(1,n-1)),size=Math.min(.86,step*1.22);
     const max=Math.max(...c.map(Math.abs));
@@ -137,6 +137,14 @@
       const x=(i-(n-1)/2)*step,amp=Math.abs(c[i])/max;
       if(i&&b>0)line(pts,[x-step,0,0],[x,0,0],(.022+.018*b)*size,'a3bace',32);
       pts.push([x,0,0,.105*size,white]);
+      if(distribution){
+        const height=distribution[i]*1.65;
+        if(height>1e-8){
+          line(pts,[x,0,0],[x,height,0],.053*size,'bfa0ef',60);
+          pts.push([x,height,0,.088*size,'dfcaff']);
+        }
+        continue;
+      }
       if(amp<1e-8)continue;
       for(const sign of [-1,1]){
         const tint=c[i]*sign>0?cyan:amber;

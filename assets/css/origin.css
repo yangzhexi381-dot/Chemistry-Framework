@@ -112,3 +112,7 @@ body[data-mode] section{top:43px}
 @media(max-width:430px){section small{font-size:10px;letter-spacing:.08em}#archive pre{font-size:12px}}
 @media(max-height:540px){#opening{left:6%;width:34%}}
 body.starting > *{visibility:hidden}
+#modes #prevSystem,#modes #nextSystem{min-width:36px;font:24px Georgia;color:var(--aqua);padding:0 6px;line-height:1}
+@media(max-width:1180px){body:not([data-mode=origin]) #home b{display:none}}
+@media(max-width:480px){#modes button{padding:0 8px;font-size:12px}#modes{width:100vw}}
+@media(max-height:540px) and (max-width:780px){#modes{left:31%;gap:0}#modes button{padding:0 4px}#modes #prevSystem,#modes #nextSystem{min-width:28px}}
